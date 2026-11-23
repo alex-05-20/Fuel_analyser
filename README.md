@@ -16,6 +16,12 @@ python -m venv .venv
 
 Sur macOS/Linux, remplacer `.venv\Scripts\python.exe` par `.venv/bin/python`. L’installation initiale des bibliothèques nécessite Internet. Une fois installées, le dashboard et le notebook lisent les données locales. Le fond de carte est local.
 
+## Dashboard principal
+
+Accueil : six prix moyens, évolution, écarts régionaux, dix plus fortes hausses mensuelles et disponibilité par carburant. Filtres communs : année, carburant, territoire et type de route (tous par défaut). La disponibilité décrit uniquement le dernier instantané local et ne dépend pas de l’année historique choisie.
+
+Les moyennes de prix pondèrent chaque moyenne mensuelle par son nombre de jours renseignés. Le classement des hausses exclut les mois partiels. Les synthèses par route et région sont préparées au premier accès, puis conservées dans `data/analytics/dashboard/` ; les données sources restent intactes. Le fond de carte et le logo EFREI sont locaux ; attribution dans `assets/branding/SOURCE.md`.
+
 ## Architecture
 
 ```text
@@ -122,3 +128,21 @@ Les bandes utilisent le 90e percentile des erreurs absolues des fenêtres de val
 ## Navigation Streamlit
 
 Quatre pages : **Analyse des prix** (onglets Évolution, Carte, Grille), **Prédiction**, **Budget**, **Données et méthode**. Les anciennes pages Évolution historique et Analyse géographique ont été supprimées. Les filtres du budget sont propres à cette page. Les sources, rapports qualité et la commande de mise à jour sont regroupés dans Données et méthode.
+
+
+### Analyses complémentaires
+
+- Évolution : persistance d’un épisode choisi dans le classement des hausses, de trois mois avant à six mois après. Référence au mois précédent ; mois absents et partiels exclus, sans prévision. Le retour affiché est le premier retour observé, pas une preuve de causalité.
+- Carte : dispersion mensuelle avec filtres indépendants d’année, de carburant et de région. Dernière déclaration par station et jour, puis moyenne par station et mois ; médiane et percentiles 10–90 entre stations à poids égaux. La bande ne représente pas une incertitude statistique. Mois partiels exclus, panel variable, couverture indiquée au survol.
+- Budget : prix mensuel moyen des jours disponibles multiplié par 50 litres, selon les filtres existants. Le volume reste fixe à 50 L pour ce graphique ; les mois aux bornes de la période peuvent être partiels. Ce n’est pas une comparaison à distance parcourue égale.
+
+
+## Hakunaviz: optional AI chart assistant
+
+Open **Hakunaviz** to request a visualization in English or French. Supported analyses: monthly price curves, fuel comparisons, a single-fuel year/month heatmap, mainland regional gaps, current station availability and the ten largest monthly increases. Price curves, comparisons and heatmaps also support a fixed 50 L cost. Every request is independent and replaces the previous result; download the CSV to keep it.
+
+An Internet connection and a Groq API key are required only for this page. Store the key locally in `.streamlit/secrets.toml` as `GROQ_API_KEY = "your-key"`, or set the `GROQ_API_KEY` environment variable. Never commit or distribute this file. The offline delivery excludes credentials. The configured model is `openai/gpt-oss-20b`; no additional Python dependency is required. Use your Groq free plan without activating paid billing; availability and shared account quotas remain subject to the provider.
+
+Only the question and a catalogue of years, fuel names, regions and supported calculations are sent to Groq. Historical price records remain local. Model responses are restricted to a JSON schema and validated against an allowlist; no generated code or SQL is executed. Calculations reuse the dashboard aggregates. Missing periods are not filled, partial months remain labelled, and availability refers only to the latest snapshot. The regional map compares each selected fuel with its national average and then averages gaps equally. The assistant cannot verify economic causes or produce arbitrary analyses outside this catalogue.
+
+Reference: https://console.groq.com/docs/structured-outputs

@@ -6,12 +6,12 @@ from plotly.colors import sample_colorscale
 from src.analytics.overview_data import FUELS_ORDER, polygons
 
 COLORS = dict(zip(FUELS_ORDER,['#43CDE6','#F4C95D','#FF816C','#65D6A4','#B89AFF','#EBA5C9']))
-MONTHS=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc']
+MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 SCALE=[[0,'#183A45'],[.35,'#20899B'],[.7,'#62D7DF'],[1,'#FFE6A0']]
 
 def finish(fig,height=530):
-    fig.update_layout(template='plotly_dark',height=height,paper_bgcolor='#252628',plot_bgcolor='#252628',
-                      font=dict(color='#EEEEF0',size=13),margin=dict(l=24,r=24,t=35,b=30))
+    fig.update_layout(template='plotly_dark',height=height,paper_bgcolor='#242629',plot_bgcolor='#242629',
+                      font=dict(color='#EEEEF0',size=14,family='Arial, sans-serif'),margin=dict(l=24,r=32,t=45,b=35),hoverlabel=dict(bgcolor='#292B2E',font_size=14),legend=dict(bgcolor='rgba(0,0,0,0)'))
     return fig
 
 
@@ -23,10 +23,10 @@ def evolution_chart(monthly):
         fig.add_trace(go.Scatter(x=dates,y=data.price,name=fuel,mode='lines',connectgaps=False,
             line=dict(color=COLORS[fuel],width=2.2),
             customdata=np.column_stack([data.days,data.stations]),
-            hovertemplate='%{x|%m/%Y}<br>%{y:.3f} €/L<br>%{customdata[0]:.0f} jours avec prix<br>%{customdata[1]:.0f} stations/jour<extra>%{fullData.name}</extra>'))
+            hovertemplate='%{x|%m/%Y}<br>%{y:.3f} €/L<br>%{customdata[0]:.0f} days with prices<br>%{customdata[1]:.0f} stations/day<extra>%{fullData.name}</extra>'))
     fig.update_layout(hovermode='x unified',legend=dict(orientation='h',y=1.14,x=0),
-                      xaxis=dict(title='Année',gridcolor='#373A3E',rangeslider=dict(visible=True,thickness=.07)),
-                      yaxis=dict(title='Prix moyen (€/L)',gridcolor='#373A3E',tickformat='.2f'))
+                      xaxis=dict(title='Year',gridcolor='#373A3E',rangeslider=dict(visible=True,thickness=.07)),
+                      yaxis=dict(title='Average price (€/L)',gridcolor='#373A3E',tickformat='.2f'))
     return finish(fig,550)
 
 
@@ -39,18 +39,18 @@ def grid_chart(monthly,fuel):
     days=selected.pivot(index='year',columns='number',values='days').reindex(index=years,columns=range(1,13))
     fig=go.Figure(go.Heatmap(z=values.to_numpy(dtype=float),x=MONTHS,y=[str(y) for y in years],
           colorscale=SCALE,hoverongaps=False,xgap=3,ygap=3,customdata=days.to_numpy(),
-          colorbar=dict(title='€/L'),hovertemplate='%{x} %{y}<br>%{z:.3f} €/L<br>%{customdata:.0f} jours avec prix<extra>'+fuel+'</extra>'))
-    fig.update_layout(yaxis=dict(title='Année',autorange='reversed',type='category'),xaxis=dict(side='top',title='Mois'))
+          colorbar=dict(title='€/L'),hovertemplate='%{x} %{y}<br>%{z:.3f} €/L<br>%{customdata:.0f} days with prices<extra>'+fuel+'</extra>'))
+    fig.update_layout(yaxis=dict(title='Year',autorange='reversed',type='category'),xaxis=dict(side='top',title='Month'))
     return finish(fig,max(540,len(years)*27))
 
 
-def regional_comparison(monthly,regional,fuel='Tous les carburants'):
+def regional_comparison(monthly,regional,fuel='All fuels'):
     observed=monthly.loc[monthly.price.notna() & monthly.days.gt(0)].copy()
     observed['total']=observed.price*observed.days
     national=observed.groupby('fuel').agg(total=('total','sum'),days=('days','sum'))
     national['national_price']=national.total/national.days
     detail=regional.merge(national[['national_price']],left_on='fuel',right_index=True,validate='many_to_one')
-    if fuel!='Tous les carburants':detail=detail.loc[detail.fuel.eq(fuel)]
+    if fuel!='All fuels':detail=detail.loc[detail.fuel.eq(fuel)]
     detail['gap']=100*(detail.price/detail.national_price-1)
     return detail
 
@@ -73,12 +73,12 @@ def regional_chart(regional,geometry,fuel,monthly):
         code=feature['properties']['code'];name=feature['properties']['nom']
         value=selected.get(code,np.nan)
         color=sample_colorscale(scale,[(value-low)/(high-low)])[0] if pd.notna(value) else '#505359'
-        text=f'{name}<br>Écart national : {value:+.2f} %' if pd.notna(value) else f'{name}<br>Sans données exploitables'
+        text=f'{name}<br>National difference : {value:+.2f} %' if pd.notna(value) else f'{name}<br>No usable data'
         if pd.notna(value):
             rows=detail.loc[detail.region.eq(code)]
-            text+=f'<br>{len(rows)} carburant(s) représenté(s)'
+            text+=f'<br>{len(rows)} fuel(s) represented'
             for record in rows.itertuples():
-                text+=f'<br>{record.fuel} : {record.price:.3f} €/L (France {record.national_price:.3f}) · {int(record.days)} jours · {record.stations:.0f} stations/jour'
+                text+=f'<br>{record.fuel} : {record.price:.3f} €/L (France {record.national_price:.3f}) · {int(record.days)} days · {record.stations:.0f} stations/day'
         for rings in polygons(feature):
             ring=rings[0]
             fig.add_trace(go.Scatter(x=[p[0] for p in ring],y=[p[1] for p in ring],mode='lines',
@@ -86,7 +86,7 @@ def regional_chart(regional,geometry,fuel,monthly):
                 hoveron='fills',hovertemplate=text+'<extra></extra>',name=name,showlegend=False))
             for hole in rings[1:]:
                 fig.add_trace(go.Scatter(x=[p[0] for p in hole],y=[p[1] for p in hole],mode='lines',fill='toself',
-                    fillcolor='#252628',line=dict(width=0),hoverinfo='skip',showlegend=False))
+                    fillcolor='#242629',line=dict(width=0),hoverinfo='skip',showlegend=False))
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False)
     fig.update_xaxes(range=[-5.5,10])
@@ -94,6 +94,6 @@ def regional_chart(regional,geometry,fuel,monthly):
     # Invisible markers carry the common color scale; no remote geographic topology is loaded.
     fig.add_trace(go.Scatter(x=[None],y=[None],mode='markers',hoverinfo='skip',showlegend=False,
         marker=dict(color=[low],cmin=low,cmax=high,colorscale=scale,showscale=True,
-                    colorbar=dict(title='Écart national (%) · contraste non linéaire',orientation='h',x=.5,xanchor='center',y=-.08,len=.85,thickness=12))))
+                    colorbar=dict(title='National difference (%) · nonlinear contrast',orientation='h',x=.5,xanchor='center',y=-.08,len=.85,thickness=12))))
     fig.update_layout(dragmode="pan")
     return finish(fig,650)

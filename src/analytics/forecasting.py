@@ -10,18 +10,18 @@ HORIZON = 12
 def monthly_series(monthly, fuel):
     frame=monthly.loc[monthly.fuel.eq(fuel) & monthly.month.le(CUTOFF)].copy()
     frame.loc[frame['partial'].fillna(True), 'price']=np.nan
-    if frame.empty: raise ValueError(f'{fuel} : aucune observation avant la date retenue.')
+    if frame.empty: raise ValueError(f'{fuel} : no observations before the cutoff date.')
     series=frame.set_index('month')['price'].reindex(pd.date_range(frame.month.min(),CUTOFF,freq='MS')).astype(float)
     # Never invent a missing monthly price. Use the contiguous observed tail.
     missing=np.flatnonzero(~np.isfinite(series.to_numpy()) | series.le(0).to_numpy())
     if len(missing): series=series.iloc[missing[-1]+1:]
-    if len(series)<72: raise ValueError(f'{fuel} : moins de 72 mois consécutifs exploitables jusqu’à octobre 2026.')
+    if len(series)<72: raise ValueError(f'{fuel} : fewer than 72 usable consecutive months through October 2026.')
     return series
 
 
 def features(values, date):
     a=np.asarray(values,dtype=float)
-    if len(a)<12: raise ValueError('Douze mois antérieurs sont nécessaires.')
+    if len(a)<12: raise ValueError('Twelve preceding months are required.')
     return [a[-i] for i in (1,2,3,6,12)]+[a[-3:].mean(),a[-6:].mean(),a[-12:].mean(),a[-1]-a[-2],np.sin(2*np.pi*date.month/12),np.cos(2*np.pi*date.month/12)]
 
 
