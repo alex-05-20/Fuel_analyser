@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    names = ["notebooks/analyses.ipynb", "notebooks/exploration_annuelle.ipynb", "notebooks/audit_qualite.ipynb", "README.md", "requirements.txt", "requirements-notebook.txt", "src/__init__.py", "src/pipeline.py", "app.py", ".streamlit/config.toml", "assets/maps/regions_france.geojson", "assets/maps/SOURCE.md", "assets/branding/efrei-white.png", "assets/branding/SOURCE.md"]
+    names = ["notebooks/analyses.ipynb", "notebooks/exploration_annuelle.ipynb", "notebooks/audit_qualite.ipynb", "README.md", "requirements.txt", "requirements-notebook.txt", "src/__init__.py", "src/pipeline.py", "app.py", ".streamlit/config.toml", "assets/maps/regions_france.geojson", "assets/maps/SOURCE.md", "assets/branding/efrei-white.png", "assets/branding/hakunaviz.svg", "assets/branding/SOURCE.md"]
     names += [f"scripts/{name}.py" for name in ("refresh_prices", "prepare_prices", "download_annual", "prepare_annual", "update_local", "prepare_dashboard", "package_local")]
     for folder in ("src/ingestion", "src/processing", "src/storage", "src/analytics", "tests"):
         names += [p.relative_to(root).as_posix() for p in (root / folder).glob("*.py") if p.name != "huggingface.py"]
