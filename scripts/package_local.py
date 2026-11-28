@@ -14,7 +14,7 @@ def main():
         names += [p.relative_to(root).as_posix() for p in (root / folder).glob("*.py") if p.name != "huggingface.py"]
     for folder in ("data/raw/annual", "data/raw/snapshots", "data/raw/legacy_collections", "data/cleaned", "data/quality"):
         names += [p.relative_to(root).as_posix() for p in (root / folder).rglob("*") if p.is_file() and p.suffix in (".zip", ".csv", ".parquet", ".json")]
-    names += [name for name in ("data/last_update.json") if (root / name).exists()]
+    names += [name for name in ("data/last_update.json", "assets/news/offline.json") if (root / name).exists()]
     names = sorted(set(names))
     for source in (root / "data/raw/annual").glob("*.zip"):
         if f"data/cleaned/historical/{source.stem}.parquet" not in names:
@@ -47,3 +47,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

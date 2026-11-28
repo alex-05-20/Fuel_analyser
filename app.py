@@ -66,6 +66,10 @@ def hakunaviz():
     from src.analytics.hakunaviz_view import render
     render(ROOT)
 
+def news():
+    from src.analytics.news_view import render
+    render(ROOT)
+
 def method():
     from src.analytics.method_view import render
     render(ROOT)
@@ -76,6 +80,7 @@ pages=[
     st.Page(prediction,title='Forecast',icon=':material/query_stats:',url_path='prediction',help='Twelve-month forecasts and model evaluation on historical data.'),
     st.Page(budget,title='Budget',icon=':material/calculate:',url_path='budget',help='Estimate a budget using historical prices, travel and consumption.'),
     st.Page(hakunaviz,title='Hakunaviz',icon=':material/auto_awesome:',url_path='hakunaviz',help='Create charts from your local data using a natural-language request.'),
+    st.Page(news,title='News',icon=':material/newspaper:',url_path='news'),
     st.Page(method,title='Data & methodology',icon=':material/database:',url_path='donnees',help='Review sources and quality checks, and update local files.'),
 ]
 page=st.navigation(pages,position='hidden')
@@ -92,3 +97,4 @@ with st.sidebar:
             st.caption('2026–2027')
 with st.container(key='app_content',gap='medium'):
     page.run()
+
