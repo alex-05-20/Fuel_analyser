@@ -66,9 +66,9 @@ T4 → T5 → T6 → T7 → T8
 **Requirement**: HAK-01, HAK-04, HAK-22
 **Done when**:
 
-- [ ] A validated request computes the expected local mean on a fixture
-- [ ] Combined date, fuel, geography, station and road filters return only matching groups
-- [ ] Method details expose source, filters, calculation, coverage and period
+- [x] A validated request computes the expected local mean on a fixture
+- [x] Combined date, fuel, geography, station and road filters return only matching groups
+- [x] Method details expose source, filters, calculation, coverage and period
 
 **Tests**: Unit and integration covering C1, C4, C22.
 **Gate**: Quick
@@ -246,6 +246,7 @@ Proof: run unit | test_hakunaviz_ac_25 ... ok
 **Settled mid-build:** none
 **Dispatched:** none
 **Walked:** pending implementation
+
 
 
 
