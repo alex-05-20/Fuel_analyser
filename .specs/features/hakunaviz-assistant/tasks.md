@@ -96,8 +96,8 @@ T4 → T5 → T6 → T7 → T8
 **Requirement**: HAK-09, HAK-21
 **Done when**:
 
-- [ ] An unknown operation, code or path argument is rejected before reading
-- [ ] Outbound payload contains only necessary result fields and excludes unrelated addresses
+- [x] An unknown operation, code or path argument is rejected before reading
+- [x] Outbound payload contains only necessary result fields and excludes unrelated addresses
 
 **Tests**: Unit and integration covering C9, C21.
 **Gate**: Quick
@@ -246,6 +246,7 @@ Proof: run unit | test_hakunaviz_ac_25 ... ok
 **Settled mid-build:** none
 **Dispatched:** none
 **Walked:** pending implementation
+
 
 
 
