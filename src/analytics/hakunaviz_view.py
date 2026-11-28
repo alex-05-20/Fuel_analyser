@@ -6,12 +6,14 @@ import uuid
 from datetime import datetime
 import time
 import streamlit as st
+from src.analytics.hakunaviz_histogram import local_histogram_plan
 from src.analytics.hakunaviz_agent import request_plan
 from src.analytics.hakunaviz_data import catalog, build
 
 
-def save_chart():
-    result = st.session_state.get('hakunaviz_result')
+def save_chart(result=None):
+    if result is None:
+        result = st.session_state.get('hakunaviz_result')
     if not result or 'fig' not in result:
         return
     saved = st.session_state.setdefault('hakunaviz_saved', {})
@@ -24,7 +26,8 @@ def save_chart():
 def open_chart(chart_id):
     item = st.session_state.get('hakunaviz_saved', {}).get(chart_id)
     if item:
-        st.session_state['hakunaviz_result'] = copy.deepcopy(item['result'])
+        artifact = copy.deepcopy(item['result'])
+        st.session_state['hakunaviz_result'] = dict(answer=artifact['title'], outputs=[artifact])
         st.session_state['hakunaviz_question'] = item['question']
         st.session_state['hakunaviz_prompt'] = ''
 
@@ -37,13 +40,14 @@ def saved_charts():
             st.caption('Create a chart, then click Save chart to keep it here.')
         for chart_id, item in reversed(list(saved.items())):
             with st.container(horizontal=True, vertical_alignment='center'):
-                plan = item['result']['plan']
+                plan = item['result'].get('plan', {})
                 st.markdown('**' + item['result']['title'] + '**')
-                st.caption(', '.join(plan['fuels']) + ' · ' + (plan['start'] or 'All available') + ' · ' + item['saved_at'])
+                st.caption(', '.join(plan.get('fuels', [])) + ' · ' + (plan.get('start') or 'Local analysis') + ' · ' + item['saved_at'])
                 st.button('Open', key='hakunaviz_open_' + chart_id, on_click=open_chart, args=(chart_id,), icon=':material/open_in_new:')
 
 
 def clear_result():
+    st.session_state.pop("hakunaviz_history", None)
     st.session_state.pop('hakunaviz_result', None)
     st.session_state.pop('hakunaviz_question', None)
     st.session_state['hakunaviz_prompt'] = ''
@@ -91,12 +95,12 @@ def render_workspace(root):
     except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
         key = os.environ.get('GROQ_API_KEY', '')
     if not key:
-        st.info('Hakunaviz is not configured on this computer. Add GROQ_API_KEY to the local .streamlit/secrets.toml file. Other pages work offline.')
+        st.info('Department price histograms work locally. Other requests require a Groq API key.')
     with st.container(key='hakunaviz_composer'):
-        prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, disabled=not bool(key), submit_mode='disable')
+        prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, submit_mode='disable')
     with st.container(key='hakunaviz_privacy'):
         st.caption(f'Local archives {min(years)}–{max(years)} · Six fuels · Plotly charts')
-        st.caption('Only your question and the data catalogue are sent to Groq. Price records stay local. Internet and shared free-plan quota required.')
+        st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. The full archives stay local.')
     if prompt:
         if time.monotonic() - st.session_state.get('hakunaviz_last_call', 0) < 10:
             st.warning('Please wait a few seconds before submitting another request.')
@@ -106,12 +110,22 @@ def render_workspace(root):
             st.session_state['hakunaviz_question'] = prompt
             try:
                 with st.spinner('Interpreting your request…'):
-                    plan = request_plan(prompt, key, years, regions)
+                    plan = local_histogram_plan(prompt)
+                    if plan is None:
+                        if not key:
+                            raise ValueError('This request requires a Groq API key.')
+                        from src.analytics.hakunaviz_chat import answer
+                        history = st.session_state.setdefault('hakunaviz_history', [])
+                        response = answer(root, prompt, key, years, regions, history)
+                        st.session_state['hakunaviz_result'] = response
+                        history.extend([dict(role='user',content=prompt),dict(role='assistant',content=response['answer'])])
+                        st.rerun()
                 if plan['kind'] == 'clarification':
                     st.session_state['hakunaviz_result'] = {'clarification': plan['clarification'] or 'Please specify a supported chart and its filters.'}
                 else:
                     with st.spinner('Calculating from local data…'):
                         fig, table, method, title = build(root, plan)
+                    st.session_state.setdefault('hakunaviz_history', []).extend([dict(role='user',content=prompt),dict(role='assistant',content=title+' · '+method)])
                     st.session_state['hakunaviz_result'] = dict(fig=fig, table=table, method=method, title=title, plan=plan, chart_id=uuid.uuid4().hex)
             except (OSError, ValueError, ImportError, RuntimeError, KeyError):
                 # Never display provider payloads, secrets, or untrusted tracebacks.
@@ -128,15 +142,29 @@ def render_workspace(root):
             with st.chat_message('assistant', avatar=str(root / 'assets/branding/hakunaviz.svg')):
                 if 'error' in result:
                     st.error(result['error'])
+                elif 'answer' in result:
+                    st.write(result['answer'])
+                    for index, artifact in enumerate(result['outputs']):
+                        if 'fig' in artifact:
+                            st.plotly_chart(artifact['fig'],key=f'hv_plot_{index}',width='stretch',theme=None,alt=artifact['title'])
+                            saved = artifact['chart_id'] in st.session_state.get('hakunaviz_saved', {})
+                            st.button('Saved' if saved else 'Save chart',key=f'hv_save_{index}',disabled=saved,
+                                      on_click=save_chart,args=(artifact,))
+                        with st.expander(artifact['title']+' · Data and method',expanded='fig' not in artifact):
+                            st.write(artifact['method'])
+                            st.dataframe(artifact['table'],hide_index=True,width='stretch')
+                            st.download_button('Download CSV',artifact['table'].to_csv(index=False),'analysis.csv','text/csv',key=f'hv_csv_{index}')
                 elif 'clarification' in result:
                     st.text(result['clarification'])
-                    st.caption('Send a new, complete request including the clarification. Requests are independent.')
+                    st.caption('Add the detail you want to explore.')
                 else:
                     plan = result['plan']
                     st.subheader(result['title'])
                     road = {'all': 'All road types', 'road': 'Road', 'motorway': 'Motorway'}[plan['network']]
-                    dates = 'Latest local snapshot' if plan['kind'] == 'availability' else f"{plan['start'] or 'First available month'} → {plan['end'] or 'Last available month'}"
+                    dates = 'Latest local snapshot' if plan['kind'] in ('availability', 'department_histogram') else f"{plan['start'] or 'First available month'} → {plan['end'] or 'Last available month'}"
                     st.caption(f"{', '.join(plan['fuels'])} · {regions[plan['region']]} · {road} · {dates}")
+                    if plan['kind'] == 'department_histogram':
+                        st.caption(result['method'])
                     st.plotly_chart(result['fig'], theme=None, width='stretch', key='hakunaviz_chart', alt=result['title'])
                     already_saved = result['chart_id'] in st.session_state.get('hakunaviz_saved', {})
                     st.button('Saved' if already_saved else 'Save chart', key='hakunaviz_save', icon=':material/bookmark:', disabled=already_saved, on_click=save_chart, type='primary')

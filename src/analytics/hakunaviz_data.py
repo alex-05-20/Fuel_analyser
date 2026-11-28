@@ -35,6 +35,9 @@ def build(root, plan):
     from src.analytics.hakunaviz_agent import validate
     plan = validate(plan, years, regions)
     network = NETWORKS[plan['network']]
+    if plan['kind'] == 'department_histogram':
+        from src.analytics.hakunaviz_histogram import department_histogram
+        return department_histogram(root, plan)
     if plan['kind'] == 'availability':
         path = root / 'data/cleaned/current.parquet'
         frame = snapshot(str(path), (path.stat().st_mtime_ns, path.stat().st_size))

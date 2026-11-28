@@ -5,7 +5,7 @@ import urllib.request
 import urllib.error
 
 FUELS = ['Gazole', 'SP95', 'SP98', 'E10', 'E85', 'GPLc']
-KINDS = ['line', 'bar', 'heatmap', 'map', 'availability', 'increases', 'clarification']
+KINDS = ['line', 'bar', 'heatmap', 'map', 'availability', 'increases', 'department_histogram', 'clarification']
 NETWORKS = {'all': 'Tous les types', 'road': 'Route', 'motorway': 'Autoroute'}
 
 
@@ -46,6 +46,8 @@ def validate(plan, years, regions):
         raise ValueError('The regional comparison map requires France as the area.')
     if plan['kind'] in ['map', 'availability', 'increases'] and plan['metric'] != 'price':
         raise ValueError('This chart does not support the 50 L measure.')
+    if plan['kind'] == 'department_histogram' and (plan['start'] or plan['end'] or plan['metric'] != 'price'):
+        raise ValueError('Department price histograms use the latest snapshot in €/L.')
     if plan['kind'] == 'availability' and (plan['start'] or plan['end']):
         raise ValueError('Availability is available only for the latest local snapshot, not historical dates.')
     return dict(plan)
@@ -57,6 +59,7 @@ def request_plan(prompt, key, years, regions):
     instructions = (
         'You plan charts for Fuel Analyser. Return only the required JSON. Never generate code, facts, prices or causal explanations. '
         'Interpret French or English. UI explanations in English. Each request is independent. '
+        'For a price histogram by department use department_histogram, with null dates for latest snapshot. If historical dates were requested, explain this limitation. '
         'Supported: line=monthly price evolution; bar=period mean per fuel; heatmap=years x months for ONE fuel; '
         'map=mainland French regions and Corsica, percentage gap to national mean; availability=current available stations per fuel; '
         'increases=top 10 positive month-over-month increases, complete consecutive months only. '
