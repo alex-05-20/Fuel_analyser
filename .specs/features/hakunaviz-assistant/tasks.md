@@ -81,9 +81,9 @@ T4 → T5 → T6 → T7 → T8
 **Requirement**: HAK-17, HAK-18, HAK-19
 **Done when**:
 
-- [ ] One-fuel and all-fuel forecasts match existing workflow dates and values within 12 months
-- [ ] Forecasts identify estimates separately from observations
-- [ ] Insufficient history reports an unavailable forecast for that fuel only
+- [x] One-fuel and all-fuel forecasts match existing workflow dates and values within 12 months
+- [x] Forecasts identify estimates separately from observations
+- [x] Insufficient history reports an unavailable forecast for that fuel only
 
 **Tests**: Unit and integration covering C17, C18, C19.
 **Gate**: Quick
@@ -246,6 +246,7 @@ Proof: run unit | test_hakunaviz_ac_25 ... ok
 **Settled mid-build:** none
 **Dispatched:** none
 **Walked:** pending implementation
+
 
 
 
