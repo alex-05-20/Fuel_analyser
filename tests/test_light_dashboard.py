@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 from PIL import Image
+from src.analytics.home_view import light_figure, FUEL_INK, snapshot_caption
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +17,6 @@ class DashboardTests(unittest.TestCase):
     def test_prices(self):
         import pandas as pd
         from src.analytics.home_data import mean_prices
-        from src.analytics.home_view import FUEL_INK, light_figure
         from src.analytics.overview_charts import evolution_chart
         rows = [(fuel, pd.Timestamp('2025-01-01'), 1.5, 10, 12) for fuel in FUEL_INK]
         data = pd.DataFrame(rows, columns=['fuel','month','price','days','stations'])
@@ -28,7 +28,6 @@ class DashboardTests(unittest.TestCase):
     def test_filters(self):
         import json
         import pandas as pd
-        from src.analytics.home_view import light_figure
         from src.analytics.overview_charts import regional_chart
         geometry = json.loads((ROOT/'assets/maps/regions_france.geojson').read_text(encoding='utf-8'))
         monthly = pd.DataFrame([('E10', 2., 5)], columns=['fuel','price','days'])
@@ -40,7 +39,6 @@ class DashboardTests(unittest.TestCase):
 
     def test_snapshot(self):
         import tempfile
-        from src.analytics.home_view import snapshot_caption
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertIn('date unavailable', snapshot_caption(root))

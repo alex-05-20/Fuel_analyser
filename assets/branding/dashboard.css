@@ -38,3 +38,14 @@
   .st-key-home_filters [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
   .st-key-home_filters [data-testid="stColumn"] { min-width: min(10rem,100%); flex: 1 1 40%; }
 }
+
+.st-key-home_filters [role="group"]:has(input[role="combobox"]) {
+  background: #f7f9f7; border: 1px solid #cbd8ce;
+}
+.st-key-home_filters :is(input[role="combobox"], button[aria-haspopup="listbox"]) { color: #243a2e; }
+.st-key-sidebar_menu [data-testid="stIconMaterial"] { color: #476352; }
+.st-key-sidebar_menu a[href=""] { background: #e4f1e8; box-shadow: inset 3px 0 #23734f; }
+.st-key-app_content [data-testid="stCaptionContainer"] p,
+.st-key-sidebar_identity [data-testid="stCaptionContainer"] p { color: #52655b; }
+[data-rac][role="listbox"], [data-rac][role="option"] { background: white; color: #1a3023; }
+[data-rac][role="option"]:is([data-focused],[data-selected]) { background: #e4f1e8; }
