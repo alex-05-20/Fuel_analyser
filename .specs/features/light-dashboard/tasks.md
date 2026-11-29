@@ -46,8 +46,8 @@ T1 → T2 → T3
 **Requirement**: HOME-02, HOME-03
 **Done when**:
 
-- [ ] Match labels and line colors across six real price indicators. Apply the light chart palette to the trend plot and regional benchmark while preserving the four filter scopes.
-- [ ] Corresponding checks pass.
+- [x] Match labels and line colors across six real price indicators. Apply the light chart palette to the trend plot and regional benchmark while preserving the four filter scopes.
+- [x] Corresponding checks pass.
 
 **Tests**: Integration or browser checks covering HOME-02, HOME-03.
 **Gate**: Quick

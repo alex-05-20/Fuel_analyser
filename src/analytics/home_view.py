@@ -7,10 +7,25 @@ import plotly.graph_objects as go
 from src.analytics.update_control import render as render_update
 from src.analytics.overview import load_overview
 from src.analytics.overview_data import signature, FUELS_ORDER
-from src.analytics.overview_charts import evolution_chart, regional_chart, COLORS, finish
+from src.analytics.overview_charts import evolution_chart, regional_chart, finish
 from src.analytics.monthly_increases import top_increases, increase_chart
 from src.analytics.availability import summarize_availability
 from src.analytics.home_data import year_data, regional_totals, mean_prices, snapshot, filter_snapshot
+
+
+FUEL_INK = {
+    'Gazole': '#007d94', 'SP95': '#986900', 'SP98': '#c44236',
+    'E10': '#197443', 'E85': '#724bb3', 'GPLc': '#ae397c',
+}
+
+
+def light_figure(fig):
+    fig.update_layout(template='plotly_white', paper_bgcolor='#ffffff', plot_bgcolor='#ffffff',
+                      font=dict(color='#243a2e', family='Arial, sans-serif', size=13),
+                      hoverlabel=dict(bgcolor='#ffffff', font_color='#22382a', bordercolor='#bccdc1'))
+    fig.update_xaxes(gridcolor='#e4ebe6', zerolinecolor='#cad8ce', automargin=True)
+    fig.update_yaxes(gridcolor='#e4ebe6', zerolinecolor='#cad8ce', automargin=True)
+    return fig
 
 
 def render(root):
@@ -65,13 +80,14 @@ def render(root):
         return
     means=mean_prices(period)
     st.caption(f'{year} · {regions[region]} · {road_label(network)} · Averages over reported days, not weighted by sales volumes')
-    with st.grid(len(chosen),min_column_width=140):
-        for name in chosen:
-            price=means.get(name,float('nan'))
-            with st.container(border=True,key=f'price_{name}'):
-                st.markdown(f':{dict(Gazole="blue",SP95="orange",SP98="red",E10="green",E85="violet",GPLc="violet")[name]}[**{name}**]')
-                st.metric('Average price',f'{price:.3f} €/L' if pd.notna(price) else '—',label_visibility='collapsed')
-    left,right=st.columns([1.25,1],gap='medium')
+    with st.container(key='price_strip'):
+        with st.grid(len(chosen), min_column_width=122):
+            for name in chosen:
+                price = means.get(name, float('nan'))
+                value = f'{price:.3f}' if pd.notna(price) else '—'
+                st.html(f'<div class="fuel-price"><span class="fuel-name"><i style="background:{FUEL_INK[name]}"></i>{name}</span>'
+                        f'<strong>{value}</strong> <small>€/L</small></div>')
+    left,right=st.columns([1.45,1],gap='medium')
     with left,st.container(border=True,key='panel_home_1'):
         st.subheader('Price trends')
         st.caption('Average monthly prices · €/L')
@@ -80,8 +96,10 @@ def render(root):
         else:
             fig=evolution_chart(displayed)
             fig.data=tuple(t for t in fig.data if t.name in chosen)
+            for trace in fig.data:
+                trace.line.color = FUEL_INK[trace.name]
             fig.update_layout(height=450,legend=dict(font_size=11,y=1.12),margin=dict(t=45,b=30))
-            st.plotly_chart(fig,key='home_evolution',theme=None,width='stretch',alt='Price trends for the dashboard selection')
+            st.plotly_chart(light_figure(fig),key='home_evolution',theme=None,width='stretch',alt='Price trends for the dashboard selection')
     with right,st.container(border=True,key='panel_home_2'):
         st.subheader('Difference from the national average')
         st.caption('Mainland France and Corsica · Same period and road type')
@@ -91,7 +109,7 @@ def render(root):
             fig=regional_chart(mapped,geometry,fuel,national_period)
             fig.update_layout(height=450)
             fig.data[-1].marker.colorbar.title.text='National difference (%)'
-            st.plotly_chart(fig,key='home_map',theme=None,width='stretch',config={'scrollZoom':True,'displaylogo':False},alt='Regional differences from national averages by fuel')
+            st.plotly_chart(light_figure(fig),key='home_map',theme=None,width='stretch',config={'scrollZoom':True,'displaylogo':False},alt='Regional differences from national averages by fuel')
         st.caption('Blue: cheaper · Red: more expensive. Nonlinear contrast; scale depends on the selection. All fuels: equally weighted percentage differences; grey: unselected region or no data.')
     left,right=st.columns([1.25,1],gap='medium')
     with left,st.container(border=True,key='panel_home_3'):
@@ -101,7 +119,8 @@ def render(root):
         if ranking.empty:st.info('No increases between consecutive complete months.')
         else:
             fig=increase_chart(ranking);fig.update_layout(height=440)
-            st.plotly_chart(fig,key='home_increases',theme=None,width='stretch',alt='Ten largest increases for the dashboard selection')
+            fig.data[0].marker.color = [FUEL_INK[name] for name in ranking.fuel]
+            st.plotly_chart(light_figure(fig),key='home_increases',theme=None,width='stretch',alt='Ten largest increases for the dashboard selection')
         st.caption('Partial months excluded. Sourced explanations are in Price analysis → Trends.')
     with right,st.container(border=True,key='panel_home_4'):
         st.subheader('Availability at stations')
@@ -114,9 +133,9 @@ def render(root):
             counts=counts.loc[counts.fuel.isin(chosen)].sort_values('stations')
             if quality['total']==0:st.info('No stations for this selection.')
             else:
-                fig=go.Figure(go.Bar(x=counts.stations,y=counts.fuel,orientation='h',marker_color=[COLORS[f] for f in counts.fuel],text=counts.stations,textposition='outside',cliponaxis=False,customdata=counts.station_percent,hovertemplate='%{y}<br>%{x} stations<br>%{customdata:.1f} % of selected stations<extra></extra>'))
+                fig=go.Figure(go.Bar(x=counts.stations,y=counts.fuel,orientation='h',marker_color='#267454',text=counts.stations,textposition='outside',cliponaxis=False,customdata=counts.station_percent,hovertemplate='%{y}<br>%{x} stations<br>%{customdata:.1f} % of selected stations<extra></extra>'))
                 fig.update_layout(xaxis=dict(title='Stations reporting this fuel as available',range=[0,max(1,counts.stations.max())*1.2]),yaxis_title=None)
-                st.plotly_chart(finish(fig,440),key='home_availability',theme=None,width='stretch',alt='Number of stations reporting each fuel as available')
+                st.plotly_chart(light_figure(finish(fig,440)),key='home_availability',theme=None,width='stretch',alt='Number of stations reporting each fuel as available')
                 st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports. A station may offer several fuels.")
             report=root/'data/quality/current.json'
             if report.exists():
