@@ -28,6 +28,19 @@ def light_figure(fig):
     return fig
 
 
+def snapshot_caption(root):
+    report = root / 'data/quality/current.json'
+    if report.is_file():
+        try:
+            timestamp = json.loads(report.read_text(encoding='utf-8')).get('cleaned_at_utc')
+            date = pd.to_datetime(timestamp, utc=True, errors='coerce')
+            if pd.notna(date):
+                return f'Snapshot prepared {date:%d %b %Y at %H:%M} UTC · Independent of the year filter'
+        except (OSError, ValueError, AttributeError):
+            pass
+    return 'Local snapshot · Preparation date unavailable · Independent of the year filter'
+
+
 def render(root):
     with st.container(key='home_header'):
         title, action=st.columns([3,1.4],vertical_alignment='center')
@@ -124,7 +137,7 @@ def render(root):
         st.caption('Partial months excluded. Sourced explanations are in Price analysis → Trends.')
     with right,st.container(border=True,key='panel_home_4'):
         st.subheader('Availability at stations')
-        st.caption('Latest local snapshot · The year filter does not apply to this snapshot')
+        st.caption(snapshot_caption(root))
         path=root/'data/cleaned/current.parquet'
         if not path.exists():st.info('Local snapshot unavailable.')
         else:
@@ -137,10 +150,6 @@ def render(root):
                 fig.update_layout(xaxis=dict(title='Stations reporting this fuel as available',range=[0,max(1,counts.stations.max())*1.2]),yaxis_title=None)
                 st.plotly_chart(light_figure(finish(fig,440)),key='home_availability',theme=None,width='stretch',alt='Number of stations reporting each fuel as available')
                 st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports. A station may offer several fuels.")
-            report=root/'data/quality/current.json'
-            if report.exists():
-                date=pd.to_datetime(json.loads(report.read_text(encoding='utf-8')).get('cleaned_at_utc'),utc=True)
-                if pd.notna(date):st.caption(f'Snapshot prepared on {date:%d/%m/%Y at %H:%M} UTC. Reported availability, not verified in real time.')
     with st.expander('Scope and methodology'):
         st.write('Last daily report per station and fuel, with no forward filling. Price cards weight monthly averages by reported days. Road denotes source category R, not just national roads. Station metadata comes from each annual archive and may not reflect the date of each price.')
         st.write('The map retains the national reference for the same road type, even when a region is selected. Station coverage and reported days may differ across regions. Partial months contribute to averages and trends, but not to the increase ranking.')

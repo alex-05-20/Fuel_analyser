@@ -31,3 +31,10 @@
 .fuel-name i { width: .6rem; height: .6rem; border-radius: 50%; }
 .fuel-price strong { font-size: clamp(1.45rem,2.3vw,2rem); letter-spacing: -.04em; }
 .fuel-price small { color: #52655b; }
+
+@media (max-width: 850px) {
+  .st-key-app_content [data-testid="stHorizontalBlock"]:has([class*="st-key-panel_home_"]) { flex-direction: column; }
+  .st-key-app_content [data-testid="stHorizontalBlock"]:has([class*="st-key-panel_home_"]) > [data-testid="stColumn"] { width: 100%; flex: 1 1 auto; }
+  .st-key-home_filters [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-home_filters [data-testid="stColumn"] { min-width: min(10rem,100%); flex: 1 1 40%; }
+}

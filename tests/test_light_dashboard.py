@@ -37,3 +37,20 @@ class DashboardTests(unittest.TestCase):
         scale = fig.data[-1].marker
         self.assertAlmostEqual(scale.cmax, 10.)
         self.assertAlmostEqual(scale.cmin, -scale.cmax)
+
+    def test_snapshot(self):
+        import tempfile
+        from src.analytics.home_view import snapshot_caption
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertIn('date unavailable', snapshot_caption(root))
+            quality = root / 'data/quality'
+            quality.mkdir(parents=True)
+            (quality/'current.json').write_text('{"cleaned_at_utc":"2026-10-23T14:34:00Z"}')
+            self.assertIn('23 Oct 2026 at 14:34 UTC', snapshot_caption(root))
+
+    def test_reflow(self):
+        css = (ROOT/'assets/branding/dashboard.css').read_text()
+        self.assertIn('@media (max-width: 850px)', css)
+        self.assertIn('flex-direction: column', css)
+        self.assertIn('flex-wrap: wrap', css)

@@ -60,8 +60,8 @@ T1 → T2 → T3
 **Requirement**: HOME-04, HOME-05
 **Done when**:
 
-- [ ] Distinguish the dated availability snapshot from filtered percentage increases. Reflow the grid and verify the running Dashboard at desktop and narrow widths.
-- [ ] Corresponding checks pass.
+- [x] Distinguish the dated availability snapshot from filtered percentage increases. Reflow the grid and verify the running Dashboard at desktop and narrow widths.
+- [x] Corresponding checks pass.
 
 **Tests**: Integration or browser checks covering HOME-04, HOME-05.
 **Gate**: Full
