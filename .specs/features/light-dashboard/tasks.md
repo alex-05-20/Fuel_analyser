@@ -86,7 +86,7 @@ Proof: run home | test_reflow ok
 ## Handoff
 
 **Dispatched:** Independent Verifier at 5f0e5ca, returned.
-**Walked:** Dashboard at localhost:8765 with 2007–2026 local archives. Four plots at 1560 px. At 390 px charts stack at 319 px with no horizontal overflow.
+**Walked:** Dashboard at localhost:8765 with 2007-2026 local archives. Four plots at 1560 px. At 390 px charts stack at 319 px with no horizontal overflow.
 
 
 **Approved**: 2026-11-29 - user: "oui"
