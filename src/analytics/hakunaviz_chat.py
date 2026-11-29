@@ -15,12 +15,12 @@ from src.analytics.overview_charts import finish
 def completion(messages, tools, key):
     body = dict(model='openai/gpt-oss-20b', messages=messages, tools=tools, temperature=0)
     req = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions',
-        data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+        data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json','User-Agent':'FuelAnalyser-Hakunaviz/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=40) as response:
             return json.load(response)['choices'][0]['message']
     except urllib.error.HTTPError as err:
-        raise ValueError({401:'Check the Groq API key.',429:'Groq quota reached. Try again later.'}.get(err.code,'Groq could not complete this request.')) from None
+        raise ValueError({400:'Groq rejected the analysis request (HTTP 400). Try a shorter question.',403:'Groq denied access (HTTP 403). Check model access.',401:'Check the Groq API key.',429:'Groq quota reached. Try again later.'}.get(err.code,f'Groq returned HTTP {err.code}. Try again later.')) from None
     except (OSError, KeyError, IndexError, TypeError):
         raise ValueError('Cannot reach the AI service or read its response.') from None
 

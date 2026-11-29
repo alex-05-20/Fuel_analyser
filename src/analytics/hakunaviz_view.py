@@ -47,6 +47,7 @@ def saved_charts():
 
 
 def clear_result():
+    st.session_state.pop("hakunaviz_fillup", None)
     st.session_state.pop("hakunaviz_history", None)
     st.session_state.pop('hakunaviz_result', None)
     st.session_state.pop('hakunaviz_question', None)
@@ -95,13 +96,29 @@ def render_workspace(root):
     except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
         key = os.environ.get('GROQ_API_KEY', '')
     if not key:
-        st.info('Department price histograms work locally. Other requests require a Groq API key.')
+        st.info('Fill-up cost trends and department price histograms work locally. Other requests require a Groq API key.')
     with st.container(key='hakunaviz_composer'):
         prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, submit_mode='disable')
     with st.container(key='hakunaviz_privacy'):
         st.caption(f'Local archives {min(years)}–{max(years)} · Six fuels · Plotly charts')
         st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. The full archives stay local.')
     if prompt:
+        from src.analytics.hakunaviz_fillup import interpret, calculate
+        fillup = interpret(prompt, st.session_state.get('hakunaviz_fillup'))
+        if fillup is not None:
+            st.session_state['hakunaviz_question'] = prompt
+            st.session_state['hakunaviz_fillup'] = fillup
+            try:
+                response = calculate(root, fillup)
+                st.session_state['hakunaviz_result'] = response
+                st.session_state.setdefault('hakunaviz_history', []).extend([
+                    dict(role='user',content=prompt),dict(role='assistant',content=response['answer'])])
+                if response['outputs']:
+                    st.session_state.pop('hakunaviz_fillup', None)
+            except (ValueError, OSError, ImportError, KeyError, RuntimeError):
+                st.session_state['hakunaviz_result'] = {'error': 'Local historical prices could not be loaded.'}
+            st.rerun()
+        st.session_state.pop('hakunaviz_fillup', None)
         if time.monotonic() - st.session_state.get('hakunaviz_last_call', 0) < 10:
             st.warning('Please wait a few seconds before submitting another request.')
         else:

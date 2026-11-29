@@ -143,12 +143,23 @@ def render(root):
         else:
             data=filter_snapshot(snapshot(str(path),(path.stat().st_mtime_ns,path.stat().st_size)),network,region)
             counts,quality=summarize_availability(data)
-            counts=counts.loc[counts.fuel.isin(chosen)].sort_values('stations')
-            if quality['total']==0:st.info('No stations for this selection.')
+            counts = counts.loc[counts.fuel.isin(chosen) & counts.stations.gt(0)]
+            if quality['total'] == 0:
+                st.info('No stations for this selection.')
+            elif counts.empty:
+                st.info('No stations reported the selected fuels as available.')
             else:
-                fig=go.Figure(go.Bar(x=counts.stations,y=counts.fuel,orientation='h',marker_color='#267454',text=counts.stations,textposition='outside',cliponaxis=False,customdata=counts.station_percent,hovertemplate='%{y}<br>%{x} stations<br>%{customdata:.1f} % of selected stations<extra></extra>'))
-                fig.update_layout(xaxis=dict(title='Stations reporting this fuel as available',range=[0,max(1,counts.stations.max())*1.2]),yaxis_title=None)
-                st.plotly_chart(light_figure(finish(fig,440)),key='home_availability',theme=None,width='stretch',alt='Number of stations reporting each fuel as available')
+                fig = go.Figure(go.Pie(
+                    labels=counts.fuel, values=counts.stations, sort=False,
+                    marker=dict(colors=[FUEL_INK[name] for name in counts.fuel]),
+                    textinfo='percent', textposition='inside', insidetextfont=dict(color='white'),
+                    customdata=counts.station_percent,
+                    hovertemplate='%{label}<br>%{value:,} stations<br>%{customdata:.1f}% of selected stations<extra></extra>',
+                ))
+                fig.update_layout(legend=dict(orientation='h', y=-0.05))
+                st.plotly_chart(light_figure(finish(fig, 440)), key='home_availability',
+                                theme=None, width='stretch', alt='Share of availability reports by fuel')
+                st.caption('Each station counts once per selected fuel it reports as available.')
                 st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports. A station may offer several fuels.")
     with st.expander('Scope and methodology'):
         st.write('Last daily report per station and fuel, with no forward filling. Price cards weight monthly averages by reported days. Road denotes source category R, not just national roads. Station metadata comes from each annual archive and may not reflect the date of each price.')
