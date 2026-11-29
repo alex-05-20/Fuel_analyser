@@ -1,0 +1,27 @@
+/* Loaded only on the Dashboard. Keep other routes on their existing theme. */
+[data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stMain"] {
+  background: #f5f7f5; color: #192b24; color-scheme: light;
+}
+[data-testid="stHeader"] { background: #f5f7f5; color: #253e32; }
+[data-testid="stSidebar"] { background: #fff; color: #22352b; border-right: 1px solid #dce4de; }
+.st-key-sidebar_shell img { filter: brightness(0); max-width: 170px; }
+.st-key-sidebar_shell { min-height: calc(100dvh - 6rem); }
+.st-key-sidebar_menu a p, .st-key-sidebar_menu a[href$="/donnees"] p { font: 550 1rem/1.4 system-ui,sans-serif; color: #384b41; }
+.st-key-sidebar_menu a { color: #384b41; padding: .6rem .8rem; }
+.st-key-sidebar_menu a[aria-current="page"], .st-key-sidebar_menu a:hover { color: #135b41; background: #e6f2ea; box-shadow: none; }
+.st-key-sidebar_identity p, .st-key-app_content [data-testid="stCaptionContainer"] { color: #52655b; }
+.st-key-app_content, .st-key-sidebar_shell { font-family: system-ui,sans-serif; color: #192b24; }
+.st-key-app_content :is(h1,h2,h3,label,summary), .st-key-sidebar_identity strong { color: #192b24; }
+.st-key-home_header h1 { font: 720 clamp(2rem,3.1vw,2.9rem)/1.12 system-ui,sans-serif; letter-spacing: -.045em; }
+.st-key-home_update_data button { background: #196849; border-color: #196849; color: white; }
+.st-key-home_update_data button:hover { background: #115139; }
+.st-key-app_content [class*="st-key-panel_home_"], .st-key-home_filters, .st-key-price_strip {
+  background: white; border: 1px solid #dbe4dd; border-radius: 16px; padding: clamp(.85rem,1.3vw,1.3rem);
+}
+.st-key-app_content h3 { font-size: 1.22rem; letter-spacing: -.025em; }
+.st-key-home_filters [data-baseweb="select"] > div { background: #f8faf8; color: #20372a; border-color: #cbd8ce; }
+.st-key-home_filters svg { fill: #3a5345; }
+[data-baseweb="popover"] [role="listbox"], [data-baseweb="popover"] [role="option"] { background: white; color: #192b24; }
+[data-baseweb="popover"] [role="option"]:hover, [data-baseweb="popover"] [aria-selected="true"] { background: #e5f0e9; }
+.st-key-app_content details { background: white; color: #26382e; border-color: #dbe4dd; }
+.st-key-app_content :focus-visible, .st-key-sidebar_menu a:focus-visible { outline-color: #17744d; }

@@ -84,6 +84,9 @@ pages=[
     st.Page(method,title='Data & methodology',icon=':material/database:',url_path='donnees',help='Review sources and quality checks, and update local files.'),
 ]
 page=st.navigation(pages,position='hidden')
+if page.title == 'Dashboard':
+    dashboard_css = (ROOT / 'assets/branding/dashboard.css').read_text(encoding='utf-8')
+    st.html(f'<style>{dashboard_css}</style>')
 with st.sidebar:
     with st.container(key='sidebar_shell',gap='small'):
         st.image(str(ROOT/'assets/branding/efrei-white.png'),width='stretch')
