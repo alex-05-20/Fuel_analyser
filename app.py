@@ -42,6 +42,10 @@ pages=[
     st.Page(method,title='Data & methodology',icon=':material/database:',url_path='donnees',help='Review sources and quality checks, and update local files.'),
 ]
 page=st.navigation(pages,position='hidden')
+if page.url_path == 'hakunaviz' and st.session_state.get('previous_page_path') != page.url_path:
+    from src.analytics.hakunaviz_view import clear_result
+    clear_result()
+st.session_state['previous_page_path'] = page.url_path
 stylesheet = ROOT / 'assets/branding/dashboard.css'
 st.html(f'<style>{stylesheet.read_text(encoding="utf-8")}</style>')
 with st.sidebar:

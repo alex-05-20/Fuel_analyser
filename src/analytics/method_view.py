@@ -5,7 +5,6 @@ import streamlit as st
 
 def render(root):
     st.title('Data & methodology')
-    st.caption('Sources, coverage, calculation rules and local data updates.')
     with st.container(border=True,key='panel_method_view_1'):
         st.subheader('Sources and coverage')
         st.link_button('Official price source and licence','https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree')

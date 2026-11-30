@@ -77,7 +77,7 @@ def render_workspace(root):
         return
     saved_charts()
     if not st.session_state.get('hakunaviz_result'):
-        st.html('<div class="hv-hero"><div class="hv-orb">' + logo + '</div><div class="hv-kicker">From questions to insights</div><h1>What would you like to explore?</h1><p>Turn your fuel data into a clear picture.<br>Ask in English or French. Your data does the talking.</p></div>')
+        st.html('<div class="hv-hero"><div class="hv-orb">' + logo + '</div><h1>What would you like to explore?</h1><p>Ask in English or French.</p></div>')
         examples = [
             ('Explore price trends', 'Show monthly prices for all six fuels over all available years.', ':material/show_chart:'),
             ('Compare fuels', 'Compare average prices of all six fuels over all available years.', ':material/bar_chart:'),
@@ -100,7 +100,7 @@ def render_workspace(root):
     with st.container(key='hakunaviz_composer'):
         prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, submit_mode='disable')
     with st.container(key='hakunaviz_privacy'):
-        st.caption(f'Local archives {min(years)}–{max(years)} · Six fuels · Plotly charts')
+        st.caption(f'Local archives {min(years)}–{max(years)}')
         st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. The full archives stay local.')
     if prompt:
         from src.analytics.hakunaviz_fillup import interpret, calculate
@@ -173,15 +173,12 @@ def render_workspace(root):
                             st.download_button('Download CSV',artifact['table'].to_csv(index=False),'analysis.csv','text/csv',key=f'hv_csv_{index}')
                 elif 'clarification' in result:
                     st.text(result['clarification'])
-                    st.caption('Add the detail you want to explore.')
                 else:
                     plan = result['plan']
                     st.subheader(result['title'])
                     road = {'all': 'All road types', 'road': 'Road', 'motorway': 'Motorway'}[plan['network']]
                     dates = 'Latest local snapshot' if plan['kind'] in ('availability', 'department_histogram') else f"{plan['start'] or 'First available month'} → {plan['end'] or 'Last available month'}"
                     st.caption(f"{', '.join(plan['fuels'])} · {regions[plan['region']]} · {road} · {dates}")
-                    if plan['kind'] == 'department_histogram':
-                        st.caption(result['method'])
                     st.plotly_chart(result['fig'], theme=None, width='stretch', key='hakunaviz_chart', alt=result['title'])
                     already_saved = result['chart_id'] in st.session_state.get('hakunaviz_saved', {})
                     st.button('Saved' if already_saved else 'Save chart', key='hakunaviz_save', icon=':material/bookmark:', disabled=already_saved, on_click=save_chart, type='primary')

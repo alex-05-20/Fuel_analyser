@@ -14,7 +14,7 @@ def render(root):
     header, action = st.columns([4, 1], vertical_alignment="center")
     with header:
         st.title("Fuel news in France")
-        st.caption("Prices, supply and regulation · Last 30 days")
+        st.caption("Last 30 days")
     with action:
         manual = st.button("Refresh news", icon=":material/refresh:", type="primary")
     key = os.environ.get("GROQ_API_KEY","")

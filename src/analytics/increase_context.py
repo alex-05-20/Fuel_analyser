@@ -33,7 +33,6 @@ def context_table(ranking):
 def render(ranking):
     import streamlit as st
     st.subheader('Understanding price increases')
-    st.caption('Top 10 increases for the selection · Click a column to sort.')
     from src.analytics.overview_charts import COLORS
     table = context_table(ranking).drop(columns=['Additional source'])
     styled = table.style.map(lambda fuel: f'color: {COLORS[fuel]}; font-weight: bold', subset=['Fuel']).map(lambda value: 'color: #96391f; font-weight: bold', subset=['Increase (%)'])

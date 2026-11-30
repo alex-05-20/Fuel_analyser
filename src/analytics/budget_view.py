@@ -35,7 +35,6 @@ def render(root):
     ROOT = root
     ANNUAL = ROOT / "data/cleaned/historical"
     st.title("Fuel budget")
-    st.caption("Estimate a budget using historical prices and your travel assumptions.")
     years = sorted(int(p.stem) for p in ANNUAL.glob("*.parquet") if (ROOT / "data/quality" / f"{p.stem}.json").exists()) if ANNUAL.exists() else []
     if not years:
         st.error("No local archive found. Place the data folder next to app.py.")

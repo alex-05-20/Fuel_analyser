@@ -35,7 +35,6 @@ def render(root):
     for error in errors:st.warning(error)
     if future.empty:return
     with st.container(border=True,key='panel_prediction_view_1'):
-        st.caption(':material/tune: Forecast display')
         mode=st.segmented_control('Display',['All fuels','One fuel'],default='All fuels',required=True,key='prediction_display')
         available=[f for f in FUELS_ORDER if f in set(future.fuel)]
         if mode=='One fuel':chosen=[st.selectbox('Fuel',available,key='prediction_fuel')]

@@ -92,7 +92,6 @@ def render(root):
         with st.expander('Details'):st.code(str(exc))
         return
     means=mean_prices(period)
-    st.caption(f'{year} · {regions[region]} · {road_label(network)} · Averages over reported days, not weighted by sales volumes')
     with st.container(key='price_strip'):
         with st.grid(len(chosen), min_column_width=122):
             for name in chosen:
@@ -103,7 +102,6 @@ def render(root):
     left,right=st.columns([1.45,1],gap='medium')
     with left,st.container(border=True,key='panel_home_1'):
         st.subheader('Price trends')
-        st.caption('Average monthly prices · €/L')
         displayed=period.loc[period.fuel.isin(chosen)]
         if displayed.empty or not displayed.price.notna().any():st.info('No prices available for this selection.')
         else:
@@ -127,7 +125,6 @@ def render(root):
     left,right=st.columns([1.25,1],gap='medium')
     with left,st.container(border=True,key='panel_home_3'):
         st.subheader('Largest monthly price increases')
-        st.caption('Top 10 · Each fuel compared with its own previous month')
         ranking=top_increases(monthly,fuel=None if fuel=='All fuels' else fuel,year=None if year=='All years' else int(year))
         if ranking.empty:st.info('No increases between consecutive complete months.')
         else:
@@ -160,7 +157,7 @@ def render(root):
                 st.plotly_chart(light_figure(finish(fig, 440)), key='home_availability',
                                 theme=None, width='stretch', alt='Share of availability reports by fuel')
                 st.caption('Each station counts once per selected fuel it reports as available.')
-                st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports. A station may offer several fuels.")
+                st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports.")
     with st.expander('Scope and methodology'):
-        st.write('Last daily report per station and fuel, with no forward filling. Price cards weight monthly averages by reported days. Road denotes source category R, not just national roads. Station metadata comes from each annual archive and may not reflect the date of each price.')
+        st.write('Last daily report per station and fuel, with no forward filling. Price cards weight monthly averages by reported days, not by sales volume. Road denotes source category R, not just national roads. Station metadata comes from each annual archive and may not reflect the date of each price.')
         st.write('The map retains the national reference for the same road type, even when a region is selected. Station coverage and reported days may differ across regions. Partial months contribute to averages and trends, but not to the increase ranking.')
