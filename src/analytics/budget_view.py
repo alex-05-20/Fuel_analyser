@@ -40,11 +40,19 @@ def render(root):
         st.error("No local archive found. Place the data folder next to app.py.")
         st.stop()
     today = datetime.now(ZoneInfo('Europe/Paris')).date()
+    incoming = st.session_state.pop("incoming_fuel_event", None)
+    if incoming:
+        month, name, _, _ = incoming
+        start = pd.Timestamp(month)
+        if start.year in years:
+            st.session_state.update({"budget_year": start.year, "fuel": name, "territory": "France", "road": "Tous",
+                                     "budget_event_reference": incoming})
+            st.session_state.pop(f"budget_ytd_period_{start.year}_{today.isoformat()}", None)
     with st.container(border=True,key='panel_budget_view_1'):
         st.subheader('1 · Choose reference prices')
         controls = st.container()
     a,b,c,d = controls.columns(4)
-    year = a.selectbox("Year", years, index=years.index(today.year) if today.year in years else len(years)-1, key="budget_year")
+    year = a.selectbox("Year", years, index=0 if "budget_year" in st.session_state else (years.index(today.year) if today.year in years else len(years)-1), key="budget_year")
     folder = ANNUAL
     try:
         report = json.loads((ROOT / "data/quality" / f"{year}.json").read_text(encoding="utf-8"))
@@ -54,10 +62,14 @@ def render(root):
         st.error("Unable to read archive: check local files and Python dependencies.")
         st.stop()
     fuels = sorted(report["fuel_counts"])
-    fuel = b.selectbox("Fuel", fuels, index=fuels.index("Gazole") if "Gazole" in fuels else 0, key="fuel")
+    fuel = b.selectbox("Fuel", fuels, index=fuels.index("Gazole") if "fuel" not in st.session_state and "Gazole" in fuels else 0, key="fuel")
     territory = c.selectbox("Area · postal code", ["France"] + sorted(stations["Area"].dropna().unique()), key="territory")
     road = d.selectbox("Road type", ["Tous", "Route", "Autoroute"], key="road",format_func=road_label)
     first, last, initial_period = default_period(year, report['last_price_date'], today)
+    reference = st.session_state.get("budget_event_reference")
+    if reference and reference[0].startswith(f"{year}-"):
+        start = pd.Timestamp(reference[0])
+        initial_period = (start.date(), min((start + pd.offsets.MonthEnd()).date(), last))
     a,c = controls.columns([3,1])
     period = a.date_input("Period", initial_period, min_value=first, max_value=last, key=f"budget_ytd_period_{year}_{today.isoformat()}")
     litres = c.number_input("Tank volume (L)", 1, 200, 50, key="litres")
@@ -99,6 +111,16 @@ def render(root):
         left, right = st.columns(2)
         km=left.number_input("Kilometres per month",0,50000,1000,100,key="km")
         consumption=right.number_input("Consumption (L/100 km)",0.1,50.0,6.0,0.1,key="consumption")
+        event = st.session_state.get("budget_event_reference")
+        if event:
+            month, name, previous, current = event
+            start = pd.Timestamp(month)
+            if (fuel == name and territory == "France" and road == "Tous"
+                    and tuple(period) == (start.date(), (start + pd.offsets.MonthEnd()).date())):
+                volume = km * consumption / 100
+                difference = volume * (current - previous)
+                st.metric(f"{name} · {start:%B %Y} vs {(start - pd.DateOffset(months=1)):%B %Y}",
+                          f"{difference:+.2f} €/month", help="Observed national monthly price difference × your monthly fuel use.")
         shock=st.slider("Price change scenario (%)",-50,100,10,key="shock")
         base=km*consumption/100*mean
         a,b=st.columns(2)

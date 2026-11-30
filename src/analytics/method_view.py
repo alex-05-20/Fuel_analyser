@@ -24,7 +24,7 @@ def render(root):
         st.write('Exact duplicates count only once. Invalid, conflicting or out-of-year reports are excluded from analyses. The 0.20–5 €/L threshold is a precautionary outlier rule, not an official standard. Source observations are retained.')
         st.write('Trends and heatmap: monthly averages of daily averages. Map: average regional daily prices over the period, using 2026 regional boundaries. Stations are matched using coordinates; unlocated stations do not contribute to the map.')
         st.write('Budget: average of daily averages over the selected period, applied to the entered mileage and consumption. Area is derived from the postal code; 20 groups Corsica. The price-change scenario is an assumption, not a forecast.')
-        st.write('Forecast: gradient boosting compared with a seasonal baseline. Time-based validation followed by a separate final test. Training ends in October 2026; forecasts cover November 2026 to October 2027. Error bands are indicative.')
+        st.write('Forecast: gradient boosting compared with a seasonal baseline. Time-based validation followed by a separate final test. Training uses the latest complete month in the local archive to estimate the following twelve months. Error bands are indicative.')
         st.caption('Nominal prices, not weighted by sales. Station coverage varies. Charts do not prove political or economic causes of price changes. A missing report does not prove closure or shortage.')
         with st.expander('Map attribution'):
             source=root/'assets/maps/SOURCE.md'

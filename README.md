@@ -4,21 +4,31 @@ Projet étudiant : analyse de l’évolution des prix des carburants en France d
 
 ## Installation et lancement
 
-Depuis la racine :
+Depuis la racine, avec Python 3.14 64 bits sous Windows (configuration du projet) :
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
-# ou pour analyser les données :
+# Pour travailler aussi dans les notebooks, installer les outils supplémentaires :
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
 .\.venv\Scripts\python.exe -m jupyterlab notebooks/exploration_annuelle.ipynb
 ```
 
-Sur macOS/Linux, remplacer `.venv\Scripts\python.exe` par `.venv/bin/python`. L’installation initiale des bibliothèques nécessite Internet. Une fois installées, le dashboard et le notebook lisent les données locales. Le fond de carte est local.
+Sur macOS/Linux, remplacer `.venv\Scripts\python.exe` par `.venv/bin/python`. Pour une première installation hors ligne sur un PC Windows de même architecture et version Python, utiliser les paquets préparés dans `dist/wheels`. Après création de l’environnement :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --no-index --find-links dist/wheels -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Pour préparer ces paquets sur un poste connecté compatible, utiliser `python -m pip download --only-binary=:all: --dest dist/wheels -r requirements.txt`. Pour inclure également JupyterLab hors ligne, remplacer `requirements.txt` par `requirements-notebook.txt` au téléchargement et à l’installation. Python doit déjà être installé. Le tableau de bord lit les données et la carte sur disque.
 
 ## Dashboard principal
 
-Accueil : six prix moyens, évolution, écarts régionaux, dix plus fortes hausses mensuelles et disponibilité par carburant. Filtres communs : année, carburant, territoire et type de route (tous par défaut). La disponibilité décrit uniquement le dernier instantané local et ne dépend pas de l’année historique choisie.
+Accueil : six prix moyens, évolution, écarts régionaux, dix plus fortes hausses mensuelles et disponibilité par carburant. Filtres communs : année, carburant, territoire et type de route (tous par défaut). Avec « All years », la disponibilité décrit le dernier instantané local. Pour une année sélectionnée, le graphique compte les stations qui ont déclaré un prix valide pour chaque carburant.
+
+**Question étudiée.** Quand le carburant augmente, de combien un automobiliste devrait-il ajuster son budget mensuel ? Dans le Dashboard, choisir le carburant, le territoire et la période. Le classement traduit la plus forte hausse observée en coût supplémentaire pour 50 L. Vérifier sa durée dans **Price analysis**, puis tester un scénario de même ampleur dans **Budget** avec son kilométrage et sa consommation. Un épisode historique sert de scénario de sensibilité.
 
 Les moyennes de prix pondèrent chaque moyenne mensuelle par son nombre de jours renseignés. Le classement des hausses exclut les mois partiels. Les synthèses par route et région sont préparées au premier accès, puis conservées dans `data/analytics/dashboard/` ; les données sources restent intactes. Le fond de carte et le logo EFREI sont locaux ; attribution dans `assets/branding/SOURCE.md`.
 
@@ -103,15 +113,15 @@ Aucun ZIP n’est créé pendant le développement. `python -B -m scripts.packag
 
 ## Ouvrir les notebooks sous Windows
 
-Double-cliquer sur `ouvrir_analyses.cmd` pour ouvrir les analyses avec l’environnement du projet. Le noyau des trois notebooks est `Python - Fuel analyser`. Si un notebook était déjà ouvert avant une modification des dépendances, redémarrer son noyau avant de relancer les cellules.
+Depuis la racine, lancer `.\.venv\Scripts\python.exe -m jupyterlab notebooks/analyses.ipynb` après installation des dépendances notebook. Choisir le noyau Python de l’environnement du projet.
 
 Diagnostic confirmé le 19 novembre 2026 : PyArrow 26.0.1 du Python général échouait au chargement de `_acero`, bloqué par le contrôle d’application Windows. PyArrow 24.0.0 fonctionne dans cet environnement et dans `.venv` ; cette version est déjà fixée dans les dépendances Windows. Aucune règle de sécurité Windows n’a été modifiée.
 
 Les courbes et cartes enregistrées se consultent directement. Leur recalcul sur toutes les archives prend plusieurs minutes.
 
-## Accueil Plotly
+## Analyse des prix
 
-L’accueil sombre propose trois onglets : Évolution (six carburants sur toutes les années), Carte (prix moyens régionaux sur toute la période) et Grille (années × mois). La carte et la grille disposent de sélecteurs de carburant indépendants. Des panneaux sont réservés aux prochains graphiques.
+Dans **Price analysis**, sélectionner une hausse parmi les dix plus fortes de la période. Les quatre chapitres suivent cet épisode du prix national au budget local. Le premier associe les hausses à leur contexte documenté, le deuxième compare les six carburants et les mêmes mois des autres années, le troisième compare régions, dispersion des prix et couverture des stations. Le dernier calcule la différence de dépense à volume mensuel constant par rapport au mois précédent la hausse. Seuls les mois observés et calendaires complets entrent dans ce scénario.
 
 Les synthèses locales sont préparées avec `python -B -m scripts.prepare_dashboard` et stockées dans `data/analytics/`. Elles sont recalculées si les archives, rapports, contours ou règles de qualité changent. Aucun téléchargement n’est nécessaire. La carte Plotly embarque les contours locaux et ne charge pas de fond externe. Les stations non rattachables ne participent pas aux moyennes régionales.
 
@@ -119,16 +129,15 @@ Démarrer depuis la racine du projet avec `.\.venv\Scripts\python.exe -m streaml
 
 ## Prédiction à douze mois
 
-La page Prédiction estime novembre 2026 à octobre 2027 pour les six carburants, un par un ou ensemble. L’entraînement s’arrête volontairement à octobre 2026, même après une mise à jour des sources. Les mois partiels sont exclus. Un gradient boosting par carburant prédit récursivement les prix à partir de retards, moyennes passées et variables saisonnières.
+La page Prédiction estime les douze mois suivant le dernier mois complet des archives pour les six carburants, un par un ou ensemble. Une mise à jour des archives décale la prévision dès qu’un mois supplémentaire est complet. Les mois partiels sont exclus. Un gradient boosting par carburant prédit récursivement les prix à partir de retards, moyennes passées et variables saisonnières.
 
-Deux fenêtres de validation de douze mois couvrent novembre 2023 à octobre 2025. Le test final, novembre 2025 à octobre 2026, reste séparé. La référence répète le prix du même mois de l’année précédente. Les deux MAE sont affichées, y compris lorsque la référence est meilleure. Les modèles finaux sont ensuite réentraînés jusqu’à octobre 2026.
+Deux fenêtres de validation de douze mois précèdent le test final, réservé aux douze derniers mois complets. La référence répète le prix du même mois de l’année précédente. Les deux MAE sont affichées, y compris lorsque la référence est meilleure. Les modèles finaux sont ensuite réentraînés jusqu’au dernier mois complet.
 
 Les bandes utilisent le 90e percentile des erreurs absolues des fenêtres de validation, tous horizons confondus : bandes indicatives, sans garantie de couverture à 90 %. Leur couverture réelle est mesurée sur le test final. Pas de variables économiques ou politiques externes ni de causalité revendiquée. Une rupture de la série mensuelle limite l’entraînement à la dernière séquence consécutive ; aucune valeur manquante n’est inventée.
 
 ## Navigation Streamlit
 
-Quatre pages : **Analyse des prix** (onglets Évolution, Carte, Grille), **Prédiction**, **Budget**, **Données et méthode**. Les anciennes pages Évolution historique et Analyse géographique ont été supprimées. Les filtres du budget sont propres à cette page. Les sources, rapports qualité et la commande de mise à jour sont regroupés dans Données et méthode.
-
+Le menu comprend **Dashboard**, **Price analysis**, **Forecast**, **Budget**, **Hakunaviz**, **News**, **Data & methodology** et **Recommendations**. Les filtres de Budget sont propres à cette page. News peut afficher une édition enregistrée hors ligne. L’actualisation des nouvelles nécessite une connexion.
 
 ### Analyses complémentaires
 
@@ -137,12 +146,6 @@ Quatre pages : **Analyse des prix** (onglets Évolution, Carte, Grille), **Préd
 - Budget : prix mensuel moyen des jours disponibles multiplié par 50 litres, selon les filtres existants. Le volume reste fixe à 50 L pour ce graphique ; les mois aux bornes de la période peuvent être partiels. Ce n’est pas une comparaison à distance parcourue égale.
 
 
-## Hakunaviz: optional AI chart assistant
+## Hakunaviz
 
-Open **Hakunaviz** to request a visualization in English or French. Supported analyses: monthly price curves, fuel comparisons, a single-fuel year/month heatmap, mainland regional gaps, current station availability and the ten largest monthly increases. Price curves, comparisons and heatmaps also support a fixed 50 L cost. Every request is independent and replaces the current result. Click **Save chart** to keep it under **Saved charts** for the current Streamlit session. **Open** restores the saved figure and data without another AI call. **New chart** preserves saved charts. Session saves are not written to disk or shared between sessions; closing/reloading the session can erase them. Download the CSV to retain the data.
-
-An Internet connection and a Groq API key are required only for this page. Store the key locally in `.streamlit/secrets.toml` as `GROQ_API_KEY = "your-key"`, or set the `GROQ_API_KEY` environment variable. Never commit or distribute this file. The offline delivery excludes credentials. The configured model is `openai/gpt-oss-20b`; no additional Python dependency is required. Use your Groq free plan without activating paid billing; availability and shared account quotas remain subject to the provider.
-
-Only the question and a catalogue of years, fuel names, regions and supported calculations are sent to Groq. Historical price records remain local. Model responses are restricted to a JSON schema and validated against an allowlist; no generated code or SQL is executed. Calculations reuse the dashboard aggregates. Missing periods are not filled, partial months remain labelled, and availability refers only to the latest snapshot. The regional map compares each selected fuel with its national average and then averages gaps equally. The assistant cannot verify economic causes or produce arbitrary analyses outside this catalogue.
-
-Reference: https://console.groq.com/docs/structured-outputs
+Les questions peuvent être posées en français ou en anglais. Une nouvelle visite ouvre un graphique vierge. Les graphiques enregistrés restent disponibles dans la session, et leurs données peuvent être exportées en CSV. Certaines demandes, dont le coût d’un plein et les histogrammes départementaux pris en charge, sont traitées localement. Les autres questions nécessitent Internet et une clé Groq configurée localement dans `.streamlit/secrets.toml` ou dans la variable `GROQ_API_KEY`. Groq peut recevoir la question, le contexte récent et les résultats utiles, y compris des détails de station si nécessaire. Les archives complètes restent locales.

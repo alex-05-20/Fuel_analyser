@@ -3,19 +3,21 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor
 
-CUTOFF = pd.Timestamp('2026-10-01')
 HORIZON = 12
 
 
 def monthly_series(monthly, fuel):
-    frame=monthly.loc[monthly.fuel.eq(fuel) & monthly.month.le(CUTOFF)].copy()
+    cutoff = monthly.loc[monthly.partial.eq(False), "month"].max()
+    if pd.isna(cutoff):
+        raise ValueError(f"{fuel} : no complete month in the archive.")
+    frame=monthly.loc[monthly.fuel.eq(fuel) & monthly.month.le(cutoff)].copy()
     frame.loc[frame['partial'].fillna(True), 'price']=np.nan
     if frame.empty: raise ValueError(f'{fuel} : no observations before the cutoff date.')
-    series=frame.set_index('month')['price'].reindex(pd.date_range(frame.month.min(),CUTOFF,freq='MS')).astype(float)
+    series=frame.set_index('month')['price'].reindex(pd.date_range(frame.month.min(),cutoff,freq='MS')).astype(float)
     # Never invent a missing monthly price. Use the contiguous observed tail.
     missing=np.flatnonzero(~np.isfinite(series.to_numpy()) | series.le(0).to_numpy())
     if len(missing): series=series.iloc[missing[-1]+1:]
-    if len(series)<72: raise ValueError(f'{fuel} : fewer than 72 usable consecutive months through October 2026.')
+    if len(series)<72: raise ValueError(f'{fuel} : fewer than 72 usable consecutive months through {cutoff:%B %Y}.')
     return series
 
 

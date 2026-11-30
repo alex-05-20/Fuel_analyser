@@ -54,3 +54,34 @@
 .st-key-sidebar_identity { padding: 2rem 0 .75rem; }
 .st-key-app_content button { min-height: 42px; }
 .st-key-app_content [role="tab"] { padding: .6rem 1rem; }
+
+/* Compact desktop dashboard and readable navigation. */
+[data-testid="stMainBlockContainer"]:has(.st-key-home_header) {
+  max-width:1920px; padding:calc(3.75rem + 12px) clamp(.8rem,1.3vw,1.5rem) 1rem;
+}
+[data-testid="stSidebarUserContent"]:has(.st-key-sidebar_shell) {padding-top:.5rem;}
+.st-key-sidebar_menu a p, .st-key-sidebar_menu a[href$="/donnees"] p {
+  font-size:1.5rem; line-height:1.2; white-space:normal; overflow-wrap:break-word;
+}
+.st-key-sidebar_menu a {height:auto;}
+.st-key-app_content .st-key-panel_home_impact {background:#232622;border-color:#232622;}
+.st-key-panel_home_impact :is(h3,p,span,strong) {color:#f6faf6;}
+.st-key-panel_home_impact a {background:#354239; border-radius:.5rem;}
+.st-key-panel_home_impact .budget-difference {display:grid;gap:.15rem;}
+.budget-difference strong {font:650 clamp(2.15rem,3vw,3rem)/1.1 system-ui;font-variant-numeric:tabular-nums;}
+.st-key-panel_home_impact .budget-difference span {color:#dae4dc;}
+
+.st-key-app_content :is(.st-key-home_filters,.st-key-price_strip,[class*="st-key-panel_home_"]) {
+  padding:.55rem .8rem; border-radius:11px;
+}
+.st-key-home_header {padding-bottom:.75rem;}
+.st-key-home_header h1 {margin:0; padding:.15rem 0;}
+.st-key-app_content [class*="st-key-panel_home_"] h3 {margin:0; padding:.2rem 0; line-height:1.25;}
+.st-key-price_strip .fuel-price {padding:.1rem .25rem;}
+.st-key-price_strip .fuel-name {margin-bottom:.1rem;}
+.st-key-home_filters label {margin-bottom:0;}
+@media (min-width:851px) {
+  .st-key-panel_home_impact .budget-difference {gap:0;}
+}
+
+.st-key-app_content .st-key-panel_home_summary h3 {padding-bottom:.85rem;}

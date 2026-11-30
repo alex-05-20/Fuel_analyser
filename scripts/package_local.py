@@ -6,8 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 
-def main():
-    root = Path(__file__).resolve().parents[1]
+def delivery_files(root):
     names = ["notebooks/analyses.ipynb", "notebooks/exploration_annuelle.ipynb", "notebooks/audit_qualite.ipynb", "README.md", "requirements.txt", "requirements-notebook.txt", "src/__init__.py", "src/pipeline.py", "app.py", ".streamlit/config.toml", "assets/maps/regions_france.geojson", "assets/maps/SOURCE.md", "assets/branding/dashboard.css", "assets/branding/efrei-white.png", "assets/branding/hakunaviz.svg", "assets/branding/SOURCE.md"]
     names += [f"scripts/{name}.py" for name in ("refresh_prices", "prepare_prices", "download_annual", "prepare_annual", "update_local", "prepare_dashboard", "package_local")]
     for folder in ("src/ingestion", "src/processing", "src/storage", "src/analytics", "tests"):
@@ -15,10 +14,18 @@ def main():
     for folder in ("data/raw/annual", "data/raw/snapshots", "data/raw/legacy_collections", "data/cleaned", "data/quality"):
         names += [p.relative_to(root).as_posix() for p in (root / folder).rglob("*") if p.is_file() and p.suffix in (".zip", ".csv", ".parquet", ".json")]
     names += [name for name in ("data/last_update.json", "assets/news/offline.json") if (root / name).exists()]
+    names.append("docs/qualite_donnees.md")
+    names.extend(p.relative_to(root).as_posix() for p in (root / "dist/wheels").glob("*.whl"))
     names = sorted(set(names))
     for source in (root / "data/raw/annual").glob("*.zip"):
         if f"data/cleaned/historical/{source.stem}.parquet" not in names:
             raise ValueError(f"Historique nettoyé manquant : {source.stem}")
+    return names
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    names = delivery_files(root)
     out = root / "dist"
     out.mkdir(exist_ok=True)
     target = out / "Fuel_analyser_local.zip"

@@ -1,4 +1,4 @@
-"""New dark overview, three Plotly tabs and reserved chart spaces."""
+"""Explore price shocks, geographic benchmarks and year-on-year comparisons."""
 import json
 import pandas as pd
 import streamlit as st
@@ -26,15 +26,9 @@ def fuel_selector(label, key, options=None):
     return st.selectbox(label, options, key=key, on_change=remember)
 
 
-def reserved(count=2):
-    with st.container(horizontal=True):
-        for _ in range(count):
-            with st.container(border=True,height=90):
-                st.empty()
-
-
-def render(root):
+def render(root, budget_page=None):
     st.title('Fuel prices in France')
+    st.write('How did French pump prices move during economic shocks and policy changes, and what did drivers pay?')
     files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
     if not files:
         st.info('No local archives available. Prepare the data to display charts.')
@@ -42,74 +36,16 @@ def render(root):
     try:
         stamps=tuple(signature(root,p) for p in files)
         with st.spinner('Preparing local summaries. The first calculation may take several minutes…'):
-            monthly,regional=load_overview(root,stamps)
+            monthly,_=load_overview(root,stamps)
         geometry=json.loads((root/'assets/maps/regions_france.geojson').read_text(encoding='utf-8'))
     except (OSError,ValueError,ImportError,RuntimeError) as exc:
         st.error('Unable to prepare charts. Check local data and use the project Python environment.')
         with st.expander('Error details'):st.code(str(exc))
         return
-    reports=[json.loads((root/'data/quality'/f'{p.stem}.json').read_text(encoding='utf-8')) for p in files]
-    end=max(pd.Timestamp(r['last_price_date']) for r in reports)
-    evolution,carte,grille=st.tabs(['Trends','Map','Heatmap'],key='overview_tab',on_change='rerun')
-    if evolution.open:
-        with evolution:
-            with st.container(border=True,key='panel_overview_1'):
-                st.subheader('Monthly average prices by fuel')
-                st.plotly_chart(evolution_chart(monthly),key='fuel_evolution',theme=None,width='stretch',alt='Monthly price trends for all six fuels across all available years')
-            with st.container(border=True,key='panel_overview_2'):
-                from src.analytics.monthly_increases import top_increases, increase_chart
-                st.subheader('Top 10 monthly price increases')
-                year = fuel_selector('Year for monthly increases', 'increase_year', ['All years'] + [p.stem for p in reversed(files)])
-                ranking = top_increases(monthly, year=None if year == 'All years' else int(year))
-                if ranking.empty:
-                    st.info('No increases can be calculated between consecutive complete months for this selection.')
-                else:
-                    st.plotly_chart(increase_chart(ranking), key='monthly_increases', theme=None, width='stretch', alt=f'Top {len(ranking)} largest monthly increases across the six fuels : {year}, as percentages')
-                    from src.analytics.increase_context import render as render_context
-                    render_context(ranking)
-                    if len(ranking) < 10:
-                        st.caption(f'{len(ranking)} increases available for this selection.')
-                st.caption('Calculation: 100 × (monthly price / previous-month price − 1). Partial months, missing prices and decreases are excluded; missing months are never bridged. Averages use reported days: station coverage may vary.')
-            from src.analytics.story_charts import render_persistence
-            render_persistence(monthly, ranking)
-            reserved(count=1)
-    if carte.open:
-        with carte:
-            with st.container(border=True,key='panel_overview_3'):
-                st.subheader('Regional price differences')
-                year_control,fuel_control=st.columns(2)
-                with year_control: year=fuel_selector('Map year','map_year_filter',['All years']+[p.stem for p in files])
-                with fuel_control: fuel=fuel_selector('Map fuel','map_fuel_filter',['All fuels']+FUELS_ORDER)
-                if year=='All years':map_monthly,map_regional=monthly,regional
-                else:
-                    path=root/'data/cleaned/historical'/f'{year}.parquet'
-                    map_monthly,map_regional=load_map_year(root,str(path),signature(root,path))
-                st.caption('Blue: below the national average. Red: above it.')
-                if map_regional.empty:st.info('No prices matched to a region for this selection.')
-                else:st.plotly_chart(regional_chart(map_regional,geometry,fuel,map_monthly),key='fuel_map',theme=None,width='stretch',config={'scrollZoom':True,'displayModeBar':True,'displaylogo':False},alt=f'Regional differences from the national average : {fuel}, {year}')
-                with st.expander('Map scale, coverage and sources'):
-                    st.caption('All fuels: equally weighted differences between each fuel and its own national average. Only fuels with data contribute; hover to see their count.')
-                    st.caption('Mainland France and Corsica. Nonlinear contrast is stronger near zero: small differences are more visible without changing percentage values. The scale remains symmetric and depends on the selection. Grey: no data. Regions may cover different days and fuels; compare coverage before drawing conclusions.')
-                    st.caption('Local 2026 boundaries: IGN / OpenStreetMap, ODbL. Overseas territories are not shown; the national reference is unchanged. Availability charts below use the latest local snapshot.')
-            from src.analytics.story_charts import render_dispersion
-            render_dispersion(root, files, geometry)
-            from src.analytics.availability import render as render_availability
-            render_availability(root)
-            reserved(count=1)
-    if grille.open:
-        with grille:
-            with st.container(border=True,key='panel_overview_4'):
-                title,control=st.columns([3,1],vertical_alignment='bottom')
-                title.subheader('Compare years month by month')
-                with control: fuel=fuel_selector('Heatmap fuel','grid_fuel')
-                st.caption('Lighter colours indicate higher prices.')
-                st.plotly_chart(grid_chart(monthly,fuel),key='fuel_grid',theme=None,width='stretch',alt=f'Monthly {fuel} prices in a year-by-month heatmap')
-                st.caption('Empty cell: no usable data or unavailable month. Partial months are listed below.')
-            reserved()
-    partial=monthly.loc[monthly['partial'] & monthly.price.notna(),'month'].drop_duplicates()
-    if not partial.empty:st.caption('Partial months: '+', '.join(partial.dt.strftime('%m/%Y'))+'.')
-    with st.expander('Understanding the calculations'):
-        st.write(f'Archive coverage: {files[0].stem}–{files[-1].stem}. Latest price report: {end:%d/%m/%Y}.')
-        st.write('Last report per station, fuel and day. Invalid reports are not replaced with earlier prices. No forward filling.')
-        st.write('Trends and heatmap: monthly averages of daily averages. Map: average of regional daily averages over reported days, using 2026 regional boundaries.')
-        st.caption('Nominal prices, not weighted by sales volumes. Station coverage varies; differences do not establish political or economic causation. Prices outside [0.20, 5] €/L and conflicting reports are excluded under the project quality policy.')
+    from src.analytics.price_story import render_story
+    from src.analytics.national_story import render_national
+    view = st.radio("Price analysis view", ["National overview", "Investigate a price rise"], horizontal=True)
+    if view == "National overview":
+        render_national(monthly, budget_page)
+    else:
+        render_story(root, files, geometry, monthly, budget_page)

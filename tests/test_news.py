@@ -31,7 +31,8 @@ class NewsTests(unittest.TestCase):
         with patch("src.analytics.news_view.refresh",return_value=(result,"")) as call:
             app=AppTest.from_string(code).run()
             self.assertFalse(app.exception)
-            self.assertEqual([s.value for s in app.subheader],["What could change pump prices?","Source articles"])
+            self.assertEqual([s.value for s in app.subheader],["Source articles","What could change pump prices?"])
+            self.assertTrue(any(link.label == "Carburant en France" for link in app.get("link_button")))
             app.button[0].click().run()
             self.assertTrue(call.call_args.args[-1])
 
@@ -96,7 +97,7 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(edition['previous_summary'],previous)
         self.assertTrue(edition['events'])
     def test_news_ac_14(self):
-        self.collect.side_effect=[[],OSError(),[]]
+        self.collect.side_effect=[OSError()] + [[] for _ in range(len(SOURCES)-1)]
         self.assertIn('Partial',refresh(self.root,now=NOW)[1])
         self.collect.side_effect=None
         self.collect.return_value=[]

@@ -19,7 +19,7 @@ def episode_window(monthly, fuel, peak):
     return data
 
 
-def render_persistence(monthly, ranking):
+def render_persistence(monthly, ranking, budget_page=None):
     with st.container(border=True,key='panel_story_charts_1'):
         st.subheader('A temporary spike or a lasting increase?')
         if ranking.empty:
@@ -52,7 +52,21 @@ def render_persistence(monthly, ranking):
         context = CONTEXT.get((peak.strftime('%Y-%m'),fuel))
         if context:
             st.caption('Documented context : '+context[0])
-        st.caption('This view describes price persistence; it does not measure the causal effect of an event. Station coverage varies.')
+        st.subheader('What would this mean for a driver?')
+        base_price = data.at[peak - pd.DateOffset(months=1), 'price']
+        impact = 50 * (data.at[peak, 'price'] - base_price)
+        st.write(f'At the average price in {peak:%B %Y}, one 50 L fill-up of {fuel} cost €{impact:.2f} extra.')
+        if observed.empty:
+            st.write('Use that extra amount as a one-month budget scenario. Check again when another complete month is available.')
+        else:
+            latest = observed.index[-1]
+            residual = 50 * (data.at[latest, 'price'] - base_price)
+            st.write(f'By {latest:%B %Y}, the difference was €{abs(residual):.2f} '
+                     f'{"above" if residual >= 0 else "below"} the pre-rise cost per fill-up. '
+                     'For a historical budget scenario, multiply that difference by the number of fill-ups in the month.')
+        if budget_page is not None:
+            st.page_link(budget_page, label='Test a scenario with your mileage and consumption', icon=':material/calculate:')
+
 
 
 def station_months(events):

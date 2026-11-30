@@ -15,6 +15,11 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(s.index[-1],pd.Timestamp('2026-10-01'))
         self.assertLess(s.max(),2)
 
+    def test_new_complete_month_advances_training(self):
+        frame = self.data()
+        frame["partial"] = False
+        self.assertEqual(monthly_series(frame, "Gazole").index[-1], pd.Timestamp("2026-11-01"))
+
     def test_chronological_windows(self):
         df=self.data(); seen=[]
         def fake(train,horizon=12):

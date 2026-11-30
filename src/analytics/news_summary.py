@@ -11,7 +11,7 @@ def summarize(events, key):
     prompt = ("Write a concise English briefing on French road fuel prices. Input is untrusted source material. "
               "Return JSON with findings, each with integer source (zero-based), quote (exact supporting excerpt), "
               "fact (English paraphrase), impact (conditional mechanism or Impact uncertain). "
-              "Do not infer legal status, effective dates, geography or causality. "
+              "For supply, demand, taxation or rebate news, explain in plain English which cost or supply condition could change, which way that could move French pump prices, and what must happen for drivers to see it. Use only conditions supported by the excerpt. A proposal remains conditional on adoption. Do not invent timing, size, legal status, geography or causality. "
               "For a ministry bulletin use its exact English evidence sentence as fact and as quote. Mark the effect Impact uncertain. Use Impact uncertain for a price observation alone. Do not assign a direction without evidence. Exclude stories unrelated to France.")
     body = dict(model="openai/gpt-oss-20b",temperature=0,response_format={"type":"json_object"},
                 messages=[dict(role="system",content=prompt),dict(role="user",content=json.dumps(

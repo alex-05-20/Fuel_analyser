@@ -2,11 +2,12 @@
 import json
 import pandas as pd
 import streamlit as st
+from src.analytics.data import read_prices, read_stations
 from src.analytics.labels import road_label
 import plotly.graph_objects as go
 from src.analytics.update_control import render as render_update
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import signature, FUELS_ORDER
+from src.analytics.overview_data import signature, FUELS_ORDER, attach_regions
 from src.analytics.overview_charts import evolution_chart, regional_chart, finish
 from src.analytics.monthly_increases import top_increases, increase_chart
 from src.analytics.availability import summarize_availability
@@ -28,24 +29,66 @@ def light_figure(fig):
     return fig
 
 
-def snapshot_caption(root):
+def current_snapshot_date(root):
     report = root / 'data/quality/current.json'
     if report.is_file():
         try:
             timestamp = json.loads(report.read_text(encoding='utf-8')).get('cleaned_at_utc')
             date = pd.to_datetime(timestamp, utc=True, errors='coerce')
             if pd.notna(date):
-                return f'Snapshot prepared {date:%d %b %Y at %H:%M} UTC · Independent of the year filter'
+                return date
         except (OSError, ValueError, AttributeError):
             pass
-    return 'Local snapshot · Preparation date unavailable · Independent of the year filter'
+    return None
 
 
-def render(root):
+def snapshot_caption(root):
+    date = current_snapshot_date(root)
+    return f"Snapshot prepared {date:%d %b %Y at %H:%M} UTC" if date is not None else "Preparation date unavailable"
+
+
+def availability_source(root, year):
+    current = root / "data/cleaned/current.parquet"
+    date = current_snapshot_date(root)
+    if current.is_file() and (year == "All years" or (date is not None and str(date.year) == year)):
+        return current
+    prefix = "" if year == "All years" else year
+    archives = sorted((root / "data/raw/snapshots").glob(f"prices_{prefix}*.csv"), reverse=True)
+    for archive in archives:
+        stamp = archive.stem.split("_")[1]
+        if len(stamp) == 15 and stamp[8] == "T" and (stamp[:8] + stamp[9:]).isdigit():
+            return archive
+    return None
+
+
+@st.cache_data(max_entries=3, show_spinner=False)
+def archived_availability(path, stamp):
+    columns = ["id", "pop", "code_region", "Carburants disponibles"]
+    frame = pd.read_csv(path, sep=";", encoding="utf-8-sig", dtype="string", usecols=columns)
+    return frame.apply(lambda column: column.str.strip())
+
+
+@st.cache_data(max_entries=20, show_spinner=False)
+def annual_station_coverage(root, year, fingerprint):
+    archive = root / "data/cleaned/historical" / f"{year}.parquet"
+    stations = read_stations(archive)
+    geometry = json.loads((root / "assets/maps/regions_france.geojson").read_text(encoding="utf-8"))
+    mapped = attach_regions(stations, geometry["features"])
+    coverage = stations[["station_id", "road_type"]].merge(mapped, on="station_id", validate="one_to_one")
+    for name in FUELS_ORDER:
+        events = read_prices(archive, name)
+        events["day"] = events.price_reported_at.dt.normalize()
+        last = events.sort_values("price_reported_at").drop_duplicates(["station_id", "day"], keep="last")
+        coverage[name] = coverage.station_id.isin(last.loc[last.analysis_eligible, "station_id"])
+    return coverage.rename(columns={"region": "code_region", "road_type": "pop"})
+
+
+def render(root, budget_page=None):
     with st.container(key='home_header'):
-        title, action=st.columns([3,1.4],vertical_alignment='center')
+        title, action=st.columns([5,1.2],vertical_alignment='center')
         title.title('Fuel Analyser')
         with action:render_update(root,key='home_update_data')
+        st.write('For drivers in France planning a fuel budget. Compare prices, locate the largest increases and see what they cost per fill-up.')
     files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
     if not files:
         st.info('No local archives available. Update the data to prepare them.')
@@ -99,8 +142,25 @@ def render(root):
                 value = f'{price:.3f}' if pd.notna(price) else '—'
                 st.html(f'<div class="fuel-price"><span class="fuel-name"><i style="background:{FUEL_INK[name]}"></i>{name}</span>'
                         f'<strong>{value}</strong> <small>€/L</small></div>')
-    left,right=st.columns([1.45,1],gap='medium')
-    with left,st.container(border=True,key='panel_home_1'):
+    ranking = top_increases(monthly, fuel=None if fuel == "All fuels" else fuel,
+                            year=None if year == "All years" else int(year))
+    if not ranking.empty:
+        peak = ranking.iloc[0]
+        regional_price = means.get(peak.fuel)
+        reference = mean_prices(national_period).get(peak.fuel)
+        st.markdown(f"**Largest monthly rise in this selection · {peak.fuel}, {peak.month:%B %Y}**")
+        with st.grid(4, min_column_width=160):
+            st.metric("Monthly price rise", f"{peak.increase_pct:+.1f}%")
+            st.metric("Extra per 50 L", f"€{50*(peak.price-peak.previous_price):+.2f}")
+            if region != "France" and pd.notna(reference) and reference > 0 and pd.notna(regional_price):
+                st.metric("Period price vs France", f"{100*(regional_price/reference-1):+.1f}%")
+            elif pd.notna(regional_price):
+                st.metric("Mean price in selection", f"{regional_price:.3f} €/L")
+            observed = period.loc[period.fuel.eq(peak.fuel) & period.month.eq(peak.month)]
+            if not observed.empty:
+                st.metric("Reporting stations/day in peak month", f"{observed.stations.iloc[0]:,.0f}")
+    left,right=st.columns([1.45,1],gap='small')
+    with left,st.container(border=True,gap='xsmall',key='panel_home_1'):
         st.subheader('Price trends')
         displayed=period.loc[period.fuel.isin(chosen)]
         if displayed.empty or not displayed.price.notna().any():st.info('No prices available for this selection.')
@@ -109,42 +169,81 @@ def render(root):
             fig.data=tuple(t for t in fig.data if t.name in chosen)
             for trace in fig.data:
                 trace.line.color = FUEL_INK[trace.name]
-            fig.update_layout(height=450,legend=dict(font_size=11,y=1.12),margin=dict(t=45,b=30))
+            fig.update_layout(height=320,legend=dict(font_size=11,y=1.12),margin=dict(t=40,b=12))
             st.plotly_chart(light_figure(fig),key='home_evolution',theme=None,width='stretch',alt='Price trends for the dashboard selection')
-    with right,st.container(border=True,key='panel_home_2'):
+    with right,st.container(border=True,gap='xsmall',key='panel_home_2'):
         st.subheader('Difference from the national average')
-        st.caption('Mainland France and Corsica · Same period and road type')
         mapped=regional if region=='France' else regional.loc[regional.region.eq(region)]
         if mapped.empty:st.info('No geolocated prices for this selection.')
         else:
             fig=regional_chart(mapped,geometry,fuel,national_period)
-            fig.update_layout(height=450)
-            fig.data[-1].marker.colorbar.title.text='National difference (%)'
+            fig.update_layout(height=410, margin=dict(l=8, r=8, t=8, b=50))
+            fig.data[-1].marker.colorbar.update(title=None, ticksuffix="%", tickangle=0, nticks=5)
             st.plotly_chart(light_figure(fig),key='home_map',theme=None,width='stretch',config={'scrollZoom':True,'displaylogo':False},alt='Regional differences from national averages by fuel')
-        st.caption('Blue: cheaper · Red: more expensive. Nonlinear contrast; scale depends on the selection. All fuels: equally weighted percentage differences; grey: unselected region or no data.')
-    left,right=st.columns([1.25,1],gap='medium')
-    with left,st.container(border=True,key='panel_home_3'):
+
+    with left, st.container(border=True, gap="xsmall", key="panel_home_summary"):
+        st.subheader("Fuel price summary")
+        summary = means.reindex(chosen).rename("Mean price (€/L)").rename_axis("Fuel").reset_index()
+        summary["50 L equivalent"] = summary["Mean price (€/L)"] * 50
+        summary["Area"] = regions[region]
+        st.dataframe(summary, hide_index=True, width="stretch", column_config={
+            "Mean price (€/L)": st.column_config.NumberColumn(format="%.3f"),
+            "50 L equivalent": st.column_config.NumberColumn(format="€%.2f"),
+        })
+    with right, st.container(border=True, gap="xsmall", key="panel_home_impact"):
+        st.subheader("Fuel budget impact")
+        if ranking.empty:
+            st.write("No increase between consecutive complete months for this selection.")
+        else:
+            peak = ranking.iloc[0]
+            previous_month = peak.month - pd.DateOffset(months=1)
+            extra_cost = (peak.price - peak.previous_price) * 50
+            st.write(f"{peak.fuel} · {previous_month:%B %Y} to {peak.month:%B %Y}")
+            st.html(f'<div class="budget-difference"><strong>+€{extra_cost:.2f}</strong>'
+                    '<span>per 50 L fill-up</span></div>')
+            st.write(f"€{peak.previous_price:.3f}/L → €{peak.price:.3f}/L  ·  +{peak.increase_pct:.1f}%")
+        if budget_page is not None:
+            st.page_link(budget_page, label="Explore budget", icon=":material/arrow_forward:")
+    left,right=st.columns([1.25,1],gap='small')
+    with left,st.container(border=True,gap='xsmall',key='panel_home_3'):
         st.subheader('Largest monthly price increases')
-        ranking=top_increases(monthly,fuel=None if fuel=='All fuels' else fuel,year=None if year=='All years' else int(year))
         if ranking.empty:st.info('No increases between consecutive complete months.')
         else:
-            fig=increase_chart(ranking);fig.update_layout(height=440)
+            fig=increase_chart(ranking);fig.update_layout(height=352)
             fig.data[0].marker.color = [FUEL_INK[name] for name in ranking.fuel]
             st.plotly_chart(light_figure(fig),key='home_increases',theme=None,width='stretch',alt='Ten largest increases for the dashboard selection')
-        st.caption('Partial months excluded. Sourced explanations are in Price analysis → Trends.')
-    with right,st.container(border=True,key='panel_home_4'):
-        st.subheader('Availability at stations')
-        st.caption(snapshot_caption(root))
-        path=root/'data/cleaned/current.parquet'
-        if not path.exists():st.info('Local snapshot unavailable.')
+    with right,st.container(border=True,gap='xsmall',key='panel_home_4'):
+        historical = year != "All years"
+        st.subheader("Stations reporting fuel prices" if historical else "Availability at stations")
+        path = root / "data/cleaned/historical" / f"{year}.parquet" if historical else availability_source(root, year)
+        if path is None or not path.is_file():
+            st.info("No local report for this selection.")
         else:
-            data=filter_snapshot(snapshot(str(path),(path.stat().st_mtime_ns,path.stat().st_size)),network,region)
-            counts,quality=summarize_availability(data)
+            if historical:
+                with st.spinner(f"Counting reporting stations in {year}…"):
+                    frame = annual_station_coverage(root, year, signature(root, path))
+                data = filter_snapshot(frame, network, region)
+                quality = {"total": len(data)}
+                counts = data[FUELS_ORDER].sum().astype(int).rename_axis("fuel").reset_index(name="stations")
+                counts["station_percent"] = 100 * counts.stations / max(len(data), 1)
+            else:
+                stamp = (path.stat().st_mtime_ns, path.stat().st_size)
+                frame = snapshot(str(path), stamp) if path.suffix == ".parquet" else archived_availability(str(path), stamp)
+                data = filter_snapshot(frame, network, region)
+                counts, quality = summarize_availability(data)
             counts = counts.loc[counts.fuel.isin(chosen) & counts.stations.gt(0)]
             if quality['total'] == 0:
                 st.info('No stations for this selection.')
+            elif len(chosen) == 1:
+                available = int(counts.stations.sum())
+                fig = go.Figure(go.Pie(labels=(["Price reported", "No qualifying price"] if historical else ["Reported available", "Not reported available"]),
+                    values=[available, quality["total"] - available], sort=False,
+                    marker=dict(colors=[FUEL_INK[fuel], "#93a39a"]), textinfo="percent",
+                    hovertemplate="%{label}: %{value:,} stations (%{percent})<extra></extra>"))
+                st.plotly_chart(light_figure(finish(fig, 352)), key="home_availability",
+                                theme=None, width="stretch", alt=f"Station reports for {fuel}")
             elif counts.empty:
-                st.info('No stations reported the selected fuels as available.')
+                st.info('No qualifying price reports for this selection.' if historical else 'No stations reported the selected fuels as available.')
             else:
                 fig = go.Figure(go.Pie(
                     labels=counts.fuel, values=counts.stations, sort=False,
@@ -154,10 +253,14 @@ def render(root):
                     hovertemplate='%{label}<br>%{value:,} stations<br>%{customdata:.1f}% of selected stations<extra></extra>',
                 ))
                 fig.update_layout(legend=dict(orientation='h', y=-0.05))
-                st.plotly_chart(light_figure(finish(fig, 440)), key='home_availability',
-                                theme=None, width='stretch', alt='Share of availability reports by fuel')
-                st.caption('Each station counts once per selected fuel it reports as available.')
-                st.caption(f"{quality['total']:,} stations · {quality['missing']:,} missing records · {quality['conflicts']:,} conflicting reports.")
+                st.plotly_chart(light_figure(finish(fig, 352)), key='home_availability',
+                                theme=None, width='stretch', alt='Share of station–fuel reports')
     with st.expander('Scope and methodology'):
+        if historical:
+            st.write(f"For {year}, each station counts once per fuel with at least one valid end-of-day price report during the year. A single fuel is compared with all archived stations in the selected area and road type. This measures reporting coverage rather than continuous stock availability.")
+        elif path is not None:
+            source_label = snapshot_caption(root) if path.suffix == ".parquet" else path.name
+            st.write(f"Availability uses the latest saved station report in the selected period ({source_label}). With one fuel selected, percentages refer to all stations in the selected area and road type. With all fuels selected, they refer to station–fuel declarations.")
         st.write('Last daily report per station and fuel, with no forward filling. Price cards weight monthly averages by reported days, not by sales volume. Road denotes source category R, not just national roads. Station metadata comes from each annual archive and may not reflect the date of each price.')
+        st.write('Map colours show the percentage difference from the national average in mainland France and Corsica. Blue indicates cheaper prices, red indicates higher prices and grey indicates unavailable or unselected regions. The nonlinear colour scale adjusts to the selection. All fuels gives each fuel equal weight.')
         st.write('The map retains the national reference for the same road type, even when a region is selected. Station coverage and reported days may differ across regions. Partial months contribute to averages and trends, but not to the increase ranking.')

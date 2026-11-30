@@ -55,13 +55,14 @@ def regional_comparison(monthly,regional,fuel='All fuels'):
     return detail
 
 
-def regional_chart(regional,geometry,fuel,monthly):
+def regional_chart(regional,geometry,fuel,monthly,*,change_gap=None):
     mainland={'11','24','27','28','32','44','52','53','75','76','84','93','94'}
     regions=[f for f in geometry['features'] if f['properties']['code'] in mainland]
     fig=go.Figure()
     detail=regional_comparison(monthly,regional,fuel)
     detail=detail.loc[detail.region.isin(mainland)]
-    selected=detail.groupby('region').gap.mean()
+    selected=(detail.groupby('region').gap.mean() if change_gap is None else change_gap.dropna())
+    unit = '%' if change_gap is None else 'pp'
     bound=max(float(selected.abs().max()),.01) if not selected.empty else 1.
     low,high=-bound,bound
     # Monotonic, symmetric nonlinear contrast. Values and legend remain actual percentages.
@@ -73,7 +74,7 @@ def regional_chart(regional,geometry,fuel,monthly):
         code=feature['properties']['code'];name=feature['properties']['nom']
         value=selected.get(code,np.nan)
         color=sample_colorscale(scale,[(value-low)/(high-low)])[0] if pd.notna(value) else '#505359'
-        text=f'{name}<br>National difference : {value:+.2f} %' if pd.notna(value) else f'{name}<br>No usable data'
+        text=f'{name}<br>National difference : {value:+.2f} {unit}' if pd.notna(value) else f'{name}<br>No usable data'
         if pd.notna(value):
             rows=detail.loc[detail.region.eq(code)]
             text+=f'<br>{len(rows)} fuel(s) represented'
@@ -94,6 +95,6 @@ def regional_chart(regional,geometry,fuel,monthly):
     # Invisible markers carry the common color scale; no remote geographic topology is loaded.
     fig.add_trace(go.Scatter(x=[None],y=[None],mode='markers',hoverinfo='skip',showlegend=False,
         marker=dict(color=[low],cmin=low,cmax=high,colorscale=scale,showscale=True,
-                    colorbar=dict(title='National difference (%) · nonlinear contrast',orientation='h',x=.5,xanchor='center',y=-.08,len=.85,thickness=12))))
+                    colorbar=dict(title=f'National difference ({unit}) · nonlinear contrast',orientation='h',x=.5,xanchor='center',y=-.08,len=.85,thickness=12))))
     fig.update_layout(dragmode="pan")
     return finish(fig,650)

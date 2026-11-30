@@ -5,7 +5,7 @@ import streamlit as st
 from src.analytics.overview import load_overview
 from src.analytics.overview_data import signature,FUELS_ORDER
 from src.analytics.overview_charts import COLORS,finish
-from src.analytics.forecasting import analyse_fuel,CUTOFF
+from src.analytics.forecasting import analyse_fuel
 
 @st.cache_data(max_entries=2,show_spinner=False)
 def train_all(monthly):
@@ -21,7 +21,6 @@ def train_all(monthly):
 
 def render(root):
     st.title('Fuel price forecast')
-    st.caption('12 months · November 2026 to October 2027 · National average prices in €/L')
     st.info('Estimates based only on past prices. The model cannot anticipate future crises, taxes or policy decisions.')
     files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
     if not files:
@@ -34,6 +33,9 @@ def render(root):
         st.error(f'Forecasts unavailable : {exc}');return
     for error in errors:st.warning(error)
     if future.empty:return
+    start, end = future.month.min(), future.month.max()
+    cutoff = start - pd.DateOffset(months=1)
+    st.caption(f'{start:%B %Y} to {end:%B %Y} · Training through {cutoff:%B %Y} · National monthly prices')
     with st.container(border=True,key='panel_prediction_view_1'):
         mode=st.segmented_control('Display',['All fuels','One fuel'],default='All fuels',required=True,key='prediction_display')
         available=[f for f in FUELS_ORDER if f in set(future.fuel)]
@@ -45,7 +47,7 @@ def render(root):
         fig=go.Figure()
         for fuel in chosen:
             color=COLORS[fuel]
-            past=monthly.loc[monthly.fuel.eq(fuel)&monthly.month.between(CUTOFF-pd.DateOffset(months=35),CUTOFF)&~monthly['partial']].sort_values('month')
+            past=monthly.loc[monthly.fuel.eq(fuel)&monthly.month.between(cutoff-pd.DateOffset(months=35),cutoff)&~monthly['partial']].sort_values('month')
             f=future.loc[future.fuel.eq(fuel)]
             fig.add_trace(go.Scatter(x=past.month,y=past.price,name=fuel+' · observed',line=dict(color=color),connectgaps=False,hovertemplate='%{x|%m/%Y}<br>%{y:.3f} €/L<extra>%{fullData.name}</extra>'))
             if band:
@@ -54,11 +56,21 @@ def render(root):
             fig.add_trace(go.Scatter(x=f.month,y=f.prediction,name=fuel+' · ML',line=dict(color=color,dash='dash'),hovertemplate='%{x|%m/%Y}<br>%{y:.3f} €/L<extra>%{fullData.name}</extra>'))
             if len(chosen)==1:
                 fig.add_trace(go.Scatter(x=f.month,y=f.reference,name='Seasonal baseline',line=dict(color='#AAAAAA',dash='dot')))
-        fig.add_vline(x='2026-10-16',line_dash='dot',line_color='#999999')
+        fig.add_vline(x=(cutoff + (start-cutoff)/2).to_pydatetime(),line_dash='dot',line_color='#999999')
         fig.update_layout(yaxis_title='Average nominal price (€/L)',xaxis_title='Month',legend=dict(orientation='h'),hovermode='x unified')
         st.plotly_chart(finish(fig,580),width='stretch',theme=None,key='prediction_chart',alt='Observed prices and twelve-month forecasts for the selected fuels')
-        st.caption('Solid lines: observed prices; dashed lines: gradient boosting. Training ends in October 2026; partial November is excluded. The chart shows the last 36 observed months, but the model uses all usable consecutive historical months.')
+        st.caption('Solid lines: observed prices; dashed lines: gradient boosting. Only complete archive months enter training. The chart shows the last 36 observed months, but the model uses all usable consecutive historical months.')
         if band:st.caption('Indicative band: ± the 90th percentile of absolute errors over the 24 validation months. This is not a guaranteed 90% confidence interval; it may underestimate a future crisis and does not vary with the forecast horizon.')
+    st.subheader(f'What could a 50 L fill-up cost in {start:%B %Y}?')
+    observed = monthly.loc[monthly.month.eq(cutoff)].set_index('fuel').price
+    next_month = future.loc[future.month.eq(start)].set_index('fuel').loc[chosen]
+    budget = pd.DataFrame({
+        'Fuel': next_month.index,
+        f'{cutoff:%b} observed (€)': (50 * observed.reindex(chosen)).to_numpy(),
+        f'{start:%b} estimate (€)': (50 * next_month.prediction).to_numpy(),
+        'Estimated change (€)': (50 * (next_month.prediction - observed.reindex(chosen))).to_numpy(),
+    })
+    st.dataframe(budget.round(2), hide_index=True, width='stretch')
     st.subheader('Does the model beat a simple baseline?')
     visible=scores.loc[scores.fuel.isin(chosen)].copy()
     weak=visible.loc[visible.test_coverage < .9]
@@ -68,11 +80,11 @@ def render(root):
     st.dataframe(visible[list(names)].rename(columns=names).round(3),hide_index=True,alt='Error comparison between gradient boosting and the seasonal baseline')
     worse=visible.loc[visible.test_ml>=visible.test_reference,'fuel'].tolist()
     if worse:st.warning('On the final test, the ML model does not outperform the baseline for: '+', '.join(worse)+'. Its forecasts should not be considered better than the baseline.')
-    st.caption('MAE: mean absolute error; lower is better. Baseline: repeat the price from the same month in the previous year. Validation: November 2023–October 2025, two 12-month windows. Final test: November 2025–October 2026, kept separate from validation.')
+    st.caption(f'MAE: mean absolute error; lower is better. Baseline: repeat the price from the same month in the previous year. Validation: {cutoff-pd.DateOffset(months=35):%b %Y}–{cutoff-pd.DateOffset(months=12):%b %Y}, two 12-month windows. Final test: {cutoff-pd.DateOffset(months=11):%b %Y}–{cutoff:%b %Y}, kept separate from validation.')
     with st.expander('Detailed results and methodology'):
         st.write('One gradient boosting model per fuel, with no tuning on validation or test periods. Features: prices lagged by 1, 2, 3, 6 and 12 months, past averages and seasonal calendar. Models learn log prices; recursive forecasts do not use future observations.')
-        st.write('After evaluation, each model is retrained on complete months available through October 2026. Missing prices are not invented: a gap restricts training to the latest consecutive monthly series. Prices are nominal and station coverage may change.')
+        st.write('After evaluation, each model is retrained on complete months available through the latest complete archive month. Missing prices are not invented: a gap restricts training to the latest consecutive monthly series. Prices are nominal and station coverage may change.')
         st.dataframe(visible[['fuel','training_start','months','band_width','test_coverage']].rename(columns={'fuel':'Fuel','training_start':'Training start','months':'Months used','band_width':'Band half-width (€/L)','test_coverage':'Observed test coverage'}),hide_index=True,alt='Training history and actual error-band coverage on the final test')
         st.dataframe(test.loc[test.fuel.isin(chosen)],hide_index=True,alt='Historical twelve-month forecasts compared with observed prices')
     export=future.loc[future.fuel.isin(chosen)]
-    st.download_button('Download forecasts',export.to_csv(index=False).encode('utf-8-sig'),'previsions_nov2026_oct2027.csv','text/csv',key='download_predictions')
+    st.download_button('Download forecasts',export.to_csv(index=False).encode('utf-8-sig'),f'forecast_{start:%Y-%m}_{end:%Y-%m}.csv','text/csv',key='download_predictions')

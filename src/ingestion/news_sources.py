@@ -15,6 +15,7 @@ PARIS = ZoneInfo("Europe/Paris")
 SOURCES = {
     "Ministry of Ecological Transition": "https://www.ecologie.gouv.fr/politiques-publiques/prix-produits-petroliers",
     "Service Public": "https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss",
+    "Franceinfo": "https://www.franceinfo.fr/economie/transports/prix-des-carburants.rss",
     "Reporterre": "https://reporterre.net/spip.php?page=backend-simple",
 }
 
@@ -53,7 +54,7 @@ def collect(publisher, url):
                 match = re.search(r"^\s*sp95-e10\s+(\d+,\d+)\s+(\d+,\d+)",body,re.I|re.M)
                 if match:
                     current,previous = [v.replace(",",".") for v in match.groups()]
-                    latest.update(fuel="SP95-E10",evidence=f"French national SP95-E10 pump price including taxes, week dated {latest['date']}: {current} cents per litre versus {previous} cents per litre the previous week.")
+                    latest.update(fuel="SP95-E10", current_cents=float(current), previous_cents=float(previous), evidence=f"French national SP95-E10 pump price including taxes, week dated {latest['date']}: {current} cents per litre versus {previous} cents per litre the previous week.")
                     break
         except (OSError,ValueError,PdfReadError):
             pass
