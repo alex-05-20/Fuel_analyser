@@ -36,7 +36,7 @@ def render(ranking):
     st.caption('Top 10 increases for the selection · Click a column to sort.')
     from src.analytics.overview_charts import COLORS
     table = context_table(ranking).drop(columns=['Additional source'])
-    styled = table.style.map(lambda fuel: f'color: {COLORS[fuel]}; font-weight: bold', subset=['Fuel']).map(lambda value: 'color: #FFB39F; font-weight: bold', subset=['Increase (%)'])
+    styled = table.style.map(lambda fuel: f'color: {COLORS[fuel]}; font-weight: bold', subset=['Fuel']).map(lambda value: 'color: #96391f; font-weight: bold', subset=['Increase (%)'])
     st.dataframe(styled, key='increase_context_table', hide_index=True, width='stretch',
         row_height=96, height=min(760, 96 * len(table) + 40), alt='Monthly increases and documented economic or political context',
         column_config={

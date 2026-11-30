@@ -5,13 +5,13 @@ import plotly.graph_objects as go
 from plotly.colors import sample_colorscale
 from src.analytics.overview_data import FUELS_ORDER, polygons
 
-COLORS = dict(zip(FUELS_ORDER,['#43CDE6','#F4C95D','#FF816C','#65D6A4','#B89AFF','#EBA5C9']))
+COLORS = dict(zip(FUELS_ORDER,['#007d94','#986900','#c44236','#197443','#724bb3','#ae397c']))
 MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 SCALE=[[0,'#183A45'],[.35,'#20899B'],[.7,'#62D7DF'],[1,'#FFE6A0']]
 
 def finish(fig,height=530):
-    fig.update_layout(template='plotly_dark',height=height,paper_bgcolor='#242629',plot_bgcolor='#242629',
-                      font=dict(color='#EEEEF0',size=14,family='Arial, sans-serif'),margin=dict(l=24,r=32,t=45,b=35),hoverlabel=dict(bgcolor='#292B2E',font_size=14),legend=dict(bgcolor='rgba(0,0,0,0)'))
+    fig.update_layout(template='plotly_white',height=height,paper_bgcolor='#ffffff',plot_bgcolor='#ffffff',
+                      font=dict(color='#243a2e',size=14,family='Arial, sans-serif'),margin=dict(l=24,r=32,t=45,b=35),hoverlabel=dict(bgcolor='#ffffff',font_color='#22382a',font_size=14),legend=dict(bgcolor='rgba(0,0,0,0)'))
     return fig
 
 
@@ -25,8 +25,8 @@ def evolution_chart(monthly):
             customdata=np.column_stack([data.days,data.stations]),
             hovertemplate='%{x|%m/%Y}<br>%{y:.3f} €/L<br>%{customdata[0]:.0f} days with prices<br>%{customdata[1]:.0f} stations/day<extra>%{fullData.name}</extra>'))
     fig.update_layout(hovermode='x unified',legend=dict(orientation='h',y=1.14,x=0),
-                      xaxis=dict(title='Year',gridcolor='#373A3E',rangeslider=dict(visible=True,thickness=.07)),
-                      yaxis=dict(title='Average price (€/L)',gridcolor='#373A3E',tickformat='.2f'))
+                      xaxis=dict(title='Year',gridcolor='#e4ebe6',rangeslider=dict(visible=True,thickness=.07)),
+                      yaxis=dict(title='Average price (€/L)',gridcolor='#e4ebe6',tickformat='.2f'))
     return finish(fig,550)
 
 
@@ -86,7 +86,7 @@ def regional_chart(regional,geometry,fuel,monthly):
                 hoveron='fills',hovertemplate=text+'<extra></extra>',name=name,showlegend=False))
             for hole in rings[1:]:
                 fig.add_trace(go.Scatter(x=[p[0] for p in hole],y=[p[1] for p in hole],mode='lines',fill='toself',
-                    fillcolor='#242629',line=dict(width=0),hoverinfo='skip',showlegend=False))
+                    fillcolor='#ffffff',line=dict(width=0),hoverinfo='skip',showlegend=False))
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False)
     fig.update_xaxes(range=[-5.5,10])
