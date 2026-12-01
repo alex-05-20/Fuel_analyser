@@ -43,4 +43,3 @@ Pour préparer ce dossier sur un PC Windows compatible et connecté : `python -m
 - [Flux officiel sur data.gouv.fr](https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree) et [archives annuelles](https://donnees.roulez-eco.fr/opendata/annee).
 - [Structure, préparation des données et calculs](docs/guide_projet.md) · [Règles de qualité](docs/qualite_donnees.md) · [Attribution de la carte](assets/maps/SOURCE.md).
 - Tests : `python -m unittest discover -s tests -q`.
-- Notebooks facultatifs : `python -m pip install --user -r requirements-notebook.txt`, puis `python -m jupyterlab notebooks/analyses.ipynb`.

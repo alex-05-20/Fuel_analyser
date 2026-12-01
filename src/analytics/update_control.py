@@ -4,7 +4,7 @@ import streamlit as st
 
 def render(root, key='update_local_data'):
     if st.button('Update data', icon=':material/refresh:', key=key, type='primary', width='stretch', wrap=True,
-                 help='Requires Internet. Preparation may take several minutes. Close notebooks using the files before updating.'):
+                 help='Requires Internet. Preparation may take several minutes.'):
         from scripts.update_local import update
         try:
             with st.spinner('Downloading and preparing official sources…'):

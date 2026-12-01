@@ -24,7 +24,6 @@ data/raw/legacy_collections/ Historique de collecte antérieur conservé pour tr
 data/cleaned/current.parquet       Instantané complet, 47 colonnes
 data/cleaned/historical/AAAA.parquet Une table historique complète par année
 data/quality/           Rapports de nettoyage, hors des tables
-notebooks/              Exploration et analyses personnelles
 assets/maps/            Fond géographique et attribution
 tests/                  Vérifications des règles de transformation
 ```
@@ -65,7 +64,7 @@ python -B -m scripts.update_local
 
 `prepare_prices` prend n’importe quel chemin vers un CSV v2 brut. `prepare_annual` relit les ZIP locaux et remplace les fichiers annuels préparés. La mise à jour facultative contacte les sources officielles sans compte : année courante, précédente et années manquantes, puis instantané complet. Les CSV collectés sont archivés : l’ancien historique réduit station-carburant n’est plus produit.
 
-Les téléchargements et préparations de `update_local` sont isolés avant publication. Un échec réseau ne remplace pas les données en place. Une erreur gérée de publication déclenche une restauration ; une coupure brutale du système ne garantit pas une transaction globale. Fermer le notebook avant une mise à jour. Prévoir de l’espace disque pour les fichiers temporaires.
+Les téléchargements et préparations de `update_local` sont isolés avant publication. Un échec réseau ne remplace pas les données en place. Une erreur gérée de publication déclenche une restauration ; une coupure brutale du système ne garantit pas une transaction globale. Prévoir de l’espace disque pour les fichiers temporaires.
 
 ## Sources
 
@@ -81,7 +80,7 @@ Les ZIP, CSV et manifestes bruts restent intacts. Aucun secret, compte GitHub ou
 
 ## Audit avant validation
 
-`notebooks/audit_qualite.ipynb` fournit les taux de signalement par année et par carburant, des exemples, les contrôles de stations et un examen des interruptions. Il ne modifie aucune donnée. Les exemples et le contrôle interannuel par station ne remplacent pas un contrôle exhaustif. Les décisions analytiques sont documentées dans [la politique de qualité](qualite_donnees.md) et centralisées pour le notebook et le dashboard. Les tables historiques complètes sont conservées.
+Les décisions analytiques sont documentées dans [la politique de qualité](qualite_donnees.md). Les tables historiques complètes sont conservées.
 
 ## Analyse des prix
 

@@ -22,7 +22,7 @@ def render(root):
     with st.container(border=True,key='panel_method_view_1'):
         st.subheader('Sources and coverage')
         st.link_button('Official price source and licence','https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree')
-        st.write('Annual archives and the current feed are stored locally. The cleaned feed retains all 47 columns; complete historical data remains available for notebooks.')
+        st.write('Annual archives and the current feed are stored locally. The cleaned feed retains all 47 columns.')
         paths=sorted((root/'data/quality').glob('[0-9][0-9][0-9][0-9].json'))
         reports=[json.loads(p.read_text(encoding='utf-8')) for p in paths]
         if reports:
@@ -47,6 +47,6 @@ def render(root):
                 st.download_button('Download original map attribution',source.read_bytes(),'map_attribution.txt','text/plain')
     with st.container(border=True,key='panel_method_view_3'):
         st.subheader('Data update')
-        st.write('The dashboard uses local archives. News refreshes, online AI requests and data updates require Internet. Updates may take several minutes. Close notebooks using the files before starting.')
+        st.write('The dashboard uses local archives. News refreshes, online AI requests and data updates require Internet. Updates may take several minutes.')
         from src.analytics.update_control import render as render_update
         render_update(root)

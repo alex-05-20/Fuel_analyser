@@ -10,7 +10,6 @@ __pycache__/
 .update-*/
 
 /outputs/
-.ipynb_checkpoints/
 
 /data/cleaned/
 /data/quality/

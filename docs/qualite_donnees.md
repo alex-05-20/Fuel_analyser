@@ -1,6 +1,6 @@
 # Politique de qualite des donnees
 
-Version 2026-11-17.1. Les sources et les tables historiques completes sont conservees. Les decisions suivantes s'appliquent aux vues analytiques du notebook et du dashboard, sans effacer de declarations des fichiers historiques.
+Version 2026-11-17.1. Les sources et les tables historiques completes sont conservees. Les decisions suivantes s'appliquent aux vues analytiques du dashboard, sans effacer de declarations des fichiers historiques.
 
 | Controle | Decision |
 | --- | --- |
