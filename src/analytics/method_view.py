@@ -5,6 +5,20 @@ import streamlit as st
 
 def render(root):
     st.title('Data & methodology')
+    with st.container(border=True):
+        st.subheader("KPI guide")
+        indicators = [
+            ("Mean pump price", "€/L · selected period", "Average station prices on each reporting day, then average the daily means. Each reported day has equal weight."),
+            ("Monthly price rise", "% · consecutive months", "100 × (current mean ÷ previous mean − 1). The ranking uses positive changes between two complete calendar months."),
+            ("Regional price gap", "% · selected period", "Compare each regional fuel price with its French average for the same period and road type. The all-fuels map averages available fuel-level percentage gaps equally."),
+            ("Cost of a 50 L fill-up", "€ · selected period", "Multiply the mean price per litre by 50. A fill-up cost difference uses 50 × the difference in unrounded prices."),
+            ("Station availability", "% · latest snapshot", "For one fuel, compare stations reporting it available with all stations in scope. For all fuels, each slice counts available station–fuel pairs as a share of the total pairs."),
+            ("Historical reporting coverage", "Stations or % · selected year", "A station counts once per fuel with at least one valid end-of-day price. A multi-fuel slice is its share of reporting station–fuel pairs. A declaration gives no guarantee of year-round availability."),
+            ("Monthly fuel budget", "€/month · selected price period", "Monthly kilometres × litres per 100 km ÷ 100 × mean price per litre. Changing mileage or consumption changes the simulated spend."),
+        ]
+        st.dataframe(pd.DataFrame(indicators, columns=["Indicator", "Unit and period", "Calculation and interpretation"]),
+                     hide_index=True, width="stretch", row_height=72,
+                     column_config={"Calculation and interpretation": st.column_config.TextColumn(width="large")})
     with st.container(border=True,key='panel_method_view_1'):
         st.subheader('Sources and coverage')
         st.link_button('Official price source and licence','https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree')
@@ -33,6 +47,6 @@ def render(root):
                 st.download_button('Download original map attribution',source.read_bytes(),'map_attribution.txt','text/plain')
     with st.container(border=True,key='panel_method_view_3'):
         st.subheader('Data update')
-        st.write('Browsing works offline. Updating requires Internet and may take several minutes. Close notebooks using the files before starting.')
+        st.write('The dashboard uses local archives. News refreshes, online AI requests and data updates require Internet. Updates may take several minutes. Close notebooks using the files before starting.')
         from src.analytics.update_control import render as render_update
         render_update(root)

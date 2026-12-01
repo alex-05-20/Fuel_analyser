@@ -14,7 +14,7 @@ def delivery_files(root):
     for folder in ("data/raw/annual", "data/raw/snapshots", "data/raw/legacy_collections", "data/cleaned", "data/quality"):
         names += [p.relative_to(root).as_posix() for p in (root / folder).rglob("*") if p.is_file() and p.suffix in (".zip", ".csv", ".parquet", ".json")]
     names += [name for name in ("data/last_update.json", "assets/news/offline.json") if (root / name).exists()]
-    names.append("docs/qualite_donnees.md")
+    names.extend(["docs/qualite_donnees.md", "docs/guide_projet.md"])
     names.extend(p.relative_to(root).as_posix() for p in (root / "dist/wheels").glob("*.whl"))
     names = sorted(set(names))
     for source in (root / "data/raw/annual").glob("*.zip"):

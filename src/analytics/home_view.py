@@ -1,5 +1,7 @@
 """Main dashboard: scoped history, national benchmark and recent availability."""
 import json
+import os
+from uuid import uuid4
 import pandas as pd
 import streamlit as st
 from src.analytics.data import read_prices, read_stations
@@ -8,7 +10,7 @@ import plotly.graph_objects as go
 from src.analytics.update_control import render as render_update
 from src.analytics.overview import load_overview
 from src.analytics.overview_data import signature, FUELS_ORDER, attach_regions
-from src.analytics.overview_charts import evolution_chart, regional_chart, finish
+from src.analytics.overview_charts import evolution_chart, regional_chart, regional_comparison, finish
 from src.analytics.monthly_increases import top_increases, increase_chart
 from src.analytics.availability import summarize_availability
 from src.analytics.home_data import year_data, regional_totals, mean_prices, snapshot, filter_snapshot
@@ -71,6 +73,15 @@ def archived_availability(path, stamp):
 @st.cache_data(max_entries=20, show_spinner=False)
 def annual_station_coverage(root, year, fingerprint):
     archive = root / "data/cleaned/historical" / f"{year}.parquet"
+    cache = root / "data/analytics/station_coverage" / f"{year}.parquet"
+    cache_key = f"1:{fingerprint}"
+    if cache.exists():
+        try:
+            saved = pd.read_parquet(cache)
+            if saved.attrs.pop("coverage_signature", None) == cache_key:
+                return saved
+        except (OSError, ValueError):
+            pass
     stations = read_stations(archive)
     geometry = json.loads((root / "assets/maps/regions_france.geojson").read_text(encoding="utf-8"))
     mapped = attach_regions(stations, geometry["features"])
@@ -80,7 +91,19 @@ def annual_station_coverage(root, year, fingerprint):
         events["day"] = events.price_reported_at.dt.normalize()
         last = events.sort_values("price_reported_at").drop_duplicates(["station_id", "day"], keep="last")
         coverage[name] = coverage.station_id.isin(last.loc[last.analysis_eligible, "station_id"])
-    return coverage.rename(columns={"region": "code_region", "road_type": "pop"})
+    coverage = coverage.rename(columns={"region": "code_region", "road_type": "pop"})
+    if signature(root, archive) != fingerprint:
+        raise RuntimeError("The station archive changed during calculation. Refresh the dashboard to retry.")
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    temporary = cache.with_suffix(f".{uuid4().hex}.tmp")
+    try:
+        coverage.attrs["coverage_signature"] = cache_key
+        coverage.to_parquet(temporary, index=False)
+        os.replace(temporary, cache)
+    finally:
+        temporary.unlink(missing_ok=True)
+        coverage.attrs.pop("coverage_signature", None)
+    return coverage
 
 
 def render(root, budget_page=None):
@@ -135,7 +158,14 @@ def render(root, budget_page=None):
         with st.expander('Details'):st.code(str(exc))
         return
     means=mean_prices(period)
-    with st.container(key='price_strip'):
+    with st.container(key='price_strip', gap='xsmall'):
+        reported = period.loc[period.fuel.isin(chosen) & period.price.notna() & period.days.gt(0), "month"]
+        if reported.empty:
+            label = "No reported prices for this selection"
+        else:
+            start, end = reported.min(), reported.max()
+            label = f"{start:%b %Y}" if start == end else f"{start:%b %Y} – {end:%b %Y}"
+        st.markdown(f"**Average pump prices** · {label}")
         with st.grid(len(chosen), min_column_width=122):
             for name in chosen:
                 price = means.get(name, float('nan'))
@@ -144,21 +174,6 @@ def render(root, budget_page=None):
                         f'<strong>{value}</strong> <small>€/L</small></div>')
     ranking = top_increases(monthly, fuel=None if fuel == "All fuels" else fuel,
                             year=None if year == "All years" else int(year))
-    if not ranking.empty:
-        peak = ranking.iloc[0]
-        regional_price = means.get(peak.fuel)
-        reference = mean_prices(national_period).get(peak.fuel)
-        st.markdown(f"**Largest monthly rise in this selection · {peak.fuel}, {peak.month:%B %Y}**")
-        with st.grid(4, min_column_width=160):
-            st.metric("Monthly price rise", f"{peak.increase_pct:+.1f}%")
-            st.metric("Extra per 50 L", f"€{50*(peak.price-peak.previous_price):+.2f}")
-            if region != "France" and pd.notna(reference) and reference > 0 and pd.notna(regional_price):
-                st.metric("Period price vs France", f"{100*(regional_price/reference-1):+.1f}%")
-            elif pd.notna(regional_price):
-                st.metric("Mean price in selection", f"{regional_price:.3f} €/L")
-            observed = period.loc[period.fuel.eq(peak.fuel) & period.month.eq(peak.month)]
-            if not observed.empty:
-                st.metric("Reporting stations/day in peak month", f"{observed.stations.iloc[0]:,.0f}")
     left,right=st.columns([1.45,1],gap='small')
     with left,st.container(border=True,gap='xsmall',key='panel_home_1'):
         st.subheader('Price trends')
@@ -204,6 +219,32 @@ def render(root, budget_page=None):
             st.write(f"€{peak.previous_price:.3f}/L → €{peak.price:.3f}/L  ·  +{peak.increase_pct:.1f}%")
         if budget_page is not None:
             st.page_link(budget_page, label="Explore budget", icon=":material/arrow_forward:")
+    with st.expander("Compare regional prices with France"):
+        detail = regional_comparison(national_period, regional, fuel)
+        detail = detail.loc[detail.region.isin(mainland) & detail.price.notna() & detail.national_price.gt(0)].copy()
+        if detail.empty:
+            st.info("No regional benchmark is available for this selection.")
+        else:
+            detail["Rank"] = detail.groupby("fuel").price.rank(method="min").astype(int)
+            if region != "France":
+                detail = detail.loc[detail.region.eq(region)].copy()
+            detail["Region"] = detail.region.map(regions)
+            detail["Difference (€/L)"] = detail.price - detail.national_price
+            detail["Difference per 50 L (€)"] = 50 * detail["Difference (€/L)"]
+            detail = detail.rename(columns={"fuel": "Fuel", "price": "Region (€/L)", "national_price": "France (€/L)", "gap": "Difference (%)"})
+            detail = detail.sort_values(["Fuel", "Rank", "Region"])
+            if detail.empty:
+                st.info("No comparable prices for this region.")
+            else:
+                st.caption("Rank 1 is the lowest mean price among regions with data for that fuel. A positive difference means a more expensive fill-up than the French average for the same period and road type.")
+                st.dataframe(detail[["Rank", "Region", "Fuel", "Region (€/L)", "France (€/L)", "Difference (€/L)", "Difference (%)", "Difference per 50 L (€)"]],
+                             hide_index=True, width="stretch", column_config={
+                                 "Region (€/L)": st.column_config.NumberColumn(format="%.3f"),
+                                 "France (€/L)": st.column_config.NumberColumn(format="%.3f"),
+                                 "Difference (€/L)": st.column_config.NumberColumn(format="%+.3f"),
+                                 "Difference (%)": st.column_config.NumberColumn(format="%+.2f"),
+                                 "Difference per 50 L (€)": st.column_config.NumberColumn(format="%+.2f"),
+                             })
     left,right=st.columns([1.25,1],gap='small')
     with left,st.container(border=True,gap='xsmall',key='panel_home_3'):
         st.subheader('Largest monthly price increases')

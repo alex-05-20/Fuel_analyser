@@ -19,3 +19,6 @@ __pycache__/
 /data/last_update.json
 
 /data/analytics/
+
+# Édition de travail ; la copie hors ligne livrée est dans assets/news.
+/data/news/
