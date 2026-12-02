@@ -4,6 +4,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='Fuel Analyser',page_icon=':material/local_gas_station:',layout='wide')
+from src.storage.first_launch import first_launch
+first_launch(ROOT)
+
 def home():
     from src.analytics.home_view import render
     render(ROOT, budget_page=next(item for item in pages if item.url_path == 'budget'))

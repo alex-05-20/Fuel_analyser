@@ -21,3 +21,6 @@ __pycache__/
 
 # Édition de travail ; la copie hors ligne livrée est dans assets/news.
 /data/news/
+
+/Streamlit_*.zip
+/Streamlit_*.zip.tmp

@@ -8,6 +8,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 def delivery_files(root):
     names = ["README.md", "requirements.txt", "src/__init__.py", "src/pipeline.py", "app.py", ".streamlit/config.toml", "assets/maps/regions_france.geojson", "assets/maps/SOURCE.md", "assets/branding/dashboard.css", "assets/branding/efrei-white.png", "assets/branding/hakunaviz.svg", "assets/branding/SOURCE.md"]
+    if (root / "FUEL ANALYSER DATAVIZ.mp4").is_file():
+        names.append("FUEL ANALYSER DATAVIZ.mp4")
     names += [f"scripts/{name}.py" for name in ("refresh_prices", "prepare_prices", "download_annual", "prepare_annual", "update_local", "prepare_dashboard", "package_local")]
     for folder in ("src/ingestion", "src/processing", "src/storage", "src/analytics", "tests"):
         names += [p.relative_to(root).as_posix() for p in (root / folder).glob("*.py") if p.name != "huggingface.py"]
@@ -26,10 +28,8 @@ def delivery_files(root):
 def main():
     root = Path(__file__).resolve().parents[1]
     names = delivery_files(root)
-    out = root / "dist"
-    out.mkdir(exist_ok=True)
-    target = out / "Fuel_analyser_local.zip"
-    temporary = out / "Fuel_analyser_local.zip.tmp"
+    target = root / "Streamlit_20000_TSAPI_ALEX_BDML2.zip"
+    temporary = target.with_suffix(".zip.tmp")
     manifest = {"created_at_utc": datetime.now(timezone.utc).isoformat(), "status": "architecture locale, tables complètes", "files": []}
     with ZipFile(temporary, "w", compression=ZIP_DEFLATED, compresslevel=6, allowZip64=True) as archive:
         for name in names:
@@ -37,13 +37,13 @@ def main():
             with source.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             destination = name
-            archive.write(source, "Fuel_analyser/" + destination)
+            archive.write(source, destination)
             manifest["files"].append({"path": destination, "bytes": source.stat().st_size, "sha256": digest})
         extras = {"scripts/__init__.py": ""}
         for name, content in extras.items():
-            archive.writestr("Fuel_analyser/" + name, content)
+            archive.writestr(name, content)
             manifest["files"].append({"path": name, "bytes": len(content.encode()), "sha256": hashlib.sha256(content.encode()).hexdigest()})
-        archive.writestr("Fuel_analyser/LIVRAISON.json", json.dumps(manifest, indent=2, ensure_ascii=False))
+        archive.writestr("LIVRAISON.json", json.dumps(manifest, indent=2, ensure_ascii=False))
     with ZipFile(temporary) as archive:
         bad = archive.testzip()
         if bad:

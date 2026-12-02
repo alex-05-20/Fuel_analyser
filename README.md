@@ -13,10 +13,13 @@ python -m streamlit run app.py
 
 La première commande installe les bibliothèques pour l’utilisateur Windows. Aux lancements suivants, seule la deuxième commande est nécessaire. Ouvrir l’adresse locale affichée dans le terminal. Pour arrêter l’application, appuyer sur **Ctrl+C**.
 
-### Données déjà fournies ou dépôt cloné
+### Premier lancement depuis GitHub ou Teams
+
+L’application télécharge automatiquement le flux actuel référencé par data.gouv.fr et les archives annuelles depuis donnees.roulez-eco.fr. Laisser le terminal et la page ouverts pendant la préparation. Prévoir Internet et plusieurs gigaoctets libres. En cas d’interruption, relancer : les années préparées sont conservées. Ensuite le Dashboard utilise les fichiers locaux.
+
+### Données déjà fournies
 
 - **Dossier fourni avec les données** : conserver `data/cleaned/` et `data/quality/` à leur place. Les graphiques utilisent ces fichiers. Le premier calcul des synthèses peut prendre plusieurs minutes.
-- **Clone Git sans les données** : avec une connexion Internet, exécuter `python -m scripts.update_local` depuis la racine pour télécharger les archives annuelles, préparer les tables historiques et récupérer l’instantané. Relancer ensuite l’application. Prévoir plusieurs gigaoctets d’espace libre.
 
 ### Première installation hors ligne
 

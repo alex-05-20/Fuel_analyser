@@ -40,7 +40,7 @@ def attach_regions(stations, regions):
 
 def signature(root, path):
     dependencies = [path, root/'data/quality'/f'{path.stem}.json',
-                    root/'assets/maps/regions_france.geojson', Path(__file__),
+                    root/'assets/maps/regions_france.geojson', root/'src/analytics/overview_data.py',
                     root/'src/processing/quality_rules.py', root/'src/analytics/data.py']
     return hashlib.sha256((POLICY_VERSION + repr([(str(p.relative_to(root)),p.stat().st_size,p.stat().st_mtime_ns) for p in dependencies])).encode()).hexdigest()
 
