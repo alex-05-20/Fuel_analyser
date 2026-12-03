@@ -32,6 +32,17 @@ class ReleaseTests(unittest.TestCase):
         folder = self.root / "data/cleaned"
         folder.mkdir(parents=True)
         (folder / "current.parquet").touch()
+        quality = self.root / "data/quality"
+        quality.mkdir()
+        (quality / "current.json").touch()
+        (folder / "historical").mkdir()
+        (folder / "historical/2020.parquet").touch()
+        self.assertTrue(published(self.root))
+        (self.root / "official-download.json").write_text("{}")
+        first_launch(self.root)
+        (folder / "historical/2021.parquet").touch()
+        self.assertTrue(published(self.root))
+        (quality / "2021.json").touch()
         self.assertFalse(published(self.root))
         self.assertEqual(detailed_archive(self.root, 2021), folder / "historical/2021.parquet")
 

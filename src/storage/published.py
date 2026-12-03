@@ -13,9 +13,16 @@ DATASET = "A1ex-C/fuel-analyser-data"
 
 def published(root):
     root = Path(root)
-    return (root / "published/manifest.json").is_file() and not (
-        root / "data/cleaned/current.parquet"
-    ).is_file()
+    if not (root / "published/manifest.json").is_file():
+        return False
+    # Interrupted legacy downloads can leave a snapshot and a few years behind.
+    if not (root / "data/cleaned/current.parquet").is_file() or not (root / "data/quality/current.json").is_file():
+        return True
+    return any(
+        not (root / f"data/cleaned/historical/{year}.parquet").is_file()
+        or not (root / f"data/quality/{year}.json").is_file()
+        for year in manifest(root)["years"]
+    )
 
 
 def data_dir(root):

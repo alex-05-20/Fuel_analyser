@@ -1,11 +1,13 @@
-"""Application shell: five pages, with independent page-specific controls."""
+"""Fuel Analyser navigation and data startup."""
 from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='Fuel Analyser',page_icon=':material/local_gas_station:',layout='wide')
-from src.storage.first_launch import first_launch
-first_launch(ROOT)
+from src.storage.published import published
+if not published(ROOT):
+    from src.storage.first_launch import first_launch
+    first_launch(ROOT)
 
 def home():
     from src.analytics.home_view import render
