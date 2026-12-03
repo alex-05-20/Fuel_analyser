@@ -1,6 +1,11 @@
 from contextlib import contextmanager
 from pathlib import Path
+import errno
 import os
+
+
+class PublicationBusy(BlockingIOError):
+    """Another writer holds the publication lock."""
 
 
 @contextmanager
@@ -13,12 +18,17 @@ def publication_lock(path: Path):
             lock.write(b"0")
             lock.flush()
         lock.seek(0)
-        if os.name == "nt":
-            import msvcrt
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            if exc.errno in (errno.EACCES, errno.EAGAIN, errno.EWOULDBLOCK):
+                raise PublicationBusy(f"Another update is in progress: {path.name}") from exc
+            raise
         try:
             yield
         finally:

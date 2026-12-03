@@ -1,8 +1,9 @@
-"""Resumable first launch for the Teams edition, using the official sources."""
+"""Resumable first launch using the official sources."""
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import sleep
 from zipfile import BadZipFile
 from xml.etree.ElementTree import ParseError
 import streamlit as st
@@ -10,7 +11,7 @@ from scripts.download_annual import fetch_year
 from scripts.refresh_prices import download_snapshot
 from src.pipeline import publish_snapshot
 from src.processing.annual import prepare_year
-from src.storage.locking import publication_lock
+from src.storage.locking import PublicationBusy, publication_lock
 
 
 def prepared(root, name):
@@ -47,10 +48,20 @@ def first_launch(root):
     st.title("Preparing Fuel Analyser")
     st.write("The first launch needs Internet and several GB of disk space. Completed years are kept if you retry.")
     bar = st.progress(0)
-    try:
-        initialise(root, years, lambda fraction, message: bar.progress(fraction, text=message))
-    except (OSError, ValueError, RuntimeError, BadZipFile, ParseError) as exc:
-        st.error(f"Could not finish the official download: {exc}")
-        st.button("Retry")
-        st.stop()
+    while True:
+        try:
+            initialise(root, years, lambda fraction, message: bar.progress(fraction, text=message))
+            break
+        except PublicationBusy:
+            complete = sum(prepared(root, f"historical/{year}") for year in years)
+            bar.progress(
+                complete / len(years),
+                text=f"Preparation already in progress. {complete} of {len(years)} years ready. "
+                     "The dashboard will open automatically.",
+            )
+            sleep(10)
+        except (OSError, ValueError, RuntimeError, BadZipFile, ParseError) as exc:
+            st.error(f"Could not prepare the official data: {exc}")
+            st.button("Retry")
+            st.stop()
     st.rerun()
