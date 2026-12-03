@@ -1,0 +1,106 @@
+name: Publish fuel data
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild all years
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fuel-data.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: fuel-publication
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.plan.outputs.years }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          REBUILD: ${{ inputs.rebuild }}
+          HAS_TOKEN: ${{ secrets.HF_TOKEN != '' }}
+        shell: python
+        run: |
+          import datetime, json, os, pathlib
+          if os.environ["HAS_TOKEN"] != "true":
+              raise SystemExit("Set HF_TOKEN in repository Actions secrets")
+          current = datetime.datetime.now(datetime.timezone.utc).year
+          years = []
+          for year in range(current, 2006, -1):
+              path = pathlib.Path(f"published/years/{year}/entry.json")
+              entry = json.loads(path.read_text()) if path.exists() else {}
+              if year == current or not entry.get("final") or os.environ["REBUILD"] == "true":
+                  years.append(year)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("years=" + json.dumps(years), file=out)
+
+  archive:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        year: ${{ fromJSON(needs.plan.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: python -m pip install -r requirements.txt "huggingface_hub>=1,<2"
+      - name: Prepare and publish one official archive
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m scripts.publish_data --year ${{ matrix.year }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summary-${{ matrix.year }}
+          path: |
+            published/years/${{ matrix.year }}/
+            published/quality/${{ matrix.year }}.json
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: archive
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: summary-*
+          path: published
+          merge-multiple: true
+      - run: python -m pip install -r requirements.txt
+      - run: python -m scripts.publish_data --snapshot
+      - run: python -m unittest discover -s tests -q
+      - name: Publish the complete dashboard release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- published
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh official fuel data and dashboard summaries"
+          git push origin HEAD:main
