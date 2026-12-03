@@ -1,16 +1,17 @@
 """Decision support for drivers, calculated from national monthly declarations."""
+from src.storage.published import history_files
 import pandas as pd
 import streamlit as st
 
 from src.analytics.national_story import comparison
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import signature
+from src.analytics.release import signature
 
 
 def render(root, budget_page=None):
     st.title("Decision Support / Recommendations")
     st.write("How much extra should a driver in France set aside when fuel prices change?")
-    files = sorted((root / "data/cleaned/historical").glob("[0-9][0-9][0-9][0-9].parquet"))
+    files = history_files(root)
     if not files:
         st.info("The national price archive is unavailable.")
         return

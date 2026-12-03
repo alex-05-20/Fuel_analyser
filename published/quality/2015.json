@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "year": 2015,
+  "price_divisor": 1000,
+  "station_count": 12333,
+  "source_price_elements": 3307860,
+  "invalid_price": 2601,
+  "invalid_date": 2601,
+  "unknown_fuel": 2601,
+  "suspect_price": 1,
+  "outside_archive_year": 0,
+  "duplicate_price": 6312,
+  "conflicting_price": 2576,
+  "no_price": 14,
+  "retained_rows": 3307874,
+  "fuel_counts": {
+    "Gazole": 1079801,
+    "SP98": 836394,
+    "SP95": 457651,
+    "E10": 693566,
+    "GPLc": 166942,
+    "E85": 70905
+  },
+  "first_price_date": "2015-01-01 00:01:00",
+  "last_price_date": "2015-12-31 23:12:27",
+  "rows_removed": 0,
+  "date_convention": "Dates XML sans fuseau ajouté",
+  "station_metadata": "État fourni par l’archive annuelle, non garanti à la date de chaque prix"
+}

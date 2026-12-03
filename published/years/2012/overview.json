@@ -1,0 +1,1197 @@
+{
+  "year": 2012,
+  "last_date": "2012-12-31",
+  "unmapped_stations": 174,
+  "monthly": [
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": 1.4150096975,
+      "days": 31,
+      "stations": 2180.4516129032,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": 1.4270044568,
+      "days": 29,
+      "stations": 1942.6551724138,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": 1.4494132466,
+      "days": 31,
+      "stations": 1986.6451612903,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": 1.4305186449,
+      "days": 30,
+      "stations": 1723.7666666667,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": 1.4041845903,
+      "days": 31,
+      "stations": 1865.2258064516,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": 1.3452459,
+      "days": 30,
+      "stations": 2231.7,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": 1.3812375878,
+      "days": 31,
+      "stations": 2644.064516129,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": 1.4388787332,
+      "days": 31,
+      "stations": 2453.1612903226,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": 1.3918291956,
+      "days": 30,
+      "stations": 2363.9,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": 1.3976080712,
+      "days": 31,
+      "stations": 2393.2903225806,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": 1.3717663135,
+      "days": 30,
+      "stations": 1922.7333333333,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": 1.3558367078,
+      "days": 31,
+      "stations": 1777.3870967742,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": 1.5570093417,
+      "days": 31,
+      "stations": 1359.7419354839,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": 1.5976014664,
+      "days": 29,
+      "stations": 1379.3448275862,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": 1.6436691899,
+      "days": 31,
+      "stations": 1351.8709677419,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": 1.6602734905,
+      "days": 30,
+      "stations": 1290.9,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": 1.5962795682,
+      "days": 31,
+      "stations": 1257.5161290323,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": 1.5386274187,
+      "days": 30,
+      "stations": 1400.9333333333,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": 1.5602461299,
+      "days": 31,
+      "stations": 1586.3548387097,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": 1.6269927053,
+      "days": 31,
+      "stations": 1650.9677419355,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": 1.5778986007,
+      "days": 30,
+      "stations": 1570.3666666667,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": 1.555650785,
+      "days": 31,
+      "stations": 1531.5483870968,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": 1.5028512247,
+      "days": 30,
+      "stations": 1180.5666666667,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": 1.5078345817,
+      "days": 31,
+      "stations": 1053.3548387097,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": null,
+      "days": 0,
+      "stations": 0.0,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": 1.5473415144,
+      "days": 31,
+      "stations": 771.0322580645,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": 1.5823605131,
+      "days": 29,
+      "stations": 779.0689655172,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": 1.6281329546,
+      "days": 31,
+      "stations": 776.3548387097,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": 1.6461861464,
+      "days": 30,
+      "stations": 700.8666666667,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": 1.5841243589,
+      "days": 31,
+      "stations": 781.8709677419,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": 1.528263005,
+      "days": 30,
+      "stations": 916.3,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": 1.5464492235,
+      "days": 31,
+      "stations": 1022.4193548387,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": 1.6070024234,
+      "days": 31,
+      "stations": 1071.3548387097,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": 1.5617367343,
+      "days": 30,
+      "stations": 1085.8333333333,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": 1.5358590479,
+      "days": 31,
+      "stations": 1284.0,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": 1.4718684167,
+      "days": 30,
+      "stations": 964.0,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": 1.4756392879,
+      "days": 31,
+      "stations": 867.9032258065,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": 0.9139087288,
+      "days": 31,
+      "stations": 52.4516129032,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": 0.9211073893,
+      "days": 29,
+      "stations": 49.9655172414,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": 0.9222933529,
+      "days": 31,
+      "stations": 52.1290322581,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": 0.9221485848,
+      "days": 29,
+      "stations": 46.9333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": 0.9247597796,
+      "days": 31,
+      "stations": 52.2258064516,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": 0.9217352417,
+      "days": 30,
+      "stations": 57.0666666667,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": 0.9219084936,
+      "days": 31,
+      "stations": 57.7096774194,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": 0.9279485126,
+      "days": 31,
+      "stations": 58.3870967742,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": 0.9259923482,
+      "days": 30,
+      "stations": 60.4333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": 0.9289138389,
+      "days": 31,
+      "stations": 62.6451612903,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": 0.9305689184,
+      "days": 30,
+      "stations": 55.3333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": 0.9233681254,
+      "days": 31,
+      "stations": 54.1935483871,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2012-01-01T00:00:00.000",
+      "price": 0.8413924747,
+      "days": 31,
+      "stations": 206.9032258065,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-02-01T00:00:00.000",
+      "price": 0.8632300539,
+      "days": 29,
+      "stations": 196.6206896552,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-03-01T00:00:00.000",
+      "price": 0.8814132872,
+      "days": 31,
+      "stations": 203.8387096774,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-04-01T00:00:00.000",
+      "price": 0.8794763417,
+      "days": 30,
+      "stations": 157.9333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-05-01T00:00:00.000",
+      "price": 0.8874707537,
+      "days": 31,
+      "stations": 171.9032258065,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-06-01T00:00:00.000",
+      "price": 0.8837066809,
+      "days": 30,
+      "stations": 199.2,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-07-01T00:00:00.000",
+      "price": 0.8634312929,
+      "days": 31,
+      "stations": 222.7096774194,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-08-01T00:00:00.000",
+      "price": 0.8652547003,
+      "days": 31,
+      "stations": 213.5161290323,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-09-01T00:00:00.000",
+      "price": 0.8639527431,
+      "days": 30,
+      "stations": 204.9333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-10-01T00:00:00.000",
+      "price": 0.8742953212,
+      "days": 31,
+      "stations": 250.5483870968,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-11-01T00:00:00.000",
+      "price": 0.8748341454,
+      "days": 30,
+      "stations": 186.6,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2012-12-01T00:00:00.000",
+      "price": 0.8732227757,
+      "days": 31,
+      "stations": 176.2903225806,
+      "partial": false,
+      "fuel": "GPLc"
+    }
+  ],
+  "regional": [
+    {
+      "region": "02",
+      "total_daily_price": 210.7055,
+      "days": 146,
+      "station_days": 171,
+      "first_date": "2012-01-03T00:00:00.000",
+      "last_date": "2012-12-29T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 516.5753668872,
+      "days": 366,
+      "station_days": 90941,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 509.4789220334,
+      "days": 365,
+      "station_days": 38594,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 514.2876913838,
+      "days": 366,
+      "station_days": 44021,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 506.5778718649,
+      "days": 364,
+      "station_days": 52119,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 511.590850019,
+      "days": 366,
+      "station_days": 73149,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 512.5333765933,
+      "days": 364,
+      "station_days": 68587,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 508.7491190818,
+      "days": 365,
+      "station_days": 47453,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 507.2007531524,
+      "days": 364,
+      "station_days": 46682,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 510.7512094429,
+      "days": 366,
+      "station_days": 78229,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 515.230291689,
+      "days": 366,
+      "station_days": 79210,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 509.1618804778,
+      "days": 366,
+      "station_days": 94230,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 514.6335912571,
+      "days": 365,
+      "station_days": 55164,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 500.4715146622,
+      "days": 338,
+      "station_days": 2679,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-29T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "02",
+      "total_daily_price": 83.85,
+      "days": 51,
+      "station_days": 51,
+      "first_date": "2012-01-03T00:00:00.000",
+      "last_date": "2012-12-22T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 572.6646185435,
+      "days": 365,
+      "station_days": 36490,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 571.269680973,
+      "days": 365,
+      "station_days": 24893,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 578.7501757162,
+      "days": 366,
+      "station_days": 32651,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 571.9353708457,
+      "days": 364,
+      "station_days": 37819,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 576.4745788877,
+      "days": 366,
+      "station_days": 44505,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 574.4397966408,
+      "days": 363,
+      "station_days": 43192,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 571.8030899412,
+      "days": 364,
+      "station_days": 34458,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 568.1007219605,
+      "days": 360,
+      "station_days": 34877,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 576.9966944079,
+      "days": 366,
+      "station_days": 57976,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 582.16275914,
+      "days": 366,
+      "station_days": 57078,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 576.1925778087,
+      "days": 366,
+      "station_days": 65645,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 576.5036269799,
+      "days": 365,
+      "station_days": 31372,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 563.9972147049,
+      "days": 341,
+      "station_days": 2802,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-29T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "02",
+      "total_daily_price": 205.313,
+      "days": 128,
+      "station_days": 128,
+      "first_date": "2012-01-05T00:00:00.000",
+      "last_date": "2012-12-22T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 567.8757339826,
+      "days": 363,
+      "station_days": 65460,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 554.5886691719,
+      "days": 357,
+      "station_days": 16071,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 565.0871581016,
+      "days": 362,
+      "station_days": 14375,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 539.3057975402,
+      "days": 351,
+      "station_days": 16715,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 571.1853444533,
+      "days": 365,
+      "station_days": 30600,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 546.7703191877,
+      "days": 350,
+      "station_days": 30040,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 550.1026846018,
+      "days": 354,
+      "station_days": 17975,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 549.7043443984,
+      "days": 353,
+      "station_days": 13217,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 571.4646385973,
+      "days": 365,
+      "station_days": 26214,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 566.0871047432,
+      "days": 363,
+      "station_days": 29682,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 566.2144534792,
+      "days": 365,
+      "station_days": 39741,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 568.4652272474,
+      "days": 365,
+      "station_days": 32159,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 7.083,
+      "days": 5,
+      "station_days": 5,
+      "first_date": "2012-02-23T00:00:00.000",
+      "last_date": "2012-12-14T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 322.1137191774,
+      "days": 361,
+      "station_days": 3036,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 333.6085833333,
+      "days": 363,
+      "station_days": 806,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 262.4693333333,
+      "days": 295,
+      "station_days": 359,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 279.8921642857,
+      "days": 310,
+      "station_days": 997,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 313.4124537907,
+      "days": 348,
+      "station_days": 2586,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 287.9526448801,
+      "days": 320,
+      "station_days": 2252,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 302.8604916667,
+      "days": 320,
+      "station_days": 864,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 272.0306666667,
+      "days": 301,
+      "station_days": 504,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 342.1115282384,
+      "days": 361,
+      "station_days": 2605,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 341.3547171148,
+      "days": 359,
+      "station_days": 3297,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 341.2852880952,
+      "days": 354,
+      "station_days": 1216,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 337.7855537879,
+      "days": 359,
+      "station_days": 1504,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 0.86,
+      "days": 1,
+      "station_days": 1,
+      "first_date": "2012-03-17T00:00:00.000",
+      "last_date": "2012-03-17T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 316.3564002426,
+      "days": 361,
+      "station_days": 11280,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 314.3171372848,
+      "days": 364,
+      "station_days": 3802,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 285.4135632088,
+      "days": 327,
+      "station_days": 2476,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 311.509964411,
+      "days": 352,
+      "station_days": 3670,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 311.0775181716,
+      "days": 355,
+      "station_days": 4708,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 295.0776126331,
+      "days": 340,
+      "station_days": 5349,
+      "first_date": "2012-01-02T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 296.4846311382,
+      "days": 344,
+      "station_days": 5356,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 292.4407981611,
+      "days": 343,
+      "station_days": 4872,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 314.289144828,
+      "days": 364,
+      "station_days": 8815,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 318.5738828135,
+      "days": 364,
+      "station_days": 9084,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 317.5688534115,
+      "days": 362,
+      "station_days": 6490,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 314.7417393532,
+      "days": 360,
+      "station_days": 5964,
+      "first_date": "2012-01-01T00:00:00.000",
+      "last_date": "2012-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 73.1475,
+      "days": 79,
+      "station_days": 89,
+      "first_date": "2012-01-07T00:00:00.000",
+      "last_date": "2012-12-21T00:00:00.000",
+      "fuel": "GPLc"
+    }
+  ]
+}

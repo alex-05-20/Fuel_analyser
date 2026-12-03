@@ -1,4 +1,5 @@
 """Historical budget scenarios, separated from navigation and methodology."""
+from src.storage.published import data_dir, detailed_archive, history_files
 import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -6,7 +7,7 @@ import pandas as pd
 import streamlit as st
 from src.analytics.labels import road_label
 from src.analytics.dashboard import prepare, summarize, department
-from src.analytics.data import read_stations, read_prices
+from src.analytics.station_detail import read_stations, read_prices
 
 @st.cache_data(max_entries=3)
 def load_stations(path, modified):
@@ -33,9 +34,8 @@ def default_period(year, last_report, today):
 
 def render(root):
     ROOT = root
-    ANNUAL = ROOT / "data/cleaned/historical"
     st.title("Fuel budget")
-    years = sorted(int(p.stem) for p in ANNUAL.glob("*.parquet") if (ROOT / "data/quality" / f"{p.stem}.json").exists()) if ANNUAL.exists() else []
+    years = [int(p.stem) for p in history_files(ROOT) if (data_dir(ROOT) / "quality" / f"{p.stem}.json").is_file()]
     if not years:
         st.error("No local archive found. Place the data folder next to app.py.")
         st.stop()
@@ -53,13 +53,13 @@ def render(root):
         controls = st.container()
     a,b,c,d = controls.columns(4)
     year = a.selectbox("Year", years, index=0 if "budget_year" in st.session_state else (years.index(today.year) if today.year in years else len(years)-1), key="budget_year")
-    folder = ANNUAL
     try:
-        report = json.loads((ROOT / "data/quality" / f"{year}.json").read_text(encoding="utf-8"))
-        station_path = folder / f"{year}.parquet"
+        report = json.loads((data_dir(ROOT) / "quality" / f"{year}.json").read_text(encoding="utf-8"))
+        with st.spinner(f"Opening the {year} station archive…"):
+            station_path = detailed_archive(ROOT, year)
         stations = load_stations(str(station_path), station_path.stat().st_mtime)
-    except (OSError, ValueError, ImportError):
-        st.error("Unable to read archive: check local files and Python dependencies.")
+    except (OSError, ValueError, RuntimeError, ImportError):
+        st.error("Station details unavailable. Check the connection or local archive and retry.")
         st.stop()
     fuels = sorted(report["fuel_counts"])
     fuel = b.selectbox("Fuel", fuels, index=fuels.index("Gazole") if "fuel" not in st.session_state and "Gazole" in fuels else 0, key="fuel")
@@ -78,10 +78,10 @@ def render(root):
         st.info("Select the start and end of the period.")
         st.stop()
     try:
-        path=folder / f"{year}.parquet"
+        path=station_path
         with st.spinner("Calculating prices and coverage…"):
             wide, points = load_year(str(path),path.stat().st_mtime,fuel,str(station_path),station_path.stat().st_mtime,*period)
-    except (OSError, ValueError, ImportError):
+    except (OSError, ValueError, RuntimeError, ImportError):
         st.error("Unable to load local prices for this selection.")
         st.stop()
     network = stations if road=="Tous" else stations.loc[stations["road_type"].eq("R" if road=="Route" else "A")]

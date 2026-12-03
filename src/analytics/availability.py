@@ -1,4 +1,5 @@
 """Availability declared in the current snapshot, not inferred from prices."""
+from src.storage.published import data_dir
 import re
 import json
 import pandas as pd
@@ -45,7 +46,7 @@ def render_available(root):
     with st.container(border=True):
         st.subheader('Available fuels')
         st.caption('France · Latest local snapshot · All fuels, independent of the map selector')
-        path=root/'data/cleaned/current.parquet'
+        path=data_dir(root) / 'cleaned/current.parquet'
         if not path.exists():
             st.info('The local snapshot file is missing.');return
         try:
@@ -67,7 +68,7 @@ def render_available(root):
             st.caption(f"{quality['total']:,} stations covered · {quality['missing']:,} with missing or unparseable information · {quality['conflicts']:,} with conflicting reports · {int(counts.stations.sum()):,} pairs counted.")
             if quality['invalid_rows']:st.caption(f"{quality['invalid_rows']} rows without a usable identifier excluded.")
             st.caption('Missing information does not mean a shortage. Hover percentages use all stations with a valid identifier in the snapshot, including stations without availability information.')
-            report=root/'data/quality/current.json'
+            report=data_dir(root) / 'quality/current.json'
             if report.exists():
                 try:
                     metadata=json.loads(report.read_text(encoding='utf-8'))
@@ -80,7 +81,7 @@ def render_unavailable(root):
     with st.container(border=True):
         st.subheader('Unavailable fuels')
         st.caption('France · Same local snapshot · Ranked by station count')
-        path=root/'data/cleaned/current.parquet'
+        path=data_dir(root) / 'cleaned/current.parquet'
         if not path.exists():
             st.info('The local snapshot file is missing.');return
         try:

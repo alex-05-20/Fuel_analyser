@@ -1,0 +1,93 @@
+{
+  "years": {
+    "2007": {
+      "sha256": "ee1e1e3c1a8bf7639b29595983193a1c234270e6944420ad76ac66a24bc4d931",
+      "revision": null
+    },
+    "2008": {
+      "sha256": "b057f4aa4536e9d5602241694b1b30c0a1f3f408d24f7cf24c0079d5f9e7fa0f",
+      "revision": null
+    },
+    "2009": {
+      "sha256": "c782424af1b5c01a1c75cd24aec38eabfa332093247a4d2931bd659757cf0014",
+      "revision": null
+    },
+    "2010": {
+      "sha256": "f3d99c93d6757806f6e69866d56f6f1e4b7294e965f1e586fe36fe1a39c1fb5e",
+      "revision": null
+    },
+    "2011": {
+      "sha256": "4f05b18902a9041e8d55fed6dbcb969ed58a79de8b8a4d0bd4e0d4634b4d982e",
+      "revision": null
+    },
+    "2012": {
+      "sha256": "0818b766ad7c6c8740446b71acfe29025e51f2b3fabf012e67d8e2c68871321c",
+      "revision": null
+    },
+    "2013": {
+      "sha256": "dc3ed9d8407d30563d57ea9f9a697e443658726136200647bff739935894da16",
+      "revision": null
+    },
+    "2014": {
+      "sha256": "db1476a9fd6d202f0f7c8bd59480f99cb2dc4b2de2125fc3b082ae5925e44719",
+      "revision": null
+    },
+    "2015": {
+      "sha256": "d62df1dcd1f202aedbdb381d0391b9e23f108e08ff088cab67f2554047508944",
+      "revision": null
+    },
+    "2016": {
+      "sha256": "07b4e051f66392726277b4d1aaab729f9694c69168160926363e44c68b1fc53d",
+      "revision": null
+    },
+    "2017": {
+      "sha256": "20ac503275d79cd554f3b25e0fb1ac84fe2f140120fe67acb57694c85c49b4e3",
+      "revision": null
+    },
+    "2018": {
+      "revision": "9ed10ae57b7361b4642d89f228f0e28855d1d13a",
+      "sha256": "f73d7253b8df1f5db23f731c60c3538cfea159fc6d9fa43b5e14f0c547dc2e30",
+      "final": true
+    },
+    "2019": {
+      "revision": "9ed10ae57b7361b4642d89f228f0e28855d1d13a",
+      "sha256": "12c10d2512112535859307ea7ecf29425764f2a24520cc85f260b0b4d8ff3e74",
+      "final": true
+    },
+    "2020": {
+      "revision": "4e5657937ebe71d4332c3388a40beec595ffc953",
+      "sha256": "d4bea8aca4a5b067d8a64376afd3d3186cb57ca66c995501e3e21eb2f3349bf5",
+      "final": true
+    },
+    "2021": {
+      "revision": "4e5657937ebe71d4332c3388a40beec595ffc953",
+      "sha256": "53e98fb24207d5c9d62d5cefdaf3cb70e7765e315fa7a00714585c499a10b681",
+      "final": true
+    },
+    "2022": {
+      "revision": "d321c37faf34bdf4a70f791795c60fd2edbf10dd",
+      "sha256": "6dbf7bd8962be0c72b3d1e8f0775ae66c05e53257164cff7cbbaf7ea65dee54d",
+      "final": true
+    },
+    "2023": {
+      "revision": "3eed00da3d6d8f0044985a96297acbc1716716c7",
+      "sha256": "50b155cdae66efbc7ad9716e260531051f308601cca6811819ab1944e7dd9ece",
+      "final": true
+    },
+    "2024": {
+      "revision": "3eed00da3d6d8f0044985a96297acbc1716716c7",
+      "sha256": "b517c2a29fcd700cf852fe30cca92a4f2cb035313f20f93fdb17197571effec3",
+      "final": true
+    },
+    "2025": {
+      "revision": "3eed00da3d6d8f0044985a96297acbc1716716c7",
+      "sha256": "2137ed55049cc3e9a074870afff60e9c6809b6690002cd8f84de18ea2f623e29",
+      "final": true
+    },
+    "2026": {
+      "revision": "3eed00da3d6d8f0044985a96297acbc1716716c7",
+      "sha256": "9072486ff96d00388afc7319b5f322fd14585c5877c3c8e63311dcd454a8d72b",
+      "final": false
+    }
+  }
+}

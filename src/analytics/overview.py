@@ -1,13 +1,15 @@
 """Explore price shocks, geographic benchmarks and year-on-year comparisons."""
+from src.storage.published import history_files
 import json
 import pandas as pd
 import streamlit as st
-from src.analytics.overview_data import load_year, signature, combine, FUELS_ORDER
+from src.analytics.overview_data import combine, FUELS_ORDER
+from src.analytics.release import load_year, signature
 from src.analytics.overview_charts import evolution_chart, regional_chart, grid_chart
 
 @st.cache_data(max_entries=2,show_spinner=False)
 def load_overview(root, stamps):
-    files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    files=history_files(root)
     return combine([load_year(root,p) for p in files])
 
 
@@ -29,7 +31,7 @@ def fuel_selector(label, key, options=None):
 def render(root, budget_page=None):
     st.title('Fuel prices in France')
     st.write('How did French pump prices move during economic shocks and policy changes, and what did drivers pay?')
-    files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    files=history_files(root)
     if not files:
         st.info('No local archives available. Prepare the data to display charts.')
         return

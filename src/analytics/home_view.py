@@ -1,4 +1,5 @@
 """Main dashboard: scoped history, national benchmark and recent availability."""
+from src.storage.published import data_dir, history_files, published
 import json
 import os
 from uuid import uuid4
@@ -9,11 +10,12 @@ from src.analytics.labels import road_label
 import plotly.graph_objects as go
 from src.analytics.update_control import render as render_update
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import signature, FUELS_ORDER, attach_regions
+from src.analytics.overview_data import FUELS_ORDER, attach_regions
+from src.analytics.release import signature, year_data
 from src.analytics.overview_charts import evolution_chart, regional_chart, regional_comparison, finish
 from src.analytics.monthly_increases import top_increases, increase_chart
 from src.analytics.availability import summarize_availability
-from src.analytics.home_data import year_data, regional_totals, mean_prices, snapshot, filter_snapshot
+from src.analytics.home_data import regional_totals, mean_prices, snapshot, filter_snapshot
 
 
 FUEL_INK = {
@@ -32,7 +34,7 @@ def light_figure(fig):
 
 
 def current_snapshot_date(root):
-    report = root / 'data/quality/current.json'
+    report = data_dir(root) / 'quality/current.json'
     if report.is_file():
         try:
             timestamp = json.loads(report.read_text(encoding='utf-8')).get('cleaned_at_utc')
@@ -50,7 +52,7 @@ def snapshot_caption(root):
 
 
 def availability_source(root, year):
-    current = root / "data/cleaned/current.parquet"
+    current = data_dir(root) / "cleaned/current.parquet"
     date = current_snapshot_date(root)
     if current.is_file() and (year == "All years" or (date is not None and str(date.year) == year)):
         return current
@@ -72,6 +74,8 @@ def archived_availability(path, stamp):
 
 @st.cache_data(max_entries=20, show_spinner=False)
 def annual_station_coverage(root, year, fingerprint):
+    if published(root):
+        return pd.read_parquet(data_dir(root) / "years" / str(year) / "coverage.parquet")
     archive = root / "data/cleaned/historical" / f"{year}.parquet"
     cache = root / "data/analytics/station_coverage" / f"{year}.parquet"
     cache_key = f"1:{fingerprint}"
@@ -112,7 +116,7 @@ def render(root, budget_page=None):
         title.title('Fuel Analyser')
         with action:render_update(root,key='home_update_data')
         st.write('For drivers in France planning a fuel budget. Compare prices, locate the largest increases and see what they cost per fill-up.')
-    files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    files=history_files(root)
     if not files:
         st.info('No local archives available. Update the data to prepare them.')
         return
@@ -257,7 +261,7 @@ def render(root, budget_page=None):
         historical = year != "All years"
         st.subheader("Stations reporting fuel prices" if historical else "Availability at stations")
         path = root / "data/cleaned/historical" / f"{year}.parquet" if historical else availability_source(root, year)
-        if path is None or not path.is_file():
+        if path is None or (not historical and not path.is_file()):
             st.info("No local report for this selection.")
         else:
             if historical:

@@ -1,14 +1,16 @@
 """Expose the Prediction page's national estimates to Hakunaviz."""
+from src.storage.published import history_files
 from src.analytics.hakunaviz_query import QueryResult
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import FUELS_ORDER, signature
+from src.analytics.overview_data import FUELS_ORDER
+from src.analytics.release import signature
 from src.analytics.prediction_view import train_all
 
 
 def forecast_fuels(root, fuels):
     if not fuels or set(fuels).difference(FUELS_ORDER):
         raise ValueError("Choose one or more supported fuels.")
-    files = sorted((root / 'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    files = history_files(root)
     if not files:
         raise ValueError("Local historical archives unavailable for forecasting.")
     monthly, _ = load_overview(root, tuple(signature(root, p) for p in files))

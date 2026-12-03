@@ -1,4 +1,5 @@
 """Discover locally available fields without reading station or price records."""
+from src.storage.published import data_dir, detailed_archive
 import json
 from pathlib import Path
 
@@ -8,13 +9,14 @@ import pyarrow.parquet as pq
 
 class FieldCatalog:
     def __init__(self, root):
-        self.directory = Path(root) / "data" / "cleaned"
+        self.root = Path(root)
+        self.directory = data_dir(root) / "cleaned"
 
     def path(self, source, year=None):
         if source == "current" and year is None:
             return self.directory / "current.parquet"
         if source == "historical" and type(year) is int and 1000 <= year <= 9999:
-            return self.directory / "historical" / f"{year}.parquet"
+            return detailed_archive(self.root, year)
         raise ValueError("Select the current snapshot or a four-digit archive year.")
 
     def fields(self, source, year=None):

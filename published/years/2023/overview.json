@@ -1,0 +1,1287 @@
+{
+  "year": 2023,
+  "last_date": "2023-12-31",
+  "unmapped_stations": 200,
+  "monthly": [
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 1.9371383932,
+      "days": 31,
+      "stations": 3658.4838709677,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 1.8560175449,
+      "days": 28,
+      "stations": 3514.1785714286,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 1.8494443634,
+      "days": 31,
+      "stations": 3331.935483871,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 1.8004527128,
+      "days": 30,
+      "stations": 3260.3333333333,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.6929026017,
+      "days": 31,
+      "stations": 3139.2258064516,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 1.7084922115,
+      "days": 30,
+      "stations": 3325.7666666667,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 1.7298283757,
+      "days": 31,
+      "stations": 3601.6451612903,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 1.8656868149,
+      "days": 31,
+      "stations": 3686.0,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 1.9316231615,
+      "days": 30,
+      "stations": 3597.6,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 1.8999451604,
+      "days": 31,
+      "stations": 3672.7096774194,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.8347073469,
+      "days": 30,
+      "stations": 3396.2,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 1.7730299742,
+      "days": 31,
+      "stations": 3318.2580645161,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 1.894444622,
+      "days": 31,
+      "stations": 879.0,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 1.9154824788,
+      "days": 28,
+      "stations": 694.0714285714,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 1.9217866208,
+      "days": 31,
+      "stations": 728.4516129032,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 1.9462979454,
+      "days": 30,
+      "stations": 677.6333333333,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.8690791593,
+      "days": 31,
+      "stations": 688.9677419355,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 1.8712422996,
+      "days": 30,
+      "stations": 660.9,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 1.8483479155,
+      "days": 31,
+      "stations": 820.8709677419,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 1.9361005987,
+      "days": 31,
+      "stations": 801.3870967742,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 1.9652789974,
+      "days": 30,
+      "stations": 701.0,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 1.8640244581,
+      "days": 31,
+      "stations": 827.3548387097,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.8421045072,
+      "days": 30,
+      "stations": 729.4666666667,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 1.8051602549,
+      "days": 31,
+      "stations": 698.064516129,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 1.9720550551,
+      "days": 31,
+      "stations": 3039.1290322581,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 1.9919015872,
+      "days": 28,
+      "stations": 2777.9642857143,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 2.0028387227,
+      "days": 31,
+      "stations": 2610.935483871,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 2.0028841946,
+      "days": 30,
+      "stations": 2215.7333333333,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.93767195,
+      "days": 31,
+      "stations": 2570.7096774194,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 1.9390796501,
+      "days": 30,
+      "stations": 2650.3,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 1.9253940838,
+      "days": 31,
+      "stations": 2965.9032258065,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 1.9948752606,
+      "days": 31,
+      "stations": 2951.7741935484,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 2.0151305843,
+      "days": 30,
+      "stations": 2742.8666666667,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 1.9399760943,
+      "days": 31,
+      "stations": 2953.6451612903,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.912386349,
+      "days": 30,
+      "stations": 2765.0666666667,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 1.8759202803,
+      "days": 31,
+      "stations": 2736.3870967742,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 1.8827250799,
+      "days": 31,
+      "stations": 3046.3870967742,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 1.8968468251,
+      "days": 28,
+      "stations": 2871.75,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 1.9064902332,
+      "days": 31,
+      "stations": 2748.3548387097,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 1.9268932475,
+      "days": 30,
+      "stations": 2690.7666666667,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.8551531697,
+      "days": 31,
+      "stations": 2731.5483870968,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 1.858441519,
+      "days": 30,
+      "stations": 2815.3333333333,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 1.8462853495,
+      "days": 31,
+      "stations": 3114.5161290323,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 1.9306975822,
+      "days": 31,
+      "stations": 3069.4838709677,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 1.9510067891,
+      "days": 30,
+      "stations": 2873.9,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 1.8622068793,
+      "days": 31,
+      "stations": 3174.0,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.8330522816,
+      "days": 30,
+      "stations": 2908.8333333333,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 1.7913047793,
+      "days": 31,
+      "stations": 2852.5806451613,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 1.1355004614,
+      "days": 31,
+      "stations": 1192.8709677419,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 1.1432785063,
+      "days": 28,
+      "stations": 1146.9642857143,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 1.1416792848,
+      "days": 31,
+      "stations": 1126.064516129,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 1.1353894264,
+      "days": 30,
+      "stations": 1100.8666666667,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.1356543298,
+      "days": 31,
+      "stations": 1132.8064516129,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 1.0988702057,
+      "days": 30,
+      "stations": 1167.6666666667,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 1.0490872171,
+      "days": 31,
+      "stations": 1269.5161290323,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 1.0541979918,
+      "days": 31,
+      "stations": 1242.9677419355,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 1.0505209391,
+      "days": 30,
+      "stations": 1179.2333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 1.0310862962,
+      "days": 31,
+      "stations": 1195.2903225806,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.0284110424,
+      "days": 30,
+      "stations": 1192.6666666667,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 1.010247905,
+      "days": 31,
+      "stations": 1172.4516129032,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2023-01-01T00:00:00.000",
+      "price": 0.9914985374,
+      "days": 31,
+      "stations": 533.4193548387,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-02-01T00:00:00.000",
+      "price": 0.9974664439,
+      "days": 28,
+      "stations": 522.0357142857,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-03-01T00:00:00.000",
+      "price": 1.0049026743,
+      "days": 31,
+      "stations": 481.1290322581,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-04-01T00:00:00.000",
+      "price": 1.0059628344,
+      "days": 30,
+      "stations": 446.8666666667,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-05-01T00:00:00.000",
+      "price": 1.0020235604,
+      "days": 31,
+      "stations": 483.4193548387,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-06-01T00:00:00.000",
+      "price": 0.9978227883,
+      "days": 30,
+      "stations": 500.4333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-07-01T00:00:00.000",
+      "price": 0.9951365942,
+      "days": 31,
+      "stations": 534.1612903226,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-08-01T00:00:00.000",
+      "price": 0.9982117832,
+      "days": 31,
+      "stations": 541.1612903226,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-09-01T00:00:00.000",
+      "price": 0.9978314157,
+      "days": 30,
+      "stations": 526.3,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-10-01T00:00:00.000",
+      "price": 0.9974735757,
+      "days": 31,
+      "stations": 521.3870967742,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-11-01T00:00:00.000",
+      "price": 1.0010055073,
+      "days": 30,
+      "stations": 524.3333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2023-12-01T00:00:00.000",
+      "price": 0.9998426176,
+      "days": 31,
+      "stations": 509.935483871,
+      "partial": false,
+      "fuel": "GPLc"
+    }
+  ],
+  "regional": [
+    {
+      "region": "11",
+      "total_daily_price": 683.888171384,
+      "days": 365,
+      "station_days": 160002,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 665.2416326739,
+      "days": 365,
+      "station_days": 57248,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 665.5562464365,
+      "days": 364,
+      "station_days": 71388,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 658.6348030036,
+      "days": 365,
+      "station_days": 68570,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 659.8890182301,
+      "days": 365,
+      "station_days": 106348,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 666.8102777036,
+      "days": 365,
+      "station_days": 114865,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 654.2314294871,
+      "days": 365,
+      "station_days": 75751,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 653.0802729949,
+      "days": 365,
+      "station_days": 68667,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 660.0379299741,
+      "days": 365,
+      "station_days": 132838,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 661.6849759199,
+      "days": 365,
+      "station_days": 128490,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 667.6472418094,
+      "days": 365,
+      "station_days": 159015,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 665.8204578984,
+      "days": 365,
+      "station_days": 110842,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 654.6542935081,
+      "days": 347,
+      "station_days": 4271,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-30T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 701.4247956464,
+      "days": 365,
+      "station_days": 19072,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 689.376602619,
+      "days": 364,
+      "station_days": 12544,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 687.5420943637,
+      "days": 364,
+      "station_days": 21143,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 686.4705167006,
+      "days": 364,
+      "station_days": 18097,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 689.316522575,
+      "days": 365,
+      "station_days": 17405,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 685.2563620653,
+      "days": 364,
+      "station_days": 23061,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 685.227062387,
+      "days": 365,
+      "station_days": 16054,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 678.9720718238,
+      "days": 365,
+      "station_days": 19190,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 684.7861021482,
+      "days": 365,
+      "station_days": 37100,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 693.4067803045,
+      "days": 365,
+      "station_days": 31293,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 689.7360814177,
+      "days": 364,
+      "station_days": 36766,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 690.1559376405,
+      "days": 364,
+      "station_days": 14951,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 665.7148201868,
+      "days": 343,
+      "station_days": 3795,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-30T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 727.636410612,
+      "days": 365,
+      "station_days": 137569,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 718.0454481858,
+      "days": 365,
+      "station_days": 46835,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 715.3299807663,
+      "days": 364,
+      "station_days": 49934,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 708.2847050399,
+      "days": 365,
+      "station_days": 53891,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 709.765229602,
+      "days": 365,
+      "station_days": 87137,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 710.9477028725,
+      "days": 365,
+      "station_days": 94613,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 706.7168061401,
+      "days": 365,
+      "station_days": 58908,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 702.7667638479,
+      "days": 365,
+      "station_days": 52491,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 710.1131358086,
+      "days": 365,
+      "station_days": 105973,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 712.5868735082,
+      "days": 365,
+      "station_days": 96849,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 721.4220124257,
+      "days": 365,
+      "station_days": 122554,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 717.8798898676,
+      "days": 365,
+      "station_days": 93707,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 1.95,
+      "days": 1,
+      "station_days": 1,
+      "first_date": "2023-05-09T00:00:00.000",
+      "last_date": "2023-05-09T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 699.7045026639,
+      "days": 365,
+      "station_days": 145122,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 687.7019180868,
+      "days": 365,
+      "station_days": 48097,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 683.9969888892,
+      "days": 364,
+      "station_days": 57512,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 680.4327415581,
+      "days": 365,
+      "station_days": 52627,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 681.125415519,
+      "days": 365,
+      "station_days": 90087,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 682.6374737494,
+      "days": 365,
+      "station_days": 100544,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 675.6319070801,
+      "days": 365,
+      "station_days": 62113,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 673.1530408576,
+      "days": 365,
+      "station_days": 55300,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 680.3509346341,
+      "days": 365,
+      "station_days": 109119,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 683.531193725,
+      "days": 365,
+      "station_days": 106319,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 689.9385981039,
+      "days": 365,
+      "station_days": 129781,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 687.2051711282,
+      "days": 365,
+      "station_days": 101740,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 31.2825,
+      "days": 16,
+      "station_days": 17,
+      "first_date": "2023-01-02T00:00:00.000",
+      "last_date": "2023-11-16T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 400.7791631503,
+      "days": 364,
+      "station_days": 59786,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 396.7143744621,
+      "days": 365,
+      "station_days": 19343,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 402.120815015,
+      "days": 364,
+      "station_days": 21964,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 388.9906972001,
+      "days": 364,
+      "station_days": 20785,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 386.9832783486,
+      "days": 365,
+      "station_days": 41730,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 392.4222822155,
+      "days": 365,
+      "station_days": 42029,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 384.8670080339,
+      "days": 365,
+      "station_days": 23823,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 385.1668865672,
+      "days": 364,
+      "station_days": 19693,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 391.4794321964,
+      "days": 365,
+      "station_days": 43199,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 396.270857223,
+      "days": 365,
+      "station_days": 48130,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 408.4526699822,
+      "days": 365,
+      "station_days": 44840,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 396.9059747476,
+      "days": 364,
+      "station_days": 43956,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 7.639,
+      "days": 4,
+      "station_days": 4,
+      "first_date": "2023-01-02T00:00:00.000",
+      "last_date": "2023-10-06T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 360.9142671465,
+      "days": 365,
+      "station_days": 22987,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 375.7058900571,
+      "days": 365,
+      "station_days": 9630,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 369.8215734703,
+      "days": 364,
+      "station_days": 8440,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 361.5467034633,
+      "days": 364,
+      "station_days": 9537,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 359.9237145365,
+      "days": 364,
+      "station_days": 12171,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 360.8909244619,
+      "days": 364,
+      "station_days": 20680,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 357.0861597582,
+      "days": 364,
+      "station_days": 15042,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 351.6815606234,
+      "days": 364,
+      "station_days": 10204,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 364.292819669,
+      "days": 364,
+      "station_days": 20854,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 372.2320886521,
+      "days": 364,
+      "station_days": 19660,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 370.2385347356,
+      "days": 364,
+      "station_days": 20461,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 361.4008668594,
+      "days": 364,
+      "station_days": 16227,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 141.5076666667,
+      "days": 115,
+      "station_days": 144,
+      "first_date": "2023-01-01T00:00:00.000",
+      "last_date": "2023-12-30T00:00:00.000",
+      "fuel": "GPLc"
+    }
+  ]
+}

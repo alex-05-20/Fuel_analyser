@@ -1,9 +1,11 @@
 """Prediction page, local training only and explicit historical error reporting."""
+from src.storage.published import history_files
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import signature,FUELS_ORDER
+from src.analytics.overview_data import FUELS_ORDER
+from src.analytics.release import signature
 from src.analytics.overview_charts import COLORS,finish
 from src.analytics.forecasting import analyse_fuel
 
@@ -22,7 +24,7 @@ def train_all(monthly):
 def render(root):
     st.title('Fuel price forecast')
     st.info('Estimates based only on past prices. The model cannot anticipate future crises, taxes or policy decisions.')
-    files=sorted((root/'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    files=history_files(root)
     if not files:
         st.warning('No local archives available.');return
     try:

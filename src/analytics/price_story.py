@@ -4,11 +4,11 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.analytics import availability
-from src.analytics.home_data import year_data
 from src.analytics.increase_context import CONTEXT, context_table
 from src.analytics.monthly_increases import increase_chart, top_increases
 from src.analytics.overview_charts import COLORS, MONTHS, evolution_chart, finish, regional_chart
-from src.analytics.overview_data import FUELS_ORDER, signature
+from src.analytics.overview_data import FUELS_ORDER
+from src.analytics.release import signature, year_data
 from src.analytics.story_charts import episode_window, load_station_months
 
 
@@ -142,7 +142,11 @@ def territories(root, files, geometry, monthly, pick, region, area):
     with right:
         st.subheader(f"How far apart were stations in {area}?")
         dates = episode_window(monthly,pick.fuel,pick.month).dropna(subset=["price"]).index
-        stations = station_window(root,files,pick.fuel,dates)
+        try:
+            stations = station_window(root,files,pick.fuel,dates)
+        except (OSError, RuntimeError, ValueError):
+            st.warning("Station details are unavailable. Please retry later.")
+            return
         if region!="France":
             stations = stations[stations.region.eq(region)]
         grouped = stations.groupby("month").price

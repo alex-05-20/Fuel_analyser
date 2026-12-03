@@ -1,0 +1,1287 @@
+{
+  "year": 2019,
+  "last_date": "2019-12-31",
+  "unmapped_stations": 202,
+  "monthly": [
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 1.4181701842,
+      "days": 31,
+      "stations": 3145.935483871,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 1.4534895954,
+      "days": 28,
+      "stations": 3246.1071428571,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 1.4772120045,
+      "days": 31,
+      "stations": 2789.8064516129,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 1.4876822473,
+      "days": 30,
+      "stations": 3185.4333333333,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 1.4995259751,
+      "days": 31,
+      "stations": 3092.9032258065,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 1.4426993077,
+      "days": 30,
+      "stations": 3281.1,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 1.4373337367,
+      "days": 31,
+      "stations": 3399.1935483871,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 1.4278602409,
+      "days": 31,
+      "stations": 3190.2580645161,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 1.4523542051,
+      "days": 30,
+      "stations": 3431.3333333333,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 1.4540009783,
+      "days": 31,
+      "stations": 3275.4838709677,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 1.457442789,
+      "days": 30,
+      "stations": 2801.4,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 1.4815514258,
+      "days": 31,
+      "stations": 2826.8709677419,
+      "partial": false,
+      "fuel": "Gazole"
+    },
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 1.4362565063,
+      "days": 31,
+      "stations": 878.0967741935,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 1.4565598347,
+      "days": 28,
+      "stations": 1006.4642857143,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 1.4993823858,
+      "days": 31,
+      "stations": 945.0967741935,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 1.574044454,
+      "days": 30,
+      "stations": 1059.7333333333,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 1.5910820084,
+      "days": 31,
+      "stations": 889.2258064516,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 1.5322069147,
+      "days": 30,
+      "stations": 952.8333333333,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 1.5233119455,
+      "days": 31,
+      "stations": 1054.9677419355,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 1.5005465084,
+      "days": 31,
+      "stations": 940.9677419355,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 1.5060369065,
+      "days": 30,
+      "stations": 936.5666666667,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 1.5004475278,
+      "days": 31,
+      "stations": 977.1612903226,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 1.5180013201,
+      "days": 30,
+      "stations": 761.4666666667,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 1.5336278557,
+      "days": 31,
+      "stations": 734.5483870968,
+      "partial": false,
+      "fuel": "SP95"
+    },
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 1.5008260522,
+      "days": 31,
+      "stations": 2559.9032258065,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 1.5247810393,
+      "days": 28,
+      "stations": 2721.9642857143,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 1.5655495078,
+      "days": 31,
+      "stations": 2662.7419354839,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 1.6374275286,
+      "days": 30,
+      "stations": 2913.5333333333,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 1.6611432702,
+      "days": 31,
+      "stations": 2646.8709677419,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 1.6082888292,
+      "days": 30,
+      "stations": 2727.6666666667,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 1.5961830483,
+      "days": 31,
+      "stations": 2898.2903225806,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 1.5767934774,
+      "days": 31,
+      "stations": 2708.9677419355,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 1.5760536698,
+      "days": 30,
+      "stations": 2798.2333333333,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 1.5726495625,
+      "days": 31,
+      "stations": 2817.5806451613,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 1.5868336789,
+      "days": 30,
+      "stations": 2449.8333333333,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 1.6058822959,
+      "days": 31,
+      "stations": 2259.3225806452,
+      "partial": false,
+      "fuel": "SP98"
+    },
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 1.4142430159,
+      "days": 31,
+      "stations": 2440.7096774194,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 1.4398371139,
+      "days": 28,
+      "stations": 2559.5357142857,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 1.4806273621,
+      "days": 31,
+      "stations": 2517.1612903226,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 1.5524598839,
+      "days": 30,
+      "stations": 2754.6,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 1.5730203023,
+      "days": 31,
+      "stations": 2507.064516129,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 1.5169861434,
+      "days": 30,
+      "stations": 2615.1333333333,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 1.5091065698,
+      "days": 31,
+      "stations": 2774.935483871,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 1.490913127,
+      "days": 31,
+      "stations": 2606.1935483871,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 1.4886810895,
+      "days": 30,
+      "stations": 2695.0,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 1.4850515404,
+      "days": 31,
+      "stations": 2725.3548387097,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 1.4998190666,
+      "days": 30,
+      "stations": 2385.8,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 1.5196538117,
+      "days": 31,
+      "stations": 2210.935483871,
+      "partial": false,
+      "fuel": "E10"
+    },
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 0.6886823724,
+      "days": 31,
+      "stations": 345.2258064516,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 0.6787760348,
+      "days": 28,
+      "stations": 374.2857142857,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 0.6843164648,
+      "days": 31,
+      "stations": 362.7419354839,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 0.6911130615,
+      "days": 30,
+      "stations": 369.4333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 0.6993054838,
+      "days": 31,
+      "stations": 375.4193548387,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 0.7002166171,
+      "days": 30,
+      "stations": 380.5333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 0.694452279,
+      "days": 31,
+      "stations": 454.9677419355,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 0.6929016871,
+      "days": 31,
+      "stations": 459.1290322581,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 0.6989438095,
+      "days": 30,
+      "stations": 488.2,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 0.6928776644,
+      "days": 31,
+      "stations": 526.3870967742,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 0.6952373832,
+      "days": 30,
+      "stations": 487.7333333333,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 0.7040361644,
+      "days": 31,
+      "stations": 482.3225806452,
+      "partial": false,
+      "fuel": "E85"
+    },
+    {
+      "month": "2019-01-01T00:00:00.000",
+      "price": 0.8707375194,
+      "days": 31,
+      "stations": 496.8387096774,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-02-01T00:00:00.000",
+      "price": 0.8673289614,
+      "days": 28,
+      "stations": 521.3214285714,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-03-01T00:00:00.000",
+      "price": 0.8724808526,
+      "days": 31,
+      "stations": 500.4193548387,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-04-01T00:00:00.000",
+      "price": 0.881052284,
+      "days": 30,
+      "stations": 506.6333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-05-01T00:00:00.000",
+      "price": 0.8896543106,
+      "days": 31,
+      "stations": 498.2903225806,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-06-01T00:00:00.000",
+      "price": 0.8930639356,
+      "days": 30,
+      "stations": 489.9333333333,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-07-01T00:00:00.000",
+      "price": 0.8814406013,
+      "days": 31,
+      "stations": 534.0,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-08-01T00:00:00.000",
+      "price": 0.8834346803,
+      "days": 31,
+      "stations": 512.1935483871,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-09-01T00:00:00.000",
+      "price": 0.8836938558,
+      "days": 30,
+      "stations": 509.5666666667,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-10-01T00:00:00.000",
+      "price": 0.8767192488,
+      "days": 31,
+      "stations": 514.3548387097,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-11-01T00:00:00.000",
+      "price": 0.8777837427,
+      "days": 30,
+      "stations": 467.9,
+      "partial": false,
+      "fuel": "GPLc"
+    },
+    {
+      "month": "2019-12-01T00:00:00.000",
+      "price": 0.8829159438,
+      "days": 31,
+      "stations": 470.0322580645,
+      "partial": false,
+      "fuel": "GPLc"
+    }
+  ],
+  "regional": [
+    {
+      "region": "11",
+      "total_daily_price": 545.3930833185,
+      "days": 365,
+      "station_days": 166321,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 530.2152299062,
+      "days": 365,
+      "station_days": 51535,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 533.5773084832,
+      "days": 365,
+      "station_days": 62527,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 523.7266372646,
+      "days": 365,
+      "station_days": 65371,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 525.9832403249,
+      "days": 365,
+      "station_days": 100065,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 532.3835108423,
+      "days": 365,
+      "station_days": 104527,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 525.310617611,
+      "days": 365,
+      "station_days": 59045,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 521.4363163241,
+      "days": 365,
+      "station_days": 57946,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 530.4649857879,
+      "days": 365,
+      "station_days": 114021,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 529.2318564399,
+      "days": 365,
+      "station_days": 110833,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 532.5006461959,
+      "days": 365,
+      "station_days": 143135,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 532.559436942,
+      "days": 365,
+      "station_days": 102363,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 547.1835050622,
+      "days": 354,
+      "station_days": 2848,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "Gazole"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 559.6741609524,
+      "days": 365,
+      "station_days": 27264,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 550.4173574611,
+      "days": 365,
+      "station_days": 15331,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 551.467297726,
+      "days": 365,
+      "station_days": 24540,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 549.3340704281,
+      "days": 365,
+      "station_days": 26438,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 550.0509593897,
+      "days": 365,
+      "station_days": 27457,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 554.2163493088,
+      "days": 365,
+      "station_days": 26701,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 550.1905152729,
+      "days": 365,
+      "station_days": 19420,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 542.9712317129,
+      "days": 362,
+      "station_days": 21306,
+      "first_date": "2019-01-02T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 552.9968244485,
+      "days": 365,
+      "station_days": 41949,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 554.1301715657,
+      "days": 365,
+      "station_days": 41027,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 551.7279419847,
+      "days": 365,
+      "station_days": 45093,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 553.957630653,
+      "days": 365,
+      "station_days": 18290,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 578.3403956629,
+      "days": 356,
+      "station_days": 2933,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP95"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 589.2000938892,
+      "days": 365,
+      "station_days": 148724,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 578.8869110323,
+      "days": 365,
+      "station_days": 46357,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 577.8610498521,
+      "days": 365,
+      "station_days": 49053,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 571.3430684753,
+      "days": 365,
+      "station_days": 54973,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 573.1040705787,
+      "days": 365,
+      "station_days": 89029,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 577.7816214318,
+      "days": 365,
+      "station_days": 91904,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 574.2373913823,
+      "days": 365,
+      "station_days": 51514,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 571.0362303761,
+      "days": 365,
+      "station_days": 46219,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 581.046427082,
+      "days": 365,
+      "station_days": 96943,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 573.9868902957,
+      "days": 365,
+      "station_days": 86728,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 578.1221831563,
+      "days": 365,
+      "station_days": 119601,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 578.6289354315,
+      "days": 365,
+      "station_days": 92868,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 1.64,
+      "days": 1,
+      "station_days": 1,
+      "first_date": "2019-09-12T00:00:00.000",
+      "last_date": "2019-09-12T00:00:00.000",
+      "fuel": "SP98"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 556.5936299293,
+      "days": 365,
+      "station_days": 153752,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 548.1140060235,
+      "days": 365,
+      "station_days": 41462,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 547.4932666906,
+      "days": 365,
+      "station_days": 46897,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 541.4704520095,
+      "days": 365,
+      "station_days": 44845,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 543.7678565161,
+      "days": 365,
+      "station_days": 78194,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 545.5530216911,
+      "days": 365,
+      "station_days": 88988,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 542.2973118047,
+      "days": 365,
+      "station_days": 47558,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 538.9760853374,
+      "days": 365,
+      "station_days": 44655,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 548.4660249698,
+      "days": 365,
+      "station_days": 90232,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 541.6321384129,
+      "days": 365,
+      "station_days": 87307,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 546.2136886405,
+      "days": 365,
+      "station_days": 113662,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 545.042751523,
+      "days": 365,
+      "station_days": 94702,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 6.65,
+      "days": 4,
+      "station_days": 4,
+      "first_date": "2019-05-09T00:00:00.000",
+      "last_date": "2019-08-19T00:00:00.000",
+      "fuel": "E10"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 263.9769016577,
+      "days": 364,
+      "station_days": 25032,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 241.1822360846,
+      "days": 365,
+      "station_days": 6875,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 251.9381453955,
+      "days": 364,
+      "station_days": 6301,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 237.6193059651,
+      "days": 364,
+      "station_days": 6769,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 234.0395472156,
+      "days": 365,
+      "station_days": 15500,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 255.5743892653,
+      "days": 365,
+      "station_days": 14210,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 251.527653151,
+      "days": 365,
+      "station_days": 8687,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 258.9974162852,
+      "days": 364,
+      "station_days": 6778,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 248.37454958,
+      "days": 365,
+      "station_days": 15729,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 255.3701539808,
+      "days": 365,
+      "station_days": 19173,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 262.8613034651,
+      "days": 365,
+      "station_days": 15910,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 252.1040090052,
+      "days": 365,
+      "station_days": 13890,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 3.245,
+      "days": 2,
+      "station_days": 2,
+      "first_date": "2019-07-10T00:00:00.000",
+      "last_date": "2019-08-21T00:00:00.000",
+      "fuel": "E85"
+    },
+    {
+      "region": "11",
+      "total_daily_price": 320.2511001007,
+      "days": 365,
+      "station_days": 25819,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "24",
+      "total_daily_price": 335.5421191754,
+      "days": 365,
+      "station_days": 9926,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "27",
+      "total_daily_price": 333.5476747259,
+      "days": 365,
+      "station_days": 7179,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "28",
+      "total_daily_price": 320.6150370518,
+      "days": 364,
+      "station_days": 8946,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "32",
+      "total_daily_price": 312.2349609425,
+      "days": 365,
+      "station_days": 11612,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "44",
+      "total_daily_price": 320.5323834814,
+      "days": 365,
+      "station_days": 17833,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "52",
+      "total_daily_price": 313.9526284079,
+      "days": 365,
+      "station_days": 13274,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "53",
+      "total_daily_price": 311.5391606092,
+      "days": 364,
+      "station_days": 10396,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "75",
+      "total_daily_price": 322.2285008215,
+      "days": 365,
+      "station_days": 20315,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "76",
+      "total_daily_price": 322.1874928227,
+      "days": 365,
+      "station_days": 19954,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "84",
+      "total_daily_price": 324.8582601134,
+      "days": 365,
+      "station_days": 20034,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "93",
+      "total_daily_price": 320.5176253091,
+      "days": 365,
+      "station_days": 17325,
+      "first_date": "2019-01-01T00:00:00.000",
+      "last_date": "2019-12-31T00:00:00.000",
+      "fuel": "GPLc"
+    },
+    {
+      "region": "94",
+      "total_daily_price": 127.669,
+      "days": 116,
+      "station_days": 154,
+      "first_date": "2019-01-02T00:00:00.000",
+      "last_date": "2019-12-30T00:00:00.000",
+      "fuel": "GPLc"
+    }
+  ]
+}

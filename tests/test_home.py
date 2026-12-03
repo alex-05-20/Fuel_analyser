@@ -6,6 +6,7 @@ from streamlit.testing.v1 import AppTest
 ROOT=Path(__file__).resolve().parents[1]
 SCRIPT="from pathlib import Path\nfrom src.analytics.update_control import render\nrender(Path("+repr(str(ROOT))+"))"
 
+@patch("src.analytics.update_control.published", new=lambda root: False)
 class HomeTests(unittest.TestCase):
     def test_no_automatic_update_and_success_on_click(self):
         with patch('scripts.update_local.update') as update:

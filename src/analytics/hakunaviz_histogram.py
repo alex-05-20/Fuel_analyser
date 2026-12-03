@@ -1,4 +1,5 @@
 """Department price distributions from the latest cleaned station snapshot."""
+from src.storage.published import data_dir
 import json
 import re
 import unicodedata
@@ -25,7 +26,7 @@ def local_histogram_plan(prompt):
 def department_histogram(root, plan):
     fuels = plan["fuels"]
     columns = ["id","code_departement","code_region","pop"] + ["Prix " + f for f in fuels]
-    path = root / "data/cleaned/current.parquet"
+    path = data_dir(root) / "cleaned/current.parquet"
     frame = pq.ParquetFile(path).read(columns=columns).to_pandas()
     if plan["region"] != "France":
         frame = frame.loc[frame.code_region.eq(plan["region"])]
@@ -56,7 +57,7 @@ def department_histogram(root, plan):
     finish(fig)
     fig.update_layout(barmode="overlay",xaxis_title="Reported price (€/L)",yaxis_title="Number of stations",
                       updatemenus=[dict(buttons=buttons,x=0,y=1.18)],margin=dict(t=80))
-    report = json.loads((root/"data/quality/current.json").read_text(encoding="utf-8"))
+    report = json.loads((data_dir(root) / "quality/current.json").read_text(encoding="utf-8"))
     date = report.get("cleaned_at_utc","date unavailable")
     method = f"Snapshot prepared {date}. Select a department above the plot. Each station counts once per fuel. Bins span €0.05/L. Missing, conflicting and out-of-range prices are excluded."
     return fig, table, method, "Station price distributions by department"

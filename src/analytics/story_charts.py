@@ -1,12 +1,14 @@
 """Persistence, station dispersion and fixed-volume budget views."""
+from src.storage.published import data_dir, detailed_archive
 import json
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from src.analytics.labels import road_label
 from src.analytics.overview_charts import COLORS, finish
-from src.analytics.overview_data import FUELS_ORDER, attach_regions, signature
-from src.analytics.data import read_prices, read_stations
+from src.analytics.overview_data import FUELS_ORDER, attach_regions
+from src.analytics.release import signature
+from src.analytics.station_detail import read_prices, read_stations
 
 
 def episode_window(monthly, fuel, peak):
@@ -80,7 +82,7 @@ def station_months(events):
 
 @st.cache_data(max_entries=6,show_spinner=False)
 def load_station_months(root, year, fuel, stamp):
-    path = root/'data/cleaned/historical'/f'{year}.parquet'
+    path = detailed_archive(root, year)
     geometry = json.loads((root/'assets/maps/regions_france.geojson').read_text(encoding='utf-8'))
     mapping = attach_regions(read_stations(path),geometry['features'])
     return station_months(read_prices(path,fuel)).merge(mapping,on='station_id',how='left',validate='many_to_one')
@@ -105,9 +107,13 @@ def render_dispersion(root, files, geometry):
         st.caption('Filters specific to this analysis: one average per station and month, then comparisons across stations.')
         path = root/'data/cleaned/historical'/f'{year}.parquet'
         with st.spinner('Calculating dispersion across stations…'):
-            data = load_station_months(root,year,fuel,signature(root,path))
+            try:
+                data = load_station_months(root,year,fuel,signature(root,path))
+            except (OSError, RuntimeError, ValueError):
+                st.warning("Station details are unavailable. Please retry later.")
+                return
         if region!='France':data=data.loc[data.region.eq(region)]
-        report=json.loads((root/'data/quality'/f'{year}.json').read_text(encoding='utf-8'))
+        report=json.loads((data_dir(root) / 'quality'/f'{year}.json').read_text(encoding='utf-8'))
         cutoff=min(pd.Timestamp(report['last_price_date']),pd.Timestamp(f'{year}-12-31'))
         data=data.loc[data.month+pd.offsets.MonthEnd(0)<=cutoff.normalize()]
         summary=dispersion_summary(data,year)

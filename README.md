@@ -13,7 +13,17 @@ python -m streamlit run app.py
 
 La première commande installe les bibliothèques pour l’utilisateur Windows. Aux lancements suivants, seule la deuxième commande est nécessaire. Ouvrir l’adresse locale affichée dans le terminal. Pour arrêter l’application, appuyer sur **Ctrl+C**.
 
-### Premier lancement depuis GitHub ou Teams
+### GitHub et Streamlit Community Cloud
+
+Le tableau de bord lit directement les synthèses annuelles et le dernier relevé dans `published/`. Après une mise en veille, il peut rouvrir ces fichiers sans retraiter les archives XML. Les filtres, la carte et la prévision utilisent ces synthèses.
+
+Les analyses par station, dont Budget et certaines requêtes Hakunaviz, chargent uniquement les années nécessaires depuis [Hugging Face](https://huggingface.co/datasets/A1ex-C/fuel-analyser-data). Chaque fichier est lié à une version et contrôlé par SHA-256. Si le cache disparaît, ces détails seront téléchargés à nouveau à la demande. Une année sans version publiée reste consultable en synthèse.
+
+[GitHub Actions](https://github.com/alex-05-20/Fuel_analyser/actions/workflows/fuel-data.yml) programme la préparation à 04 h 17 UTC chaque jour. Le premier passage traite toutes les années. Ensuite, seules les années manquantes ou encore ouvertes sont recalculées. Le flux des stations est renouvelé à chaque publication. En cas d’échec, la dernière version publiée reste disponible.
+
+Dans cette édition, **Update data** ouvre le suivi GitHub. Un responsable du dépôt peut sélectionner **Run workflow** et, si nécessaire, demander une reconstruction complète. Le secret Actions `HF_TOKEN` doit autoriser l’écriture sur le jeu de données. Le job de publication doit pouvoir écrire sur main. Aucune clé Hugging Face n’est nécessaire dans Streamlit.
+
+### Version Teams avec official-download.json et sans synthèses
 
 L’application télécharge automatiquement le flux actuel référencé par data.gouv.fr et les archives annuelles depuis donnees.roulez-eco.fr. Laisser le terminal et la page ouverts pendant la préparation. Prévoir Internet et plusieurs gigaoctets libres. En cas d’interruption, relancer : les années préparées sont conservées. Ensuite le Dashboard utilise les fichiers locaux.
 

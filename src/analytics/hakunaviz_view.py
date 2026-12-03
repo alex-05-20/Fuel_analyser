@@ -100,8 +100,8 @@ def render_workspace(root):
     with st.container(key='hakunaviz_composer'):
         prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, submit_mode='disable')
     with st.container(key='hakunaviz_privacy'):
-        st.caption(f'Local archives {min(years)}–{max(years)}')
-        st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. The full archives stay local.')
+        st.caption(f'Available archives {min(years)}–{max(years)}')
+        st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. Full archives are never sent to Groq.')
     if prompt:
         from src.analytics.hakunaviz_fillup import interpret, calculate
         fillup = interpret(prompt, st.session_state.get('hakunaviz_fillup'))

@@ -1,10 +1,11 @@
 """Deterministic local computations for the Hakunaviz chart language."""
+from src.storage.published import data_dir, history_files
 import json
 import pandas as pd
 import plotly.graph_objects as go
 from src.analytics.hakunaviz_agent import NETWORKS
-from src.analytics.home_data import year_data, mean_prices, regional_totals, snapshot, filter_snapshot
-from src.analytics.overview_data import signature
+from src.analytics.home_data import mean_prices, regional_totals, snapshot, filter_snapshot
+from src.analytics.release import signature, year_data
 from src.analytics.overview_charts import COLORS, finish, evolution_chart, grid_chart, regional_chart, regional_comparison
 from src.analytics.availability import summarize_availability
 from src.analytics.monthly_increases import top_increases, increase_chart
@@ -14,7 +15,7 @@ METHOD = ('Last declaration per station, fuel and day, retained only if eligible
 
 
 def catalog(root):
-    years = sorted(int(p.stem) for p in (root / 'data/cleaned/historical').glob('[0-9][0-9][0-9][0-9].parquet'))
+    years = sorted(int(p.stem) for p in history_files(root))
     geometry = json.loads((root / 'assets/maps/regions_france.geojson').read_text(encoding='utf-8'))
     mainland = {'11', '24', '27', '28', '32', '44', '52', '53', '75', '76', '84', '93', '94'}
     regions = {'France': 'France'} | {f['properties']['code']: f['properties']['nom'] for f in geometry['features'] if f['properties']['code'] in mainland}
@@ -39,13 +40,13 @@ def build(root, plan):
         from src.analytics.hakunaviz_histogram import department_histogram
         return department_histogram(root, plan)
     if plan['kind'] == 'availability':
-        path = root / 'data/cleaned/current.parquet'
+        path = data_dir(root) / 'cleaned/current.parquet'
         frame = snapshot(str(path), (path.stat().st_mtime_ns, path.stat().st_size))
         counts, quality = summarize_availability(filter_snapshot(frame, network, plan['region']))
         table = counts.loc[counts.fuel.isin(plan['fuels'])].sort_values('stations', ascending=False)
         fig = finish(go.Figure(go.Bar(x=table.fuel, y=table.stations, marker_color=[COLORS[f] for f in table.fuel])))
         fig.update_layout(yaxis_title='Stations reporting availability', xaxis_title='Fuel')
-        report = json.loads((root / 'data/quality/current.json').read_text(encoding='utf-8'))
+        report = json.loads((data_dir(root) / 'quality/current.json').read_text(encoding='utf-8'))
         method = (f"Latest snapshot prepared: {report.get('cleaned_at_utc', 'unknown')}. {quality['total']:,} stations covered; "
                   f"{quality['missing']:,} missing/unparseable and {quality['conflicts']:,} conflicting availability reports. "
                   'Each station can offer several fuels. Missing information does not mean unavailable. Percentages use all covered stations.')

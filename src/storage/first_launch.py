@@ -1,4 +1,5 @@
 """Resumable first launch using the official sources."""
+from src.storage.published import published
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,6 +39,8 @@ def initialise(root, years, progress):
 
 
 def first_launch(root):
+    if published(root):
+        return
     settings = root / "official-download.json"
     if not settings.is_file():
         return

@@ -47,7 +47,9 @@ def detailed_archive(root, year):
     if not entry:
         raise ValueError(f"No archive for {year}.")
     revision = entry.get("revision")
-    folder = root / "data/analytics/details" / (revision or "official")
+    if not revision:
+        raise ValueError(f"Station details for {year} are still being published.")
+    folder = root / "data/analytics/details" / revision
     target = folder / f"{year}.parquet"
     if target.is_file():
         return target
@@ -57,21 +59,11 @@ def detailed_archive(root, year):
             return target
         with TemporaryDirectory(dir=folder) as tmp:
             work = Path(tmp)
-            if revision:
-                url = f"https://huggingface.co/datasets/{DATASET}/resolve/{revision}/v2/{year}/history.parquet"
-                source = work / "history.parquet"
-                with urlopen(url, timeout=120) as response, source.open("wb") as output:
-                    shutil.copyfileobj(response, output)
-                if sha256(source) != entry["sha256"]:
-                    raise ValueError(f"Incomplete download for {year}. Please retry.")
-            else:
-                # Only needed until the first publication of this year on the Hub.
-                from datetime import date
-                from scripts.download_annual import fetch_year
-                from src.processing.annual import prepare_year
-
-                fetch_year(int(year), date.today().year, work)
-                source = work / "cleaned/historical" / f"{year}.parquet"
-                prepare_year(work / f"{year}.zip", source)
+            url = f"https://huggingface.co/datasets/{DATASET}/resolve/{revision}/v2/{year}/history.parquet"
+            source = work / "history.parquet"
+            with urlopen(url, timeout=120) as response, source.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            if sha256(source) != entry["sha256"]:
+                raise ValueError(f"Incomplete download for {year}. Please retry.")
             source.replace(target)
     return target

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "year": 2020,
+  "price_divisor": 1000,
+  "station_count": 13188,
+  "source_price_elements": 3863795,
+  "invalid_price": 3570,
+  "invalid_date": 3570,
+  "unknown_fuel": 3570,
+  "suspect_price": 73,
+  "outside_archive_year": 0,
+  "duplicate_price": 0,
+  "conflicting_price": 148,
+  "no_price": 29,
+  "retained_rows": 3863824,
+  "fuel_counts": {
+    "Gazole": 1177545,
+    "SP98": 1006575,
+    "E10": 979918,
+    "SP95": 294929,
+    "E85": 222327,
+    "GPLc": 178931
+  },
+  "first_price_date": "2020-01-01 00:00:00",
+  "last_price_date": "2020-12-31 23:59:00",
+  "rows_removed": 0,
+  "date_convention": "Dates XML sans fuseau ajouté",
+  "station_metadata": "État fourni par l’archive annuelle, non garanti à la date de chaque prix"
+}

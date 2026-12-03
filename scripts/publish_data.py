@@ -59,7 +59,7 @@ def publish_year(api, root, output, year, current):
     entry = export_year(root, output, year)
     prefix = f"v2/{year}"
     files = {"history.parquet": archive, "quality.json": output / f"quality/{year}.json"}
-    files.update({p.name: p for p in (output / f"years/{year}").iterdir() if p.is_file()})
+    files.update({p.name: p for p in (output / f"years/{year}").iterdir() if p.name in {"overview.json", "filters.parquet", "coverage.parquet"}})
     operations = [CommitOperationAdd(path_in_repo=f"{prefix}/{name}", path_or_fileobj=path)
                   for name, path in files.items()]
     commit = api.create_commit(repo_id=DATASET, repo_type="dataset", operations=operations,

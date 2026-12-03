@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "year": 2022,
+  "price_divisor": 1,
+  "station_count": 13645,
+  "source_price_elements": 5048606,
+  "invalid_price": 4010,
+  "invalid_date": 4010,
+  "unknown_fuel": 4010,
+  "suspect_price": 184,
+  "outside_archive_year": 0,
+  "duplicate_price": 0,
+  "conflicting_price": 749,
+  "no_price": 30,
+  "retained_rows": 5048636,
+  "fuel_counts": {
+    "Gazole": 1548593,
+    "SP98": 1234760,
+    "E10": 1247056,
+    "SP95": 377007,
+    "E85": 430263,
+    "GPLc": 206917
+  },
+  "first_price_date": "2022-01-01 00:00:00",
+  "last_price_date": "2022-12-31 23:59:00",
+  "rows_removed": 0,
+  "date_convention": "Dates XML sans fuseau ajouté",
+  "station_metadata": "État fourni par l’archive annuelle, non garanti à la date de chaque prix"
+}

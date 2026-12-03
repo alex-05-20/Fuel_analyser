@@ -1,4 +1,5 @@
 """Calculate a fixed-volume fill-up using observed national monthly fuel prices."""
+from src.storage.published import history_files
 import re
 import unicodedata
 import uuid
@@ -7,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from src.analytics.overview import load_overview
-from src.analytics.overview_data import signature
+from src.analytics.release import signature
 from src.analytics.overview_charts import COLORS, finish
 
 
@@ -43,7 +44,7 @@ def calculate(root, state):
             missing.append("le volume du plein en litres" if french else "the fill-up volume in litres")
         ask = ("Précise " + " et ".join(missing) if french else "Please specify " + " and ".join(missing))
         return dict(answer=ask + (". Exemple de réponse : « SP95, 45 L ». Le calcul utilisera les prix mensuels moyens en France." if french else ". For example: SP95, 45 L. The calculation uses monthly average prices in France."), outputs=[])
-    files = sorted((root/"data/cleaned/historical").glob("[0-9][0-9][0-9][0-9].parquet"))
+    files = history_files(root)
     monthly,_ = load_overview(root,tuple(signature(root,p) for p in files))
     frame = monthly.loc[monthly.fuel.isin(fuels),["month","fuel","price","days","partial"]].sort_values("month").copy()
     if frame.price.dropna().empty:
