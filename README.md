@@ -2,8 +2,8 @@
 
 Tableau de bord Streamlit pour explorer les prix des six carburants en France depuis 2007 et mesurer leur effet sur le budget d’un automobiliste.
 
-Lien pour tester : https://fuel-analytics-efrei.streamlit.app/
-Vido de demo dans le repertoire.
+Lien pour tester : https://fuel-analytics-efrei.streamlit.app/  
+Video de demonstration dans le repertoire.
 
 ## Lancer le projet sur Windows
 
