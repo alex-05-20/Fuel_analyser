@@ -102,6 +102,6 @@
     "code_region": "string",
     "horaires détaillés": "string"
   },
-  "source_archive": "data/raw/snapshots/prices_20261206T132918_22d7af00.csv",
-  "cleaned_at_utc": "2026-12-06T13:29:18.312071+00:00"
+  "source_archive": "data/raw/snapshots/prices_20261207T151542_68674a52.csv",
+  "cleaned_at_utc": "2026-12-07T15:15:42.114891+00:00"
 }
