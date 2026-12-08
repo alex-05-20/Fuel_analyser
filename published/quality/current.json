@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "rows": 9835,
+  "rows": 9836,
   "columns": [
     "id",
     "latitude",
@@ -102,6 +102,6 @@
     "code_region": "string",
     "horaires détaillés": "string"
   },
-  "source_archive": "data/raw/snapshots/prices_20261207T151542_68674a52.csv",
-  "cleaned_at_utc": "2026-12-07T15:15:42.114891+00:00"
+  "source_archive": "data/raw/snapshots/prices_20261208T153429_3dd16633.csv",
+  "cleaned_at_utc": "2026-12-08T15:34:29.384679+00:00"
 }
