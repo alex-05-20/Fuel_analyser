@@ -13,14 +13,14 @@ from src.analytics.overview_charts import finish
 
 
 def completion(messages, tools, key):
-    body = dict(model='openai/gpt-oss-20b', messages=messages, tools=tools, temperature=0)
+    body = dict(model='openai/gpt-oss-20b', messages=messages, tools=tools, temperature=0, max_completion_tokens=1200)
     req = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions',
         data=json.dumps(body).encode(), headers={'Authorization':'Bearer '+key,'Content-Type':'application/json','User-Agent':'FuelAnalyser-Hakunaviz/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=40) as response:
             return json.load(response)['choices'][0]['message']
     except urllib.error.HTTPError as err:
-        raise ValueError({400:'Groq rejected the analysis request (HTTP 400). Try a shorter question.',403:'Groq denied access (HTTP 403). Check model access.',401:'Check the Groq API key.',429:'Groq quota reached. Try again later.'}.get(err.code,f'Groq returned HTTP {err.code}. Try again later.')) from None
+        raise ValueError({400:'Groq could not process the analysis request (HTTP 400).',413:'The analysis context exceeds the model limit. Start a new chart or narrow the period.',403:'Groq denied access (HTTP 403). Check model access.',401:'Check the Groq API key.',429:'Groq quota reached. Try again later.'}.get(err.code,f'Groq returned HTTP {err.code}. Try again later.')) from None
     except (OSError, KeyError, IndexError, TypeError):
         raise ValueError('Cannot reach the AI service or read its response.') from None
 
@@ -56,7 +56,8 @@ def answer(root, prompt, key, years, regions, history):
         'The department_histogram dashboard_chart shows current distributions for each department, all fuels by default. '
         'Historical dates require query instead. Use dashboard_chart for broad historical monthly series. '
         'Station record previews are samples; the UI displays the full result. Archives: '+str(years)+' Regions: '+str(regions))
-    messages=[dict(role='system',content=instruction),*history[-8:],dict(role='user',content=prompt)]
+    recent = [dict(role=m['role'], content=m['content'][:600]) for m in history[-4:]]
+    messages=[dict(role='system',content=instruction),*recent,dict(role='user',content=prompt)]
     results={}
     outputs=[]
     for _ in range(10):
@@ -92,6 +93,14 @@ def answer(root, prompt, key, years, regions, history):
                         reply=dict(result=ref,columns=list(result.rows),method=result.method,**evidence(result,list(result.rows)))
             except (ValueError,KeyError,TypeError,OSError) as error:
                 reply={'error':str(error)[:300]}
-            messages.append(dict(role='tool',tool_call_id=call['id'],content=json.dumps(reply,default=str,ensure_ascii=False)))
+            # Send bounded evidence to the model. Keep full tables for display and export.
+            content = json.dumps(reply, default=str, ensure_ascii=False)
+            for field in ('rows', 'preview'):
+                while len(content) > 1800 and reply.get(field) and isinstance(reply[field], list):
+                    reply[field].pop()
+                    content = json.dumps(reply, default=str, ensure_ascii=False)
+            if len(content) > 1800:
+                content = json.dumps({'summary': content[:1600], 'truncated': True})
+            messages.append(dict(role='tool',tool_call_id=call['id'],content=content))
     return dict(answer='Reached the analysis limit. Available results are shown below.',outputs=outputs)
 

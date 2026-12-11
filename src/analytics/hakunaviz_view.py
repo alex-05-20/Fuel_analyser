@@ -7,8 +7,26 @@ from datetime import datetime
 import time
 import streamlit as st
 from src.analytics.hakunaviz_histogram import local_histogram_plan
-from src.analytics.hakunaviz_agent import request_plan
+from src.analytics.hakunaviz_agent import FUELS, request_plan
 from src.analytics.hakunaviz_data import catalog, build
+
+
+EXAMPLES = (
+    ('Explore price trends', 'Show monthly prices for all six fuels over all available years.', ':material/show_chart:', 'line', None),
+    ('Compare fuels', 'Compare average prices of all six fuels over all available years.', ':material/bar_chart:', 'bar', None),
+    ('Map regional gaps', 'Map regional Gazole price gaps over all available years.', ':material/map:', 'map', 'Gazole'),
+    ('Find price jumps', 'Show the ten largest monthly price increases for all fuels over all years.', ':material/trending_up:', 'increases', None),
+    ('See a heatmap', 'Show an E10 year-by-month heatmap over all available years.', ':material/grid_view:', 'heatmap', 'E10'),
+    ('Check availability', 'Compare current availability for all six fuels in France.', ':material/local_gas_station:', 'availability', None),
+)
+
+
+def example_plan(prompt):
+    for _, question, _, kind, fuel in EXAMPLES:
+        if prompt.strip().casefold() == question.casefold():
+            return dict(kind=kind, fuels=[fuel] if fuel else FUELS.copy(), region="France",
+                        network="all", start=None, end=None, metric="price", clarification="")
+    return None
 
 
 def save_chart(result=None):
@@ -76,32 +94,26 @@ def render_workspace(root):
         st.info('Prepare the local historical archives before using Hakunaviz.')
         return
     saved_charts()
+    selected_example = None
     if not st.session_state.get('hakunaviz_result'):
         st.html('<div class="hv-hero"><div class="hv-orb">' + logo + '</div><h1>What would you like to explore?</h1><p>Ask in English or French.</p></div>')
-        examples = [
-            ('Explore price trends', 'Show monthly prices for all six fuels over all available years.', ':material/show_chart:'),
-            ('Compare fuels', 'Compare average prices of all six fuels over all available years.', ':material/bar_chart:'),
-            ('Map regional gaps', 'Map regional Gazole price gaps over all available years.', ':material/map:'),
-            ('Find price jumps', 'Show the ten largest monthly price increases for all fuels over all years.', ':material/trending_up:'),
-            ('See a heatmap', 'Show an E10 year-by-month heatmap over all available years.', ':material/grid_view:'),
-            ('Check availability', 'Compare current availability for all six fuels in France.', ':material/local_gas_station:'),
-        ]
         with st.container(key='hakunaviz_suggestions', horizontal=True, horizontal_alignment='center', gap='small'):
-            for index, (label, example, icon) in enumerate(examples):
-                if st.button(label, icon=icon, key=f'hakunaviz_example_{index}', help='Fill the message box; review it before sending.'):
-                    st.session_state['hakunaviz_prompt'] = example
+            for index, (label, example, icon, _, _) in enumerate(EXAMPLES):
+                if st.button(label, icon=icon, key=f'hakunaviz_example_{index}', help='Create this chart from the published fuel data.'):
+                    selected_example = example
     output = st.container()
     try:
         key = st.secrets.get('GROQ_API_KEY', '') or os.environ.get('GROQ_API_KEY', '')
     except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
         key = os.environ.get('GROQ_API_KEY', '')
     if not key:
-        st.info('Fill-up cost trends and department price histograms work locally. Other requests require a Groq API key.')
+        st.info('The six examples, fill-up costs and department histograms work locally. Free-form AI analysis requires a Groq API key.')
     with st.container(key='hakunaviz_composer'):
         prompt = st.chat_input('Describe your chart, fuels, period and area…', key='hakunaviz_prompt', max_chars=2000, submit_mode='disable')
     with st.container(key='hakunaviz_privacy'):
         st.caption(f'Available archives {min(years)}–{max(years)}')
         st.caption('Groq can receive your question, recent conversation and relevant results, including station details when needed. Full archives are never sent to Groq.')
+    prompt = selected_example or prompt
     if prompt:
         from src.analytics.hakunaviz_fillup import interpret, calculate
         fillup = interpret(prompt, st.session_state.get('hakunaviz_fillup'))
@@ -119,20 +131,20 @@ def render_workspace(root):
                 st.session_state['hakunaviz_result'] = {'error': 'Local historical prices could not be loaded.'}
             st.rerun()
         st.session_state.pop('hakunaviz_fillup', None)
-        if time.monotonic() - st.session_state.get('hakunaviz_last_call', 0) < 10:
+        plan = example_plan(prompt) or local_histogram_plan(prompt)
+        if plan is None and time.monotonic() - st.session_state.get('hakunaviz_last_call', 0) < 10:
             st.warning('Please wait a few seconds before submitting another request.')
         else:
-            st.session_state['hakunaviz_last_call'] = time.monotonic()
             st.session_state.pop('hakunaviz_result', None)
             st.session_state['hakunaviz_question'] = prompt
             try:
                 with st.spinner('Interpreting your request…'):
-                    plan = local_histogram_plan(prompt)
                     if plan is None:
                         if not key:
                             raise ValueError('This request requires a Groq API key.')
                         from src.analytics.hakunaviz_chat import answer
                         history = st.session_state.setdefault('hakunaviz_history', [])
+                        st.session_state['hakunaviz_last_call'] = time.monotonic()
                         response = answer(root, prompt, key, years, regions, history)
                         st.session_state['hakunaviz_result'] = response
                         history.extend([dict(role='user',content=prompt),dict(role='assistant',content=response['answer'])])
