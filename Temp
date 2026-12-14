@@ -1,0 +1,337 @@
+Nous allons créer ton Sankey dynamique des déplacements entre la Dmaj sélectionnée (N) et la Dmaj précédente (N-1), entièrement dans Tableau Desktop, sans utiliser Dataiku.
+
+L’utilisateur sélectionnera une seule date et Tableau fera automatiquement tous les calculs.
+
+1. Principe général
+
+Sélection de la Dmaj
+
+Exemple : 30/11/2026
+
+N-1 23/11/2026
+
+Calcul automatique
+
+N 30/11/2026
+
+Date sélectionnée
+
+Site N-1
+
+Site N
+
+Comparaison par UID
+
+Identification des déplacements
+
+Comptage des collaborateurs
+
+Diagramme de Sankey
+
+2. Créer une nouvelle feuille
+
+Dans ton classeur Tableau actuel, crée une nouvelle feuille appelée :
+
+Sankey Déplacements
+
+Utilise la même source de données historique que tes autres feuilles.
+
+Nous allons utiliser trois champs de ta base :
+
+Champ	Utilisation
+UID	Identifier chaque collaborateur
+D maj Parse	Identifier la date historique
+Site	Identifier son affectation
+
+J’utilise ces noms de champs pour les formules suivantes. Adapte-les si leur orthographe exacte diffère dans ta source.
+
+3. Créer le paramètre de sélection de date
+
+Dans le volet Données, fais un clic droit dans un espace vide, puis sélectionne Créer un paramètre.
+
+Créer un paramètre
+
+Nom
+
+Dmaj sélectionnée
+
+Type de données
+
+Date
+
+Valeur actuelle (exemple)
+
+30/11/2026
+
+Valeurs autorisées
+
+Toutes
+
+Liste
+
+Plage
+
+Ajouter les valeurs à partir du champ
+
+D maj Parse
+
+Annuler
+
+OK
+
+Choisir Liste permet de proposer uniquement les dates historiques disponibles. Si possible, configure l’actualisation de cette liste à l’ouverture du classeur.
+
+Ensuite, dans la section Paramètres, fais un clic droit sur Dmaj sélectionnée → Afficher le paramètre.
+
+Si ton classeur possède déjà un paramètre équivalent, réutilise-le plutôt que d’en créer un deuxième.
+
+4. Créer les champs calculés
+
+Pour chacun des champs suivants, fais un clic droit dans le volet Données → Créer un champ calculé, puis copie la formule correspondante.
+
+Champ 1 — Dmaj N-1
+
+Ce champ recherche automatiquement la dernière date disponible avant la date sélectionnée.
+
+{ FIXED :
+    MAX(
+        IF DATE([D maj Parse]) < [Dmaj sélectionnée]
+        THEN DATE([D maj Parse])
+        END
+    )
+}
+
+Par exemple :
+
+Dmaj sélectionnée	Dmaj N-1 calculée
+30/11/2026	23/11/2026
+23/11/2026	16/11/2026
+16/11/2026	09/11/2026
+
+Tu n’as donc pas besoin de sélectionner manuellement N-1.
+
+Champ 2 — Site N-1
+
+Ce champ récupère l’ancien site de chaque collaborateur grâce à son UID.
+
+{ FIXED [UID] :
+    MIN(
+        IF DATE([D maj Parse]) = [Dmaj N-1]
+        THEN [Site]
+        END
+    )
+}
+
+Champ 3 — Site N
+
+Ce champ récupère le site du même collaborateur à la date sélectionnée.
+
+{ FIXED [UID] :
+    MIN(
+        IF DATE([D maj Parse]) = [Dmaj sélectionnée]
+        THEN [Site]
+        END
+    )
+}
+
+Champ 4 — Type de mouvement
+
+Ce champ compare les deux affectations.
+
+IF ISNULL([Dmaj N-1]) THEN "Historique insuffisant"
+ELSEIF ISNULL([Site N-1])
+AND ISNULL([Site N])
+THEN "Hors période"
+ELSEIF ISNULL([Site N-1])
+THEN "Entrée potentielle"
+ELSEIF ISNULL([Site N])
+THEN "Sortie potentielle"
+ELSEIF [Site N-1] = [Site N]
+THEN "Stable"
+ELSE "Déplacement"
+END
+
+Les entrées et sorties sont à confirmer, car un site non renseigné pourrait également expliquer une valeur NULL.
+
+Champ 5 — Nombre de collaborateurs
+
+COUNTD([UID])
+
+On utilise COUNTD pour éviter de compter plusieurs fois le même collaborateur présent dans l’historique.
+
+Champ 6 — Filtre période Sankey
+
+DATE([D maj Parse]) = [Dmaj sélectionnée]
+OR
+DATE([D maj Parse]) = [Dmaj N-1]
+
+Ce champ permet de ne conserver dans la visualisation que les enregistrements des deux dates concernées.
+
+Glisse-le dans Filtres, puis sélectionne Vrai.
+
+Ne le transforme pas en filtre de contexte.
+
+5. Vérifier les déplacements avant de créer le Sankey
+
+Dans une feuille temporaire, place les champs comme ceci :
+
+Colonnes
+
+Lignes
+
+UID
+
+Site N-1
+
+Site N
+
+Type de mouvement
+
+Filtres
+
+Filtre période Sankey : Vrai
+
+Tu devrais obtenir un résultat de ce type :
+
+UID	Site N-1	Site N	Mouvement
+001	Paris	Lyon	Déplacement
+002	Paris	Paris	Stable
+003	Lyon	Lille	Déplacement
+004	Lille	Paris	Déplacement
+005	Nantes	Nantes	Stable
+006	NULL	Paris	Entrée potentielle
+007	Lyon	NULL	Sortie potentielle
+
+Change la Dmaj sélectionnée pour vérifier que les résultats évoluent automatiquement.
+
+6. Installer le Sankey dans Tableau
+
+Retourne dans ta feuille Sankey Déplacements.
+
+Dans la carte Repères :
+
+* Clique sur le menu déroulant Automatique.
+* Sélectionne Ajouter une extension.
+* Recherche Sankey.
+* Sélectionne l’extension développée par Tableau.
+* Clique sur Ouvrir.
+
+Cette fonctionnalité est disponible à partir de Tableau 2024.2, sous réserve des autorisations relatives aux extensions. Tableau +1
+
+Repères
+
+Sankey
+
+Level — Niveau
+
+Link — Lien
+
+Level
+
+Site N-1
+
+Site N
+
+Link
+
+Nombre de collaborateurs
+
+Filtres
+
+Type de mouvement : Déplacement
+
+Filtre période Sankey : Vrai
+
+7. Résultat final interactif
+
+Voici une simulation du fonctionnement attendu avec des données fictives. Tu peux modifier la Dmaj pour voir le principe.
+
+Dmaj sélectionnée30/11/2026
+
+Inclure les collaborateurs stables
+
+N-1 — Automatique
+
+23/11/2026
+
+N — Sélectionnée
+
+30/11/2026
+
+Effectif comparé
+
+400
+
+Déplacements
+
+120
+
+Stables
+
+280
+
+Simulation illustrative avec des données fictives.
+
+8. Intégrer le Sankey à ton dashboard existant
+
+Ajoute la feuille Sankey Déplacements à ton tableau de bord.
+
+Ensuite, pour synchroniser tes autres visualisations avec le nouveau paramètre Dmaj, crée un champ calculé supplémentaire :
+
+Filtre Dmaj N
+
+DATE([D maj Parse]) = [Dmaj sélectionnée]
+
+Voici comment répartir les filtres :
+
+Feuille	Filtre à appliquer
+Listing Statut	Filtre Dmaj N = Vrai
+Listing Site	Filtre Dmaj N = Vrai
+Autres listings classiques	Filtre Dmaj N = Vrai
+Sankey Déplacements	Filtre période Sankey = Vrai
+
+Tu pourras ainsi remplacer progressivement ton ancien sélecteur Dmaj par le paramètre unique.
+
+9. Attention à tes filtres existants
+
+Les calculs FIXED sont exécutés avant les filtres de dimension ordinaires, mais après les filtres de contexte, de source de données et d’extrait. Tableau
+
+Il faut donc faire particulièrement attention à tes filtres Site, UO2, UO3, UO4 et Région BCEF.
+
+Pour le Sankey, je te recommande de créer des filtres spécifiques, comme Site N-1 et Site N, pour distinguer clairement les affectations de départ et d’arrivée.
+
+Vérifie également que chaque UID possède une seule affectation par date. Sinon, le MIN() pourrait sélectionner arbitrairement un site parmi plusieurs.
+
+10. Récapitulatif des éléments à créer
+
+Checklist de réalisation
+
+0/13
+
+Créer la feuille Sankey Déplacements
+
+Créer ou réutiliser le paramètre Dmaj sélectionnée
+
+Créer Dmaj N-1
+
+Créer Site N-1
+
+Créer Site N
+
+Créer Type de mouvement
+
+Créer Nombre de collaborateurs
+
+Créer Filtre période Sankey
+
+Vérifier les déplacements par UID
+
+Ajouter l’extension Sankey
+
+Configurer Level et Link
+
+Créer Filtre Dmaj N pour les autres feuilles
+
+Intégrer le Sankey au dashboard
+
+Au total : un seul paramètre, sept champs calculés et une nouvelle visualisation. Aucun traitement Dataiku n’est nécessaire tant que ta source Tableau contient bien l’historique des affectations.
