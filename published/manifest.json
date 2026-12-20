@@ -96,8 +96,8 @@
       "final": true
     },
     "2026": {
-      "sha256": "92532357b0a15dff5e267beed673a33d8a0cf1ffb421fbbb09144b8e54c96586",
-      "revision": "2575099005c6c5ef14344705eafb39f391d1a223",
+      "sha256": "a2b4d409b65e26cb548d05d6b6432785ad90afe88be7e92d5cc863cf87f9d69d",
+      "revision": "63d8a09255341d446f69bc5a590b2271a44b0d7a",
       "final": false
     }
   }
